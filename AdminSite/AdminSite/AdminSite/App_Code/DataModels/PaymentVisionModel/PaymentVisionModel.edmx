@@ -1,0 +1,806 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PaymentVisionModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MerchantID" Type="int" Nullable="false" />
+          <Property Name="SecurityCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PayOutBankAccountCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="Balance" Type="money" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="AccountBankCurrency">
+          <Key>
+            <PropertyRef Name="AccountName" />
+            <PropertyRef Name="BankID" />
+            <PropertyRef Name="CurrencyCode" />
+          </Key>
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BankID" Type="int" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="10" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="Name" Type="nvarchar" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="FundOut">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="MerchantID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MerchantTransactionID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="BackReturnURL" Type="nvarchar(max)" />
+          <Property Name="FrontReturnURL" Type="nvarchar(max)" />
+          <Property Name="BankAccountNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankID" Type="int" />
+          <Property Name="BankAccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="20" />
+          <Property Name="Branch" Type="nvarchar" MaxLength="20" />
+          <Property Name="EncryptedSign" Type="nvarchar(max)" />
+          <Property Name="DetailSubmit" Type="nvarchar(max)" />
+          <Property Name="RespondParam" Type="nvarchar(max)" />
+          <Property Name="AccountBalance" Type="money" />
+          <Property Name="BankCharge" Type="money" />
+          <Property Name="GatewayCharge" Type="money" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="GatewayRemark" Type="nvarchar(max)" />
+          <Property Name="GatewayRemark_ID" Type="int" />
+          <Property Name="GatewayTransactionID" Type="nvarchar(max)" />
+          <Property Name="ClientIP" Type="nvarchar" MaxLength="40" />
+          <Property Name="StatusCode" Type="int" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="errorMessage" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'PaymentProvidersDB.vsp.FundOutLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="FundOutLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransactionID" Type="int" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="MerchantID" Type="nvarchar" MaxLength="50" />
+          <Property Name="MerchantTransactionID" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="Amount" Type="money" />
+          <Property Name="BackReturnURL" Type="nvarchar(max)" />
+          <Property Name="FrontReturnURL" Type="nvarchar(max)" />
+          <Property Name="BankAccountNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankID" Type="int" />
+          <Property Name="BankAccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="20" />
+          <Property Name="Branch" Type="nvarchar" MaxLength="20" />
+          <Property Name="EncryptedSign" Type="nvarchar(max)" />
+          <Property Name="DetailSubmit" Type="nvarchar(max)" />
+          <Property Name="RespondParam" Type="nvarchar(max)" />
+          <Property Name="AccountBalance" Type="money" />
+          <Property Name="BankCharge" Type="money" />
+          <Property Name="GatewayCharge" Type="money" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="Message" Type="nvarchar(max)" />
+          <Property Name="GatewayRemark_ID" Type="int" />
+          <Property Name="GatewayTransactionID" Type="nvarchar(max)" />
+          <Property Name="ClientIP" Type="nvarchar" MaxLength="40" />
+          <Property Name="StatusCode" Type="int" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RemarkCode">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="Suggestion" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_AccountBankCurrency_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="BankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="0..1" />
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="BankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_RemarkCode">
+          <End Role="RemarkCode" Type="Self.RemarkCode" Multiplicity="0..1" />
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RemarkCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="GatewayRemark_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="StatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_TransactionLog_JV_Transaction">
+          <End Role="FundOut" Type="Self.FundOut" Multiplicity="0..1" />
+          <End Role="FundOutLog" Type="Self.FundOutLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FundOut">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOutLog">
+              <PropertyRef Name="TransactionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PaymentVisionModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="AccountBankCurrency" EntityType="Self.AccountBankCurrency" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="Bank" EntityType="Self.Bank" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="FundOut" EntityType="Self.FundOut" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="RemarkCode" EntityType="Self.RemarkCode" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="Status" EntityType="Self.Status" Schema="vsp" store:Type="Tables" />
+          <EntitySet Name="FundOutLog" EntityType="Self.FundOutLog" store:Type="Tables" store:Schema="vsp">
+            <DefiningQuery>SELECT 
+    [FundOutLog].[ID] AS [ID], 
+    [FundOutLog].[TransactionID] AS [TransactionID], 
+    [FundOutLog].[AccountName] AS [AccountName], 
+    [FundOutLog].[MerchantID] AS [MerchantID], 
+    [FundOutLog].[MerchantTransactionID] AS [MerchantTransactionID], 
+    [FundOutLog].[CustomerID] AS [CustomerID], 
+    [FundOutLog].[Remark] AS [Remark], 
+    [FundOutLog].[CurrencyCode] AS [CurrencyCode], 
+    [FundOutLog].[Amount] AS [Amount], 
+    [FundOutLog].[BackReturnURL] AS [BackReturnURL], 
+    [FundOutLog].[FrontReturnURL] AS [FrontReturnURL], 
+    [FundOutLog].[BankAccountNumber] AS [BankAccountNumber], 
+    [FundOutLog].[BankID] AS [BankID], 
+    [FundOutLog].[BankAccountName] AS [BankAccountName], 
+    [FundOutLog].[City] AS [City], 
+    [FundOutLog].[Branch] AS [Branch], 
+    [FundOutLog].[EncryptedSign] AS [EncryptedSign], 
+    [FundOutLog].[DetailSubmit] AS [DetailSubmit], 
+    [FundOutLog].[RespondParam] AS [RespondParam], 
+    [FundOutLog].[AccountBalance] AS [AccountBalance], 
+    [FundOutLog].[BankCharge] AS [BankCharge], 
+    [FundOutLog].[GatewayCharge] AS [GatewayCharge], 
+    [FundOutLog].[TransactionDate] AS [TransactionDate], 
+    [FundOutLog].[Message] AS [Message], 
+    [FundOutLog].[GatewayRemark_ID] AS [GatewayRemark_ID], 
+    [FundOutLog].[GatewayTransactionID] AS [GatewayTransactionID], 
+    [FundOutLog].[ClientIP] AS [ClientIP], 
+    [FundOutLog].[StatusCode] AS [StatusCode], 
+    [FundOutLog].[CreatedBy] AS [CreatedBy], 
+    [FundOutLog].[CreatedDate] AS [CreatedDate], 
+    [FundOutLog].[UpdatedBy] AS [UpdatedBy], 
+    [FundOutLog].[UpdatedDate] AS [UpdatedDate]
+    FROM [vsp].[FundOutLog] AS [FundOutLog]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_AccountBankCurrency_Account" Association="Self.FK_AccountBankCurrency_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Bank" Association="Self.FK_AccountBankCurrency_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Currency" Association="Self.FK_AccountBankCurrency_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Account" Association="Self.FK_JV_Transaction_JV_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="FundOut" EntitySet="FundOut" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Bank" Association="Self.FK_JV_Transaction_JV_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="FundOut" EntitySet="FundOut" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Currency" Association="Self.FK_JV_Transaction_JV_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="FundOut" EntitySet="FundOut" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_RemarkCode" Association="Self.FK_JV_Transaction_JV_RemarkCode">
+            <End Role="RemarkCode" EntitySet="RemarkCode" />
+            <End Role="FundOut" EntitySet="FundOut" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Status" Association="Self.FK_JV_Transaction_JV_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="FundOut" EntitySet="FundOut" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_TransactionLog_JV_Transaction" Association="Self.FK_JV_TransactionLog_JV_Transaction">
+            <End Role="FundOut" EntitySet="FundOut" />
+            <End Role="FundOutLog" EntitySet="FundOutLog" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PaymentVisionModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="PaymentVisionDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Accounts" EntityType="PaymentVisionModel.Account" />
+          <EntitySet Name="AccountBankCurrencies" EntityType="PaymentVisionModel.AccountBankCurrency" />
+          <EntitySet Name="Banks" EntityType="PaymentVisionModel.Bank" />
+          <EntitySet Name="Currencies" EntityType="PaymentVisionModel.Currency" />
+          <EntitySet Name="FundOuts" EntityType="PaymentVisionModel.FundOut" />
+          <EntitySet Name="RemarkCodes" EntityType="PaymentVisionModel.RemarkCode" />
+          <EntitySet Name="Status" EntityType="PaymentVisionModel.Status" />
+          <EntitySet Name="FundOutLogs" EntityType="PaymentVisionModel.FundOutLog" />
+          <AssociationSet Name="FK_AccountBankCurrency_Account" Association="PaymentVisionModel.FK_AccountBankCurrency_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Account" Association="PaymentVisionModel.FK_JV_Transaction_JV_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="FundOut" EntitySet="FundOuts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Bank" Association="PaymentVisionModel.FK_AccountBankCurrency_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Currency" Association="PaymentVisionModel.FK_AccountBankCurrency_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Bank" Association="PaymentVisionModel.FK_JV_Transaction_JV_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="FundOut" EntitySet="FundOuts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Currency" Association="PaymentVisionModel.FK_JV_Transaction_JV_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="FundOut" EntitySet="FundOuts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_RemarkCode" Association="PaymentVisionModel.FK_JV_Transaction_JV_RemarkCode">
+            <End Role="RemarkCode" EntitySet="RemarkCodes" />
+            <End Role="FundOut" EntitySet="FundOuts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_Transaction_JV_Status" Association="PaymentVisionModel.FK_JV_Transaction_JV_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="FundOut" EntitySet="FundOuts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JV_TransactionLog_JV_Transaction" Association="PaymentVisionModel.FK_JV_TransactionLog_JV_Transaction">
+            <End Role="FundOut" EntitySet="FundOuts" />
+            <End Role="FundOutLog" EntitySet="FundOutLogs" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantID" Type="Int32" Nullable="false" />
+          <Property Name="SecurityCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayOutBankAccountCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="Balance" Type="Int32" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Account" FromRole="Account" ToRole="AccountBankCurrency" />
+          <NavigationProperty Name="FundOuts" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Account" FromRole="Account" ToRole="FundOut" />
+        </EntityType>
+        <EntityType Name="AccountBankCurrency">
+          <Key>
+            <PropertyRef Name="AccountName" />
+            <PropertyRef Name="BankID" />
+            <PropertyRef Name="CurrencyCode" />
+          </Key>
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankID" Type="Int32" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Account" FromRole="AccountBankCurrency" ToRole="Account" />
+          <NavigationProperty Name="Bank" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Bank" FromRole="AccountBankCurrency" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Currency" FromRole="AccountBankCurrency" ToRole="Currency" />
+        </EntityType>
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Bank" FromRole="Bank" ToRole="AccountBankCurrency" />
+          <NavigationProperty Name="FundOuts" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Bank" FromRole="Bank" ToRole="FundOut" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentVisionModel.FK_AccountBankCurrency_Currency" FromRole="Currency" ToRole="AccountBankCurrency" />
+          <NavigationProperty Name="FundOuts" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Currency" FromRole="Currency" ToRole="FundOut" />
+        </EntityType>
+        <EntityType Name="FundOut">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantTransactionID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="BackReturnURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FrontReturnURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankID" Type="Int32" />
+          <Property Name="BankAccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Branch" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="EncryptedSign" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DetailSubmit" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RespondParam" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountBalance" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BankCharge" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="GatewayCharge" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="GatewayRemark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GatewayRemark_ID" Type="Int32" />
+          <Property Name="GatewayTransactionID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ClientIP" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="StatusCode" Type="Int32" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="errorMessage" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Account" FromRole="FundOut" ToRole="Account" />
+          <NavigationProperty Name="Bank" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Bank" FromRole="FundOut" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Currency" FromRole="FundOut" ToRole="Currency" />
+          <NavigationProperty Name="RemarkCode" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_RemarkCode" FromRole="FundOut" ToRole="RemarkCode" />
+          <NavigationProperty Name="Status" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Status" FromRole="FundOut" ToRole="Status" />
+          <NavigationProperty Name="FundOutLogs" Relationship="PaymentVisionModel.FK_JV_TransactionLog_JV_Transaction" FromRole="FundOut" ToRole="FundOutLog" />
+        </EntityType>
+        <EntityType Name="RemarkCode">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Suggestion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="FundOuts" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_RemarkCode" FromRole="RemarkCode" ToRole="FundOut" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="FundOuts" Relationship="PaymentVisionModel.FK_JV_Transaction_JV_Status" FromRole="Status" ToRole="FundOut" />
+        </EntityType>
+        <EntityType Name="FundOutLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransactionID" Type="Int32" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantTransactionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BackReturnURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FrontReturnURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankID" Type="Int32" />
+          <Property Name="BankAccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Branch" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="EncryptedSign" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DetailSubmit" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RespondParam" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountBalance" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BankCharge" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="GatewayCharge" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GatewayRemark_ID" Type="Int32" />
+          <Property Name="GatewayTransactionID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ClientIP" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="StatusCode" Type="Int32" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="FundOut" Relationship="PaymentVisionModel.FK_JV_TransactionLog_JV_Transaction" FromRole="FundOutLog" ToRole="FundOut" />
+        </EntityType>
+        <Association Name="FK_AccountBankCurrency_Account">
+          <End Type="PaymentVisionModel.Account" Role="Account" Multiplicity="1" />
+          <End Type="PaymentVisionModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Account">
+          <End Type="PaymentVisionModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Bank">
+          <End Type="PaymentVisionModel.Bank" Role="Bank" Multiplicity="1" />
+          <End Type="PaymentVisionModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="BankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Currency">
+          <End Type="PaymentVisionModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="PaymentVisionModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Bank">
+          <End Type="PaymentVisionModel.Bank" Role="Bank" Multiplicity="0..1" />
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="BankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Currency">
+          <End Type="PaymentVisionModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_RemarkCode">
+          <End Type="PaymentVisionModel.RemarkCode" Role="RemarkCode" Multiplicity="0..1" />
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RemarkCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="GatewayRemark_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_Transaction_JV_Status">
+          <End Type="PaymentVisionModel.Status" Role="Status" Multiplicity="0..1" />
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="FundOut">
+              <PropertyRef Name="StatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JV_TransactionLog_JV_Transaction">
+          <End Type="PaymentVisionModel.FundOut" Role="FundOut" Multiplicity="0..1" />
+          <End Type="PaymentVisionModel.FundOutLog" Role="FundOutLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FundOut">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="FundOutLog">
+              <PropertyRef Name="TransactionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PaymentVisionModelStoreContainer" CdmEntityContainer="PaymentVisionDataContext">
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="PaymentVisionModel.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="PayOutBankAccountCode" ColumnName="PayOutBankAccountCode" />
+                <ScalarProperty Name="SecurityCode" ColumnName="SecurityCode" />
+                <ScalarProperty Name="MerchantID" ColumnName="MerchantID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountBankCurrencies">
+            <EntityTypeMapping TypeName="PaymentVisionModel.AccountBankCurrency">
+              <MappingFragment StoreEntitySet="AccountBankCurrency">
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="BankID" ColumnName="BankID" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Banks">
+            <EntityTypeMapping TypeName="PaymentVisionModel.Bank">
+              <MappingFragment StoreEntitySet="Bank">
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Currencies">
+            <EntityTypeMapping TypeName="PaymentVisionModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FundOuts">
+            <EntityTypeMapping TypeName="PaymentVisionModel.FundOut">
+              <MappingFragment StoreEntitySet="FundOut">
+                <ScalarProperty Name="errorMessage" ColumnName="errorMessage" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+                <ScalarProperty Name="ClientIP" ColumnName="ClientIP" />
+                <ScalarProperty Name="GatewayTransactionID" ColumnName="GatewayTransactionID" />
+                <ScalarProperty Name="GatewayRemark_ID" ColumnName="GatewayRemark_ID" />
+                <ScalarProperty Name="GatewayRemark" ColumnName="GatewayRemark" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="GatewayCharge" ColumnName="GatewayCharge" />
+                <ScalarProperty Name="BankCharge" ColumnName="BankCharge" />
+                <ScalarProperty Name="AccountBalance" ColumnName="AccountBalance" />
+                <ScalarProperty Name="RespondParam" ColumnName="RespondParam" />
+                <ScalarProperty Name="DetailSubmit" ColumnName="DetailSubmit" />
+                <ScalarProperty Name="EncryptedSign" ColumnName="EncryptedSign" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="BankAccountName" ColumnName="BankAccountName" />
+                <ScalarProperty Name="BankID" ColumnName="BankID" />
+                <ScalarProperty Name="BankAccountNumber" ColumnName="BankAccountNumber" />
+                <ScalarProperty Name="FrontReturnURL" ColumnName="FrontReturnURL" />
+                <ScalarProperty Name="BackReturnURL" ColumnName="BackReturnURL" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="MerchantTransactionID" ColumnName="MerchantTransactionID" />
+                <ScalarProperty Name="MerchantID" ColumnName="MerchantID" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RemarkCodes">
+            <EntityTypeMapping TypeName="PaymentVisionModel.RemarkCode">
+              <MappingFragment StoreEntitySet="RemarkCode">
+                <ScalarProperty Name="Suggestion" ColumnName="Suggestion" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status">
+            <EntityTypeMapping TypeName="PaymentVisionModel.Status">
+              <MappingFragment StoreEntitySet="Status">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FundOutLogs">
+            <EntityTypeMapping TypeName="PaymentVisionModel.FundOutLog">
+              <MappingFragment StoreEntitySet="FundOutLog">
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+                <ScalarProperty Name="ClientIP" ColumnName="ClientIP" />
+                <ScalarProperty Name="GatewayTransactionID" ColumnName="GatewayTransactionID" />
+                <ScalarProperty Name="GatewayRemark_ID" ColumnName="GatewayRemark_ID" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="GatewayCharge" ColumnName="GatewayCharge" />
+                <ScalarProperty Name="BankCharge" ColumnName="BankCharge" />
+                <ScalarProperty Name="AccountBalance" ColumnName="AccountBalance" />
+                <ScalarProperty Name="RespondParam" ColumnName="RespondParam" />
+                <ScalarProperty Name="DetailSubmit" ColumnName="DetailSubmit" />
+                <ScalarProperty Name="EncryptedSign" ColumnName="EncryptedSign" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="BankAccountName" ColumnName="BankAccountName" />
+                <ScalarProperty Name="BankID" ColumnName="BankID" />
+                <ScalarProperty Name="BankAccountNumber" ColumnName="BankAccountNumber" />
+                <ScalarProperty Name="FrontReturnURL" ColumnName="FrontReturnURL" />
+                <ScalarProperty Name="BackReturnURL" ColumnName="BackReturnURL" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="MerchantTransactionID" ColumnName="MerchantTransactionID" />
+                <ScalarProperty Name="MerchantID" ColumnName="MerchantID" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,54 @@
+﻿@using LocalResourse = SuperKingdom.Views.Help.Resources.HelpResources;
+
+@{
+    ViewBag.Title = LocalResourse.headerNavTitle_AboutUs;
+}
+<body id="HelpContentBG">
+    <div class="helpContent" id="AboutUs">
+        <div class="container-fluid">
+            <div class="row">
+                @{Html.RenderAction("HeaderNavigation", "Help");}
+            </div>
+            <div class="row">
+                <div class="helpContentInner">
+                    <div class="col-md-10 col-md-offset-2 col-lg-10 col-lg-offset-2">
+                        <p>
+                            <h1>@LocalResourse.headerNavTitle_AboutUs</h1>
+                        </p>
+                        <p>
+                            <h3>公司简介</h3>
+                        </p>
+
+                        <p>
+                            豪城成立于2015年，并正式上线运作，获得菲律宾最权威的FirstCagayan博彩运营牌照。第一卡格扬博彩管理局是国际博彩资源协会认可的，亚洲首个、唯一一个博彩管理体系；我们致力于为会员创造安全、可靠、有趣、高回报的博彩平台，并承诺提供世界一流的服务。
+                        </p>
+
+                        <p>
+                            <h3>在线安全</h3>
+                        </p>
+                        <p>
+                            同时豪城为会员配备了SSL数据加密传输技术,安全可靠的信息隐私保密措施，您的资金账户、个人信息将得到严密的保护，让您大可放心无忧的游戏。
+                        </p>
+
+                        <p>
+                            <h3>在线客服</h3>
+                        </p>
+                        <p>
+                            豪城运营团队拥有丰富网站运营管理经验，有强大的技术支持。我们拥有24/7全天候客户服务团队，以确保能在第一时间满足客户的要求或解答客户的疑问。
+                        </p>
+
+                        <p>
+                            豪城现支持中文以及英文两种语言；也提供最具竞争力的优惠和回馈计划。
+                        </p>
+                        <p>
+                            同时，豪城为会员提供有丰富游戏产品、全面的投注类型、优质的客户服务和便捷的支付方案。此外，豪城为会员提供的奖金回馈计划，是市场中绝无仅有的超重磅回馈！
+                        </p>
+
+                        <p>豪城，绝对是您不可错过的最佳娱乐平台！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="HelpBottomContentDevider"></div>
+</body>

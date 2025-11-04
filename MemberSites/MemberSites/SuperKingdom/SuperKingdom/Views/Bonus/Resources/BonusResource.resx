@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="lbl_IWantToApplyBonus" xml:space="preserve">
+    <value>我想申请以下所选红利 ！</value>
+  </data>
+  <data name="lbl_WarmReminder" xml:space="preserve">
+    <value>温馨提示：</value>
+  </data>
+  <data name="lbl_WarmReminder_OneServering" xml:space="preserve">
+    <value>会员必须完成已申请优惠的要求后，才能申请同一个账户的其他优惠 </value>
+  </data>
+  <data name="lbl_WarmReminder_OneServering_Example" xml:space="preserve">
+    <value>例：会员在完成体育博彩再存红利 的要求后，才可 再次申请 体育博彩生日红利。</value>
+  </data>
+  <data name="SelectionItem_No" xml:space="preserve">
+    <value>不，谢谢 。我不要申请此项红利。</value>
+  </data>
+  <data name="errorMessage_ModelStateInvalidBeforeSelectBonus" xml:space="preserve">
+    <value>请在填写正确资料后才选择红利</value>
+  </data>
+  <data name="errorMessage_Title" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="errorMessage_OneAccountOneRunningBonus" xml:space="preserve">
+    <value>会员必须完成已申请优惠的要求后，才能申请同一个账户的其他优惠</value>
+  </data>
+  <data name="errorMessage_SomethingWentWrong" xml:space="preserve">
+    <value>错误！请重新登陆。</value>
+  </data>
+  <data name="errorMessage_MinAcceptAmountBonus" xml:space="preserve">
+    <value>最低申请金额 {0}</value>
+  </data>
+  <data name="lbl_Title_BonusDetails" xml:space="preserve">
+    <value>红利记录</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_1" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_2" xml:space="preserve">
+    <value>Canceled</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_3" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_4" xml:space="preserve">
+    <value>Manual Approve</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_5" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_6" xml:space="preserve">
+    <value>Released</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_7" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="lbl_MemberBonusStatus_8" xml:space="preserve">
+    <value>Require Review</value>
+  </data>
+  <data name="eMessage_ClaimBonusFailed" xml:space="preserve">
+    <value>领取红利失败</value>
+  </data>
+  <data name="eMessage_ClaimBonusSuccessful" xml:space="preserve">
+    <value>领取红利成功 </value>
+  </data>
+  <data name="eMessage_ApplyBonusFailed" xml:space="preserve">
+    <value>申请红利失败</value>
+  </data>
+  <data name="eMessage_ApplyBonusSuccessful" xml:space="preserve">
+    <value>申请红利成功</value>
+  </data>
+  <data name="lbl_GivenBonusAmountTitle" xml:space="preserve">
+    <value>红利金额：</value>
+  </data>
+  <data name="lbl_ValidationErrorTitle" xml:space="preserve">
+    <value>错误：</value>
+  </data>
+  <data name="eMessage_ConfirmationForClaimBonus" xml:space="preserve">
+    <value>确定申请此红利？</value>
+  </data>
+  <data name="lbl_Title_WalletAmount" xml:space="preserve">
+    <value>Bonus Amount</value>
+  </data>
+  <data name="lbl_Title_WalletBonus" xml:space="preserve">
+    <value>Bonus Wallet</value>
+  </data>
+  <data name="lbl_Title_WalletTotal" xml:space="preserve">
+    <value>Total Amount</value>
+  </data>
+  <data name="lbl_Calendar_DateFrom" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="lbl_Calendar_DateTo" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="lbl_Calendar_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="lbl_Title_BonusHistory" xml:space="preserve">
+    <value>Bonus Record History</value>
+  </data>
+  <data name="lbl_Title_BonusClaim" xml:space="preserve">
+    <value>Bonus Claim</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_AppliedDate" xml:space="preserve">
+    <value>申请日期</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_BonusGiven" xml:space="preserve">
+    <value>所得红利</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_BonusRuleID" xml:space="preserve">
+    <value>红利名称</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_ExpiredDate" xml:space="preserve">
+    <value>过期日期</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_ReleaseTypeValue" xml:space="preserve">
+    <value>红利目标转状态</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_Status" xml:space="preserve">
+    <value>红利状态</value>
+  </data>
+  <data name="lbl_Title_BonusHistory_Account" xml:space="preserve">
+    <value>红利账户</value>
+  </data>
+  <data name="lbl_Title_Claim" xml:space="preserve">
+    <value>领取</value>
+  </data>
+  <data name="lbl_RecordNotFound" xml:space="preserve">
+    <value>无记录</value>
+  </data>
+  <data name="btn_cancelBonus" xml:space="preserve">
+    <value>取消红利</value>
+  </data>
+  <data name="btn_claimBonus" xml:space="preserve">
+    <value>领取红利</value>
+  </data>
+  <data name="lbl_Title_CancelBonusApply" xml:space="preserve">
+    <value>取消红利</value>
+  </data>
+  <data name="eMessage_ConfirmationForCancelBonus" xml:space="preserve">
+    <value>确定取消此红利申请？</value>
+  </data>
+  <data name="eMessage_CancelBonusFailed" xml:space="preserve">
+    <value>取消红利申请失败</value>
+  </data>
+  <data name="eMessage_CancelBonusSuccessful" xml:space="preserve">
+    <value>取消红利申请成功</value>
+  </data>
+</root>

@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IConnectix.GameCenter.Loggging
+{
+    public class DummyLogger : ILogger
+    {
+        public void LogError(Exception e, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            
+        }
+
+        public void LogInfo(string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            
+        }
+
+        public void LogWarn(object obj, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            
+        }
+
+        public void LogTrace(object target, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            
+        }
+    }
+}

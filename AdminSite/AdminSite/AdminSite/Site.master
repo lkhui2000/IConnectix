@@ -1,0 +1,133 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+
+<%@ Register Src="~/UserControls/SideMenu.ascx" TagPrefix="uc1" TagName="SideMenu" %>
+<%@ Register Src="~/UserControls/LanguageSelector.ascx" TagPrefix="uc1" TagName="LanguageSelector" %>
+<%@ Register Src="~/UserControls/UserMenu.ascx" TagPrefix="uc1" TagName="UserMenu" %>
+<%@ Register Src="~/UserControls/TimezoneSelector.ascx" TagPrefix="uc1" TagName="TimezoneSelector" %>
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+        <%: Styles.Render("~/Content/AjaxControlToolkit/Styles/Bundle") %>
+    </asp:PlaceHolder>
+
+    <link href="~/Styles/FontAwesome/css/font-awesome.css" rel="stylesheet" runat="server" />
+    <link href="~/Styles/Bootstrap/css/bootstrap.css" rel="stylesheet" runat="server" />
+    <link href="~/Scripts/BootstrapControls/bootstrap-multiselect/bootstrap-multiselect.css" rel="stylesheet" runat="server" />
+    <link href="~/Scripts/BootstrapControls/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css" rel="stylesheet" runat="server" />
+    <!--
+    <link href="~/Content/Bootstrap/customs/custom-theme.less" rel="stylesheet" runat="server"/>
+        -->
+    <link href="~/Styles/Site/Site.css" rel="stylesheet" runat="server" />
+
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server" >
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see http://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="respond" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <asp:ScriptReference Path="~/Scripts/AjaxControlToolkit/Bundle" />
+
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+        <%: Scripts.Render("~/bundles/moment") %>
+        <%: Scripts.Render("~/bundles/bootstrap") %>
+        <%: Scripts.Render("~/bundles/bootstrapcontrols") %>
+        <%: Scripts.Render("~/bundles/jquery.cookie") %>
+        <%: Scripts.Render("~/bundles/jquery.purl") %>
+        <%: Scripts.Render("~/bundles/jquery.blockui") %>
+        <%: Scripts.Render("~/bundles/jquery.colorbox") %>
+        <%: Scripts.Render("~/bundles/jquery.freetile") %>
+        <%: Scripts.Render("~/bundles/site") %>
+        <%: Scripts.Render("~/bundles/signalr") %>
+
+        <%: Scripts.Render("~/SignalR/Hubs") %>
+        
+        
+
+        <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+        </asp:ContentPlaceHolder>
+
+        <div class=" site-header dd-header navbar navbar-inverse navbar-fixed-top">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".site-sideMenu">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" runat="server" href="~/" id="lnkHome">
+                        <asp:Literal ID="litHeaderName" runat="server" meta:resourcekey="litHeaderNameResource1"></asp:Literal>
+                    </a>
+                </div>
+
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav navbar-right">
+                        <uc1:TimezoneSelector runat="server" ID="TimezoneSelector" />
+                        <uc1:LanguageSelector runat="server" ID="LanguageSelector" />
+                        <asp:LoginView runat="server" ViewStateMode="Disabled" ID="LoginView">
+                            <AnonymousTemplate>
+                                <li>
+                                    <a href="<%: SiteURL.LoginURL %>"> <span class="fa fa-sign-in"></span>  <asp:Literal ID="litLogin" runat="server" meta:resourcekey="litLoginResource1"></asp:Literal></a>
+                                </li>
+                            </AnonymousTemplate>
+                            <LoggedInTemplate>
+                                <uc1:UserMenu runat="server" id="UserMenu" />
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+                        
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="site-sideMenu collapse navbar-collapse dd-menu">
+            <uc1:SideMenu runat="server" ID="SideMenu" />
+        </div>
+
+        <div class="site-content dd-content">
+            <div class="container-fluid ">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <hr />
+            <footer class="site-footer">
+                <div class="container-fluid">
+                    <p class=" text-right">
+                        &copy; <%: DateTime.Now.Year %> - <asp:Literal ID="litFooterName" runat="server" meta:resourcekey="litFooterNameResource1"></asp:Literal>
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>

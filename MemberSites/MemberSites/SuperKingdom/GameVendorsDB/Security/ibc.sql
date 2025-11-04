@@ -1,0 +1,3 @@
+﻿CREATE SCHEMA [ibc]
+    AUTHORIZATION [dbo];
+

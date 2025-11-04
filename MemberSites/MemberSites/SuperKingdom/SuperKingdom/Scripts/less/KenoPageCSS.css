@@ -1,0 +1,71 @@
+﻿.kIcon {
+  background-image: url('../../Image/KenoPageImage/kenoIconList.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+}
+.kIcon.W88 {
+  background-position: -40px 0;
+}
+.kIcon.W88:hover {
+  background-position: -1034px 0;
+}
+.kIcon.IM {
+  background-position: -2275px 0;
+}
+.kIcon.BM1 {
+  background-position: -2025px 0;
+}
+.kIcon.BM2 {
+  background-position: -2525px 0;
+}
+body.bodyKeno {
+  background: url('../../Image/KenoPageImage/kenoBg1920.jpg') no-repeat top center fixed;
+  background-color: #000000;
+}
+#KenoContainerOuter {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+#KenoContainerOuter #KenoContainer {
+  max-width: 950px;
+  min-height: 500px;
+  margin: 0 auto;
+}
+#KenoContainerOuter #KenoContainer .k-products-title {
+  text-align: center;
+}
+#KenoContainerOuter #KenoContainer .k-products-title img {
+  max-width: 384px;
+  width: 100%;
+}
+#KenoContainerOuter #KenoContainer .k-products {
+  text-align: center;
+}
+#KenoContainerOuter #KenoContainer .k-products > div > a:nth-child(1) {
+  background-color: #B13E73;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bolder;
+  width: 120px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  border: 0;
+}
+#KenoContainerOuter #KenoContainer .k-products > div > a:nth-child(1):hover {
+  background-color: #72284a;
+}
+#KenoContainerOuter #KenoContainer .k-products > div > p:nth-child(2) {
+  font-size: 16px;
+  color: #FFC603;
+  font-weight: bolder;
+}
+#KenoContainerOuter #KenoContainer .k-products > div > p:nth-child(3) {
+  font-size: 14px;
+  color: white;
+  font-weight: bolder;
+}
+/*# sourceMappingURL=KenoPageCSS.css.map */

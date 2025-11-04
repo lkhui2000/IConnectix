@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="534f8b0736e64a7787d08e51656cd909" Name="Diagram1" ZoomLevel="101">
+        <EntityTypeShape EntityType="PaymentOfflineModel.OPPStatus" Width="1.5" PointX="2.625" PointY="4.375" />
+        <EntityTypeShape EntityType="PaymentOfflineModel.OPPCurrency" Width="1.5" PointX="3.375" PointY="8" />
+        <EntityTypeShape EntityType="PaymentOfflineModel.OPPTransfer" Width="1.5" PointX="5.625" PointY="0.75" />
+        <EntityTypeShape EntityType="PaymentOfflineModel.OTransferLog" Width="1.5" PointX="7.875" PointY="10.375" />
+        <AssociationConnector Association="PaymentOfflineModel.FK_Transaction_Currency" />
+        <AssociationConnector Association="PaymentOfflineModel.FK_Transfer_Status" />
+        <AssociationConnector Association="PaymentOfflineModel.FK_TransferLog_Transfer" />
+        <EntityTypeShape EntityType="PaymentOfflineModel.OPPAccount" Width="1.5" PointX="0.75" PointY="7" />
+        <AssociationConnector Association="PaymentOfflineModel.FK_Transaction_Account" />
+        <EntityTypeShape EntityType="PaymentOfflineModel.OPPBank" Width="1.5" PointX="3.375" PointY="1" />
+        <AssociationConnector Association="PaymentOfflineModel.FK_Transfer_Bank" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

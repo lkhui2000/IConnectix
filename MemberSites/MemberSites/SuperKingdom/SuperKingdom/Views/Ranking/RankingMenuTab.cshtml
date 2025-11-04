@@ -1,0 +1,22 @@
+﻿
+<div class="menuList">
+    @if (Request.IsAuthenticated)
+    {
+        <div class="menuListItem 0"><a href="/Ranking/RankingRebateNow">现官福利</a></div>
+        <div class="menuListItem 1"><a href="/Member/RankingProgress">升官日期（30天内）</a></div>
+        if (ViewData["RankID"] != "0")
+        {
+                <div class="menuListItem 2"> <a href="/Member/RankingProgress2">维持升官进度（60天期限）</a> </div>
+        }
+        <div class="menuListItem 3"><a href="/Ranking/RankingGuide">如何升官</a></div>
+        <div class="menuListItem 4"><a href="/Member/Ranking">官阶详情</a></div>
+    }
+    else
+    {
+        <div class="menuListItem 3"><a href="/Ranking/RankingGuide">如何升官</a></div>
+        <div class="menuListItem 4"><a href="/Member/Ranking">官阶详情</a></div>
+    }
+</div>
+<div class="menuList_divider">
+
+</div>

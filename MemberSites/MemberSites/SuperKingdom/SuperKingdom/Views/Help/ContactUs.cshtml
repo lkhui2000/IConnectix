@@ -1,0 +1,122 @@
+﻿@using LocalResourse = SuperKingdom.Views.Help.Resources.HelpResources;
+
+@{
+    ViewBag.Title = LocalResourse.headerNavTitle_ContactUs;
+}
+<body id="HelpContentBG">
+    <div class="helpContent" id="ContactUs">
+        <div class="container-fluid">
+            <div class="row">
+                @{Html.RenderAction("HeaderNavigation", "Help");}
+            </div>
+            <div class="row">
+                <div class="helpContentInner">
+                    <div class="col-md-10 col-md-offset-2 col-lg-10 col-lg-offset-2">
+                        <p>
+                            <h1>@LocalResourse.headerNavTitle_ContactUs</h1>
+                        </p>
+                        <p>
+                            无论是任何业务疑问，或您想让我们知道我们做的如何，您可以用多种途径来联系我们。
+                        </p>
+                        <p>
+                            豪城专业的客服团队将为您一一解答。
+                        </p>
+                        <p>
+                            我们目前提供中文的客户服务。他们将竭诚为您提供24/7全天候的在线服务。
+                        </p>
+                        <br />
+                        <p>
+                            您也可通过以下方式联系我们：
+                        </p>
+                    </div>
+                    <div class="helpContentInnerBottom">
+                        <div class="col-md-10 col-md-offset-2 col-lg-10 col-lg-offset-2">
+                            <div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <a href="@ViewBag.LiveChatUrl" target="_blank">
+                                                    <img src="~/Image/ErrorImage/LiveChat.png" />
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <a href="@ViewBag.LiveChatUrl" target="_blank">点击一下</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <img src="~/Image/ErrorImage/QQ.png" />
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div>@ViewBag.QQ</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <img src="~/Image/ErrorImage/WeChat.png" />
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div>@ViewBag.WeChat</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <img src="~/Image/ErrorImage/Skype.png" />
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div>@ViewBag.Skype</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <div>
+                                                <a href="mailto:@ViewBag.CustomerServiceEmail"><img src="~/Image/ErrorImage/Email.png" /></a>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div>
+                                                <a href="mailto:@ViewBag.CustomerServiceEmail">@ViewBag.CustomerServiceEmail</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="HelpBottomContentDevider"></div>
+</body>

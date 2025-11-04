@@ -1,0 +1,119 @@
+﻿@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource;
+@using RebateResources = SuperKingdom.Views.Rebate.Resources.RebateResource;
+@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = (int)EnumValue.MenuID.PG_H_Rebate }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_Rebate)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        @if ((IEnumerable<IConnectix.GameCenter.Ranking.DataModel.Get_Rebate_Settle_DateRange_ByMemberID1_Result>)ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+                        <tr class="tr_title">
+                            <th data-sortable="true" style="color:black">
+                                @*@Html.DisplayNameFor(model => model.AppliedDate)*@
+                                @RebateResources.lbl_Title_RebateAppliedDate
+                            </th>
+                            <th style="color:black">
+                                @*@Html.DisplayNameFor(model => model.ExpiredDate)*@
+                                @RebateResources.lbl_Title_RebateDateRange
+                            </th>
+                            <th style="color:black">
+                                @*@Html.DisplayNameFor(model => model.BonusGiven)*@
+                                @RebateResources.lbl_Title_RebateAmount
+                            </th>
+                            <th>
+                                @*@Html.DisplayNameFor(model => model.Status)*@
+                                @*@LocalResourse.*@
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data">
+                                <td>
+                                    @item.RebateDateApplied
+                                </td>
+                                <td>
+                                    @item.RebateDateRange
+                                </td>
+                                <td>
+                                    @item.RebateAmount
+                                </td>
+                                <td>
+                                    @if (item.StatusCode == "Withdrawable")
+                                    { 
+                                        <button class="btn btn-default btn-block" onclick="claimRebate()">@RebateResources.btn_claimRebate</button>
+                                    }
+                                </td>
+                               
+
+                                @*<td>@item.CreatedDate.ToString()</td>*@
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+
+    </div>
+</div>
+<script>
+
+
+
+
+    function claimRebate() {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", " @RebateResources.eMessage_ConfirmationForClaimBonus", fireClaimRebate, memberRebateID);
+    }
+
+    function fireClaimRebate(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("MemberClaimRebate", "Rebate")',
+                data: "",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+
+
+    function refreshThisPage() {
+        menuClick('@((int)EnumValue.MenuID.PG_H_Rebate)');
+    }
+</script>

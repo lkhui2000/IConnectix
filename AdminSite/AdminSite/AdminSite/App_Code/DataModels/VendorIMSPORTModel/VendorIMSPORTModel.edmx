@@ -1,0 +1,1395 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VendorIMSPORTModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="AccountName" />
+          </Key>
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AccessKey" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="LastGetBetHistoryDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="APICall">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MethodCalled" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="20" />
+          <Property Name="MessageSent" Type="nvarchar(max)" />
+          <Property Name="MessageReceived" Type="nvarchar(max)" />
+          <Property Name="Code" Type="int" />
+          <Property Name="Msg" Type="nvarchar" MaxLength="200" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="APIMethod">
+          <Key>
+            <PropertyRef Name="Method" />
+          </Key>
+          <Property Name="Method" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="APIResponse">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MessageReceived" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="20" />
+          <Property Name="MessageSent" Type="nvarchar(max)" />
+          <Property Name="Code" Type="int" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="APIUrl">
+          <Key>
+            <PropertyRef Name="CallType" />
+            <PropertyRef Name="SiteDomain" />
+            <PropertyRef Name="AccountName" />
+          </Key>
+          <Property Name="CallType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="SiteDomain" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Url" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="APIUrlCallType">
+          <Key>
+            <PropertyRef Name="CallType" />
+          </Key>
+          <Property Name="CallType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="BetHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RecordXml" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="betId" Type="bigint" Nullable="false" />
+          <Property Name="betTime" Type="datetime" />
+          <Property Name="memberCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="matchDateTime" Type="datetime" />
+          <Property Name="sportsName" Type="nvarchar" MaxLength="50" />
+          <Property Name="matchID" Type="bigint" />
+          <Property Name="leagueName" Type="nvarchar" MaxLength="200" />
+          <Property Name="homeTeam" Type="nvarchar" MaxLength="200" />
+          <Property Name="awayTeam" Type="nvarchar" MaxLength="200" />
+          <Property Name="favouriteTeamFlag" Type="nvarchar" MaxLength="50" />
+          <Property Name="betType" Type="nvarchar" MaxLength="20" />
+          <Property Name="selection" Type="nvarchar" MaxLength="50" />
+          <Property Name="handicap" Type="decimal" Precision="8" Scale="4" />
+          <Property Name="oddsType" Type="nvarchar" MaxLength="10" />
+          <Property Name="odds" Type="decimal" Precision="8" Scale="4" />
+          <Property Name="currency" Type="nchar" MaxLength="3" />
+          <Property Name="betAmt" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="result" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="settled" Type="bit" />
+          <Property Name="betCancelled" Type="bit" />
+          <Property Name="bettingMethod" Type="nvarchar" MaxLength="20" />
+          <Property Name="BTStatus" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="BetType">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Label" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CheckBalance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="bigint" Nullable="false" />
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="CallID" Type="bigint" />
+          <Property Name="Balance" Type="decimal" Precision="20" Scale="4" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="VendorCurrencyCode" Type="nchar" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="ErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Message" Type="nvarchar" MaxLength="500" />
+          <Property Name="Source" Type="nvarchar" MaxLength="500" />
+          <Property Name="Detail" Type="nvarchar(max)" />
+          <Property Name="RefTableName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Application" Type="nvarchar" MaxLength="50" />
+          <Property Name="LogLevel" Type="nvarchar" MaxLength="20" />
+          <Property Name="Resolved" Type="bit" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ShortCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="VendorMemberID" />
+          </Key>
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" />
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nchar" MaxLength="3" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="AuthenticateToken" Type="nvarchar" MaxLength="128" />
+          <Property Name="AuthenticateIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="AuthenticateDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ResponseCode">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Msg" Type="nvarchar" MaxLength="80" />
+          <Property Name="Description" Type="nvarchar" MaxLength="400" />
+        </EntityType>
+        <EntityType Name="Site">
+          <Key>
+            <PropertyRef Name="SiteName" />
+          </Key>
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ShortCode" Type="nchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SportType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="bigint" Nullable="false" />
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="CallID" Type="bigint" />
+          <Property Name="Amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="DirectionCode" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="TransactionID" Type="varchar" MaxLength="20" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TransferDirection">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="char" MaxLength="1" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_APICall_APIMethod">
+          <End Role="APIMethod" Type="Self.APIMethod" Multiplicity="1" />
+          <End Role="APICall" Type="Self.APICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APIMethod">
+              <PropertyRef Name="Method" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="MethodCalled" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APICall_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="APICall" Type="Self.APICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APICall_ResponseCode">
+          <End Role="ResponseCode" Type="Self.ResponseCode" Multiplicity="0..1" />
+          <End Role="APICall" Type="Self.APICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ResponseCode">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="Code" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIResponse_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="APIResponse" Type="Self.APIResponse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="APIResponse">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIResponse_ResponseCode">
+          <End Role="ResponseCode" Type="Self.ResponseCode" Multiplicity="0..1" />
+          <End Role="APIResponse" Type="Self.APIResponse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ResponseCode">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APIResponse">
+              <PropertyRef Name="Code" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIUrl_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="APIUrl" Type="Self.APIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIUrl_APIUrlCallType">
+          <End Role="APIUrlCallType" Type="Self.APIUrlCallType" Multiplicity="1" />
+          <End Role="APIUrl" Type="Self.APIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APIUrlCallType">
+              <PropertyRef Name="CallType" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="CallType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIUrl_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="APIUrl" Type="Self.APIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="SiteName" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="SiteDomain" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_BetType">
+          <End Role="BetType" Type="Self.BetType" Multiplicity="0..1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetType">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="betType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="currency" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="memberCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CheckBalance_APICall">
+          <End Role="APICall" Type="Self.APICall" Multiplicity="0..1" />
+          <End Role="CheckBalance" Type="Self.CheckBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APICall">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CheckBalance">
+              <PropertyRef Name="CallID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CheckBalance_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="CheckBalance" Type="Self.CheckBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="CheckBalance">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Site">
+          <End Role="Site" Type="Self.Site" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="SiteName" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="SiteName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_APICall">
+          <End Role="APICall" Type="Self.APICall" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APICall">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CallID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_TransferDirection">
+          <End Role="TransferDirection" Type="Self.TransferDirection" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferDirection">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="DirectionCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorIMSPORTModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="APICall" EntityType="Self.APICall" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="APIMethod" EntityType="Self.APIMethod" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="APIResponse" EntityType="Self.APIResponse" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="APIUrl" EntityType="Self.APIUrl" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="APIUrlCallType" EntityType="Self.APIUrlCallType" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="BetHistory" EntityType="Self.BetHistory" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="BetType" EntityType="Self.BetType" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="CheckBalance" EntityType="Self.CheckBalance" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="ErrorLog" EntityType="Self.ErrorLog" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="Language" EntityType="Self.Language" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="ResponseCode" EntityType="Self.ResponseCode" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="Site" EntityType="Self.Site" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="SportType" EntityType="Self.SportType" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="imsport" store:Type="Tables" />
+          <EntitySet Name="TransferDirection" EntityType="Self.TransferDirection" Schema="imsport" store:Type="Tables" />
+          <AssociationSet Name="FK_APICall_APIMethod" Association="Self.FK_APICall_APIMethod">
+            <End Role="APIMethod" EntitySet="APIMethod" />
+            <End Role="APICall" EntitySet="APICall" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APICall_Member" Association="Self.FK_APICall_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="APICall" EntitySet="APICall" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APICall_ResponseCode" Association="Self.FK_APICall_ResponseCode">
+            <End Role="ResponseCode" EntitySet="ResponseCode" />
+            <End Role="APICall" EntitySet="APICall" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIResponse_Member" Association="Self.FK_APIResponse_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="APIResponse" EntitySet="APIResponse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIResponse_ResponseCode" Association="Self.FK_APIResponse_ResponseCode">
+            <End Role="ResponseCode" EntitySet="ResponseCode" />
+            <End Role="APIResponse" EntitySet="APIResponse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIUrl_Account" Association="Self.FK_APIUrl_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="APIUrl" EntitySet="APIUrl" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIUrl_APIUrlCallType" Association="Self.FK_APIUrl_APIUrlCallType">
+            <End Role="APIUrlCallType" EntitySet="APIUrlCallType" />
+            <End Role="APIUrl" EntitySet="APIUrl" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIUrl_Site" Association="Self.FK_APIUrl_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="APIUrl" EntitySet="APIUrl" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Account" Association="Self.FK_BetHistory_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_BetType" Association="Self.FK_BetHistory_BetType">
+            <End Role="BetType" EntitySet="BetType" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Currency" Association="Self.FK_BetHistory_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Member" Association="Self.FK_BetHistory_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CheckBalance_APICall" Association="Self.FK_CheckBalance_APICall">
+            <End Role="APICall" EntitySet="APICall" />
+            <End Role="CheckBalance" EntitySet="CheckBalance" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CheckBalance_Member" Association="Self.FK_CheckBalance_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="CheckBalance" EntitySet="CheckBalance" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Account" Association="Self.FK_Member_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Site" Association="Self.FK_Member_Site">
+            <End Role="Site" EntitySet="Site" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_APICall" Association="Self.FK_Transfer_APICall">
+            <End Role="APICall" EntitySet="APICall" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Member" Association="Self.FK_Transfer_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_TransferDirection" Association="Self.FK_Transfer_TransferDirection">
+            <End Role="TransferDirection" EntitySet="TransferDirection" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VendorIMSPORTModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="IMSPORTAccount">
+          <Key>
+            <PropertyRef Name="AccountName" />
+          </Key>
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AccessKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="LastGetBetHistoryDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="APIUrls" Relationship="Self.FK_APIUrl_Account" FromRole="Account" ToRole="APIUrl" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Account" FromRole="Account" ToRole="Member" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorIMSPORTModel.FK_BetHistory_Account" FromRole="IMSPORTAccount" ToRole="BetHistory" />
+        </EntityType>
+        <EntityType Name="IMSPORTAPICall">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MethodCalled" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VendorMemberID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MessageSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MessageReceived" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="Int32" />
+          <Property Name="Msg" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="APIMethod" Relationship="Self.FK_APICall_APIMethod" FromRole="APICall" ToRole="APIMethod" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_APICall_Member" FromRole="APICall" ToRole="Member" />
+          <NavigationProperty Name="ResponseCode" Relationship="Self.FK_APICall_ResponseCode" FromRole="APICall" ToRole="ResponseCode" />
+          <NavigationProperty Name="CheckBalances" Relationship="Self.FK_CheckBalance_APICall" FromRole="APICall" ToRole="CheckBalance" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_APICall" FromRole="APICall" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="IMSPORTAPIMethod">
+          <Key>
+            <PropertyRef Name="Method" />
+          </Key>
+          <Property Name="Method" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APICalls" Relationship="Self.FK_APICall_APIMethod" FromRole="APIMethod" ToRole="APICall" />
+        </EntityType>
+        <EntityType Name="IMSPORTAPIResponse">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MessageReceived" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="VendorMemberID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MessageSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="Int32" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_APIResponse_Member" FromRole="APIResponse" ToRole="Member" />
+          <NavigationProperty Name="ResponseCode" Relationship="Self.FK_APIResponse_ResponseCode" FromRole="APIResponse" ToRole="ResponseCode" />
+        </EntityType>
+        <EntityType Name="IMSPORTAPIUrl">
+          <Key>
+            <PropertyRef Name="CallType" />
+            <PropertyRef Name="SiteDomain" />
+            <PropertyRef Name="AccountName" />
+          </Key>
+          <Property Name="CallType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SiteDomain" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Url" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Account" Relationship="Self.FK_APIUrl_Account" FromRole="APIUrl" ToRole="Account" />
+          <NavigationProperty Name="APIUrlCallType" Relationship="Self.FK_APIUrl_APIUrlCallType" FromRole="APIUrl" ToRole="APIUrlCallType" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_APIUrl_Site" FromRole="APIUrl" ToRole="Site" />
+        </EntityType>
+        <EntityType Name="IMSPORTAPIUrlCallType">
+          <Key>
+            <PropertyRef Name="CallType" />
+          </Key>
+          <Property Name="CallType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APIUrls" Relationship="Self.FK_APIUrl_APIUrlCallType" FromRole="APIUrlCallType" ToRole="APIUrl" />
+        </EntityType>
+        <EntityType Name="IMSPORTBetType">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Label" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorIMSPORTModel.FK_BetHistory_BetType" FromRole="IMSPORTBetType" ToRole="BetHistory" />
+        </EntityType>
+        <EntityType Name="IMSPORTCheckBalance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="Int64" Nullable="false" />
+          <Property Name="VendorMemberID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CallID" Type="Int64" />
+          <Property Name="Balance" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="APICall" Relationship="Self.FK_CheckBalance_APICall" FromRole="CheckBalance" ToRole="APICall" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_CheckBalance_Member" FromRole="CheckBalance" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="IMSPORTCurrency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Currency" FromRole="Currency" ToRole="Member" />
+          <Property Name="VendorCurrencyCode" Type="String" MaxLength="3" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorIMSPORTModel.FK_BetHistory_Currency" FromRole="IMSPORTCurrency" ToRole="BetHistory" />
+        </EntityType>
+        <EntityType Name="IMSPORTErrorLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Message" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Source" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Detail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RefTableName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LogLevel" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Resolved" Type="Boolean" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="IMSPORTLanguage">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="IMSPORTMember">
+          <Key>
+            <PropertyRef Name="VendorMemberID" />
+          </Key>
+          <Property Name="VendorMemberID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="AuthenticateToken" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticateIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticateDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Account" Relationship="Self.FK_Member_Account" FromRole="Member" ToRole="Account" />
+          <NavigationProperty Name="APICalls" Relationship="Self.FK_APICall_Member" FromRole="Member" ToRole="APICall" />
+          <NavigationProperty Name="APIResponses" Relationship="Self.FK_APIResponse_Member" FromRole="Member" ToRole="APIResponse" />
+          <NavigationProperty Name="CheckBalances" Relationship="Self.FK_CheckBalance_Member" FromRole="Member" ToRole="CheckBalance" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_Member_Currency" FromRole="Member" ToRole="Currency" />
+          <NavigationProperty Name="Site" Relationship="Self.FK_Member_Site" FromRole="Member" ToRole="Site" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_Member" FromRole="Member" ToRole="Transfer" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorIMSPORTModel.FK_BetHistory_Member" FromRole="IMSPORTMember" ToRole="BetHistory" />
+        </EntityType>
+        <EntityType Name="IMSPORTResponseCode">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Msg" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="400" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APICalls" Relationship="Self.FK_APICall_ResponseCode" FromRole="ResponseCode" ToRole="APICall" />
+          <NavigationProperty Name="APIResponses" Relationship="Self.FK_APIResponse_ResponseCode" FromRole="ResponseCode" ToRole="APIResponse" />
+        </EntityType>
+        <EntityType Name="IMSPORTSite">
+          <Key>
+            <PropertyRef Name="SiteName" />
+          </Key>
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ShortCode" Type="String" MaxLength="3" FixedLength="true" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="APIUrls" Relationship="Self.FK_APIUrl_Site" FromRole="Site" ToRole="APIUrl" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Site" FromRole="Site" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="IMSPORTSportType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="IMSPORTTransfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="Int64" Nullable="false" />
+          <Property Name="VendorMemberID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CallID" Type="Int64" />
+          <Property Name="Amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="DirectionCode" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="TransactionID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="APICall" Relationship="Self.FK_Transfer_APICall" FromRole="Transfer" ToRole="APICall" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Transfer_Member" FromRole="Transfer" ToRole="Member" />
+          <NavigationProperty Name="TransferDirection" Relationship="Self.FK_Transfer_TransferDirection" FromRole="Transfer" ToRole="TransferDirection" />
+        </EntityType>
+        <EntityType Name="IMSPORTTransferDirection">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="1" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_TransferDirection" FromRole="TransferDirection" ToRole="Transfer" />
+        </EntityType>
+        <Association Name="FK_APIUrl_Account">
+          <End Role="Account" Type="VendorIMSPORTModel.IMSPORTAccount" Multiplicity="1" />
+          <End Role="APIUrl" Type="VendorIMSPORTModel.IMSPORTAPIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Account">
+          <End Role="Account" Type="VendorIMSPORTModel.IMSPORTAccount" Multiplicity="1" />
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APICall_APIMethod">
+          <End Role="APIMethod" Type="VendorIMSPORTModel.IMSPORTAPIMethod" Multiplicity="1" />
+          <End Role="APICall" Type="VendorIMSPORTModel.IMSPORTAPICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APIMethod">
+              <PropertyRef Name="Method" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="MethodCalled" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APICall_Member">
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="0..1" />
+          <End Role="APICall" Type="VendorIMSPORTModel.IMSPORTAPICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APICall_ResponseCode">
+          <End Role="ResponseCode" Type="VendorIMSPORTModel.IMSPORTResponseCode" Multiplicity="0..1" />
+          <End Role="APICall" Type="VendorIMSPORTModel.IMSPORTAPICall" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ResponseCode">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APICall">
+              <PropertyRef Name="Code" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CheckBalance_APICall">
+          <End Role="APICall" Type="VendorIMSPORTModel.IMSPORTAPICall" Multiplicity="0..1" />
+          <End Role="CheckBalance" Type="VendorIMSPORTModel.IMSPORTCheckBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APICall">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CheckBalance">
+              <PropertyRef Name="CallID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_APICall">
+          <End Role="APICall" Type="VendorIMSPORTModel.IMSPORTAPICall" Multiplicity="0..1" />
+          <End Role="Transfer" Type="VendorIMSPORTModel.IMSPORTTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APICall">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CallID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIResponse_Member">
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="0..1" />
+          <End Role="APIResponse" Type="VendorIMSPORTModel.IMSPORTAPIResponse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="APIResponse">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIResponse_ResponseCode">
+          <End Role="ResponseCode" Type="VendorIMSPORTModel.IMSPORTResponseCode" Multiplicity="0..1" />
+          <End Role="APIResponse" Type="VendorIMSPORTModel.IMSPORTAPIResponse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ResponseCode">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APIResponse">
+              <PropertyRef Name="Code" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIUrl_APIUrlCallType">
+          <End Role="APIUrlCallType" Type="VendorIMSPORTModel.IMSPORTAPIUrlCallType" Multiplicity="1" />
+          <End Role="APIUrl" Type="VendorIMSPORTModel.IMSPORTAPIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APIUrlCallType">
+              <PropertyRef Name="CallType" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="CallType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APIUrl_Site">
+          <End Role="Site" Type="VendorIMSPORTModel.IMSPORTSite" Multiplicity="1" />
+          <End Role="APIUrl" Type="VendorIMSPORTModel.IMSPORTAPIUrl" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="SiteName" />
+            </Principal>
+            <Dependent Role="APIUrl">
+              <PropertyRef Name="SiteDomain" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CheckBalance_Member">
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="1" />
+          <End Role="CheckBalance" Type="VendorIMSPORTModel.IMSPORTCheckBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="CheckBalance">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="VendorIMSPORTModel.IMSPORTCurrency" Multiplicity="1" />
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Site">
+          <End Role="Site" Type="VendorIMSPORTModel.IMSPORTSite" Multiplicity="1" />
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Site">
+              <PropertyRef Name="SiteName" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="SiteName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Member">
+          <End Role="Member" Type="VendorIMSPORTModel.IMSPORTMember" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorIMSPORTModel.IMSPORTTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="VendorMemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_TransferDirection">
+          <End Role="TransferDirection" Type="VendorIMSPORTModel.IMSPORTTransferDirection" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorIMSPORTModel.IMSPORTTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferDirection">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="DirectionCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorIMSPORTDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="IMSPORTAccounts" EntityType="VendorIMSPORTModel.IMSPORTAccount" />
+          <EntitySet Name="IMSPORTAPICalls" EntityType="VendorIMSPORTModel.IMSPORTAPICall" />
+          <EntitySet Name="IMSPORTAPIMethods" EntityType="VendorIMSPORTModel.IMSPORTAPIMethod" />
+          <EntitySet Name="IMSPORTAPIResponses" EntityType="VendorIMSPORTModel.IMSPORTAPIResponse" />
+          <EntitySet Name="IMSPORTAPIUrls" EntityType="VendorIMSPORTModel.IMSPORTAPIUrl" />
+          <EntitySet Name="IMSPORTAPIUrlCallTypes" EntityType="VendorIMSPORTModel.IMSPORTAPIUrlCallType" />
+          <EntitySet Name="IMSPORTBetTypes" EntityType="VendorIMSPORTModel.IMSPORTBetType" />
+          <EntitySet Name="IMSPORTCheckBalances" EntityType="VendorIMSPORTModel.IMSPORTCheckBalance" />
+          <EntitySet Name="IMSPORTCurrencies" EntityType="VendorIMSPORTModel.IMSPORTCurrency" />
+          <EntitySet Name="IMSPORTErrorLogs" EntityType="VendorIMSPORTModel.IMSPORTErrorLog" />
+          <EntitySet Name="IMSPORTLanguages" EntityType="VendorIMSPORTModel.IMSPORTLanguage" />
+          <EntitySet Name="IMSPORTMembers" EntityType="VendorIMSPORTModel.IMSPORTMember" />
+          <EntitySet Name="IMSPORTResponseCodes" EntityType="VendorIMSPORTModel.IMSPORTResponseCode" />
+          <EntitySet Name="IMSPORTSites" EntityType="VendorIMSPORTModel.IMSPORTSite" />
+          <EntitySet Name="IMSPORTSportTypes" EntityType="VendorIMSPORTModel.IMSPORTSportType" />
+          <EntitySet Name="IMSPORTTransfers" EntityType="VendorIMSPORTModel.IMSPORTTransfer" />
+          <EntitySet Name="IMSPORTTransferDirections" EntityType="VendorIMSPORTModel.IMSPORTTransferDirection" />
+          <AssociationSet Name="FK_APIUrl_Account" Association="Self.FK_APIUrl_Account">
+            <End Role="Account" EntitySet="IMSPORTAccounts" />
+            <End Role="APIUrl" EntitySet="IMSPORTAPIUrls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Account" Association="Self.FK_Member_Account">
+            <End Role="Account" EntitySet="IMSPORTAccounts" />
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APICall_APIMethod" Association="Self.FK_APICall_APIMethod">
+            <End Role="APIMethod" EntitySet="IMSPORTAPIMethods" />
+            <End Role="APICall" EntitySet="IMSPORTAPICalls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APICall_Member" Association="Self.FK_APICall_Member">
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+            <End Role="APICall" EntitySet="IMSPORTAPICalls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APICall_ResponseCode" Association="Self.FK_APICall_ResponseCode">
+            <End Role="ResponseCode" EntitySet="IMSPORTResponseCodes" />
+            <End Role="APICall" EntitySet="IMSPORTAPICalls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CheckBalance_APICall" Association="Self.FK_CheckBalance_APICall">
+            <End Role="APICall" EntitySet="IMSPORTAPICalls" />
+            <End Role="CheckBalance" EntitySet="IMSPORTCheckBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_APICall" Association="Self.FK_Transfer_APICall">
+            <End Role="APICall" EntitySet="IMSPORTAPICalls" />
+            <End Role="Transfer" EntitySet="IMSPORTTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIResponse_Member" Association="Self.FK_APIResponse_Member">
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+            <End Role="APIResponse" EntitySet="IMSPORTAPIResponses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIResponse_ResponseCode" Association="Self.FK_APIResponse_ResponseCode">
+            <End Role="ResponseCode" EntitySet="IMSPORTResponseCodes" />
+            <End Role="APIResponse" EntitySet="IMSPORTAPIResponses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIUrl_APIUrlCallType" Association="Self.FK_APIUrl_APIUrlCallType">
+            <End Role="APIUrlCallType" EntitySet="IMSPORTAPIUrlCallTypes" />
+            <End Role="APIUrl" EntitySet="IMSPORTAPIUrls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APIUrl_Site" Association="Self.FK_APIUrl_Site">
+            <End Role="Site" EntitySet="IMSPORTSites" />
+            <End Role="APIUrl" EntitySet="IMSPORTAPIUrls" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CheckBalance_Member" Association="Self.FK_CheckBalance_Member">
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+            <End Role="CheckBalance" EntitySet="IMSPORTCheckBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="IMSPORTCurrencies" />
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Site" Association="Self.FK_Member_Site">
+            <End Role="Site" EntitySet="IMSPORTSites" />
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Member" Association="Self.FK_Transfer_Member">
+            <End Role="Member" EntitySet="IMSPORTMembers" />
+            <End Role="Transfer" EntitySet="IMSPORTTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_TransferDirection" Association="Self.FK_Transfer_TransferDirection">
+            <End Role="TransferDirection" EntitySet="IMSPORTTransferDirections" />
+            <End Role="Transfer" EntitySet="IMSPORTTransfers" />
+          </AssociationSet>
+          <EntitySet Name="IMSPORTBetHistories" EntityType="VendorIMSPORTModel.IMSPORTBetHistory" />
+          <AssociationSet Name="FK_BetHistory_Account" Association="VendorIMSPORTModel.FK_BetHistory_Account">
+            <End Role="IMSPORTAccount" EntitySet="IMSPORTAccounts" />
+            <End Role="BetHistory" EntitySet="IMSPORTBetHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_BetType" Association="VendorIMSPORTModel.FK_BetHistory_BetType">
+            <End Role="IMSPORTBetType" EntitySet="IMSPORTBetTypes" />
+            <End Role="BetHistory" EntitySet="IMSPORTBetHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Currency" Association="VendorIMSPORTModel.FK_BetHistory_Currency">
+            <End Role="IMSPORTCurrency" EntitySet="IMSPORTCurrencies" />
+            <End Role="BetHistory" EntitySet="IMSPORTBetHistories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Member" Association="VendorIMSPORTModel.FK_BetHistory_Member">
+            <End Role="IMSPORTMember" EntitySet="IMSPORTMembers" />
+            <End Role="BetHistory" EntitySet="IMSPORTBetHistories" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="IMSPORTBetHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RecordXml" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="betId" Type="Int64" Nullable="false" />
+          <Property Name="betTime" Type="DateTime" Precision="3" />
+          <Property Name="memberCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="matchDateTime" Type="DateTime" Precision="3" />
+          <Property Name="sportsName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="matchID" Type="Int64" />
+          <Property Name="leagueName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="homeTeam" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="awayTeam" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="favouriteTeamFlag" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="betType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="selection" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="handicap" Type="Decimal" Precision="8" Scale="4" />
+          <Property Name="oddsType" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="odds" Type="Decimal" Precision="8" Scale="4" />
+          <Property Name="currency" Type="String" MaxLength="3" FixedLength="true" Unicode="true" />
+          <Property Name="betAmt" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="result" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="settled" Type="Boolean" />
+          <Property Name="betCancelled" Type="Boolean" />
+          <Property Name="bettingMethod" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BTStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="VendorIMSPORTModel.FK_BetHistory_Account" FromRole="BetHistory" ToRole="IMSPORTAccount" />
+          <NavigationProperty Name="BetType1" Relationship="VendorIMSPORTModel.FK_BetHistory_BetType" FromRole="BetHistory" ToRole="IMSPORTBetType" />
+          <NavigationProperty Name="Currency1" Relationship="VendorIMSPORTModel.FK_BetHistory_Currency" FromRole="BetHistory" ToRole="IMSPORTCurrency" />
+          <NavigationProperty Name="Member" Relationship="VendorIMSPORTModel.FK_BetHistory_Member" FromRole="BetHistory" ToRole="IMSPORTMember" />
+        </EntityType>
+        <Association Name="FK_BetHistory_Account">
+          <End Type="VendorIMSPORTModel.IMSPORTAccount" Role="IMSPORTAccount" Multiplicity="1" />
+          <End Type="VendorIMSPORTModel.IMSPORTBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMSPORTAccount">
+              <PropertyRef Name="AccountName" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_BetType">
+          <End Type="VendorIMSPORTModel.IMSPORTBetType" Role="IMSPORTBetType" Multiplicity="0..1" />
+          <End Type="VendorIMSPORTModel.IMSPORTBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMSPORTBetType">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="betType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Currency">
+          <End Type="VendorIMSPORTModel.IMSPORTCurrency" Role="IMSPORTCurrency" Multiplicity="0..1" />
+          <End Type="VendorIMSPORTModel.IMSPORTBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMSPORTCurrency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="currency" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Member">
+          <End Type="VendorIMSPORTModel.IMSPORTMember" Role="IMSPORTMember" Multiplicity="0..1" />
+          <End Type="VendorIMSPORTModel.IMSPORTBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMSPORTMember">
+              <PropertyRef Name="VendorMemberID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="memberCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VendorIMSPORTModelStoreContainer" CdmEntityContainer="VendorIMSPORTDataContext">
+          <EntitySetMapping Name="IMSPORTAccounts">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAccount">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="AccessKey" ColumnName="AccessKey" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="LastGetBetHistoryDate" ColumnName="LastGetBetHistoryDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTAPICalls">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAPICall">
+              <MappingFragment StoreEntitySet="APICall">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MethodCalled" ColumnName="MethodCalled" />
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="MessageSent" ColumnName="MessageSent" />
+                <ScalarProperty Name="MessageReceived" ColumnName="MessageReceived" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Msg" ColumnName="Msg" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTAPIMethods">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAPIMethod">
+              <MappingFragment StoreEntitySet="APIMethod">
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTAPIResponses">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAPIResponse">
+              <MappingFragment StoreEntitySet="APIResponse">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MessageReceived" ColumnName="MessageReceived" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="MessageSent" ColumnName="MessageSent" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTAPIUrls">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAPIUrl">
+              <MappingFragment StoreEntitySet="APIUrl">
+                <ScalarProperty Name="CallType" ColumnName="CallType" />
+                <ScalarProperty Name="SiteDomain" ColumnName="SiteDomain" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTAPIUrlCallTypes">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTAPIUrlCallType">
+              <MappingFragment StoreEntitySet="APIUrlCallType">
+                <ScalarProperty Name="CallType" ColumnName="CallType" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTBetTypes">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTBetType">
+              <MappingFragment StoreEntitySet="BetType">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Label" ColumnName="Label" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTCheckBalances">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTCheckBalance">
+              <MappingFragment StoreEntitySet="CheckBalance">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="CallID" ColumnName="CallID" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTCurrencies">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTCurrency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="VendorCurrencyCode" ColumnName="VendorCurrencyCode" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTErrorLogs">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTErrorLog">
+              <MappingFragment StoreEntitySet="ErrorLog">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="Detail" ColumnName="Detail" />
+                <ScalarProperty Name="RefTableName" ColumnName="RefTableName" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="Application" ColumnName="Application" />
+                <ScalarProperty Name="LogLevel" ColumnName="LogLevel" />
+                <ScalarProperty Name="Resolved" ColumnName="Resolved" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTLanguages">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTLanguage">
+              <MappingFragment StoreEntitySet="Language">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ShortCode" ColumnName="ShortCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTMembers">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTMember">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="AuthenticateToken" ColumnName="AuthenticateToken" />
+                <ScalarProperty Name="AuthenticateIP" ColumnName="AuthenticateIP" />
+                <ScalarProperty Name="AuthenticateDate" ColumnName="AuthenticateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTResponseCodes">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTResponseCode">
+              <MappingFragment StoreEntitySet="ResponseCode">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Msg" ColumnName="Msg" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTSites">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTSite">
+              <MappingFragment StoreEntitySet="Site">
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="ShortCode" ColumnName="ShortCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTSportTypes">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTSportType">
+              <MappingFragment StoreEntitySet="SportType">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTTransfers">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTTransfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="CallID" ColumnName="CallID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="DirectionCode" ColumnName="DirectionCode" />
+                <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTTransferDirections">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTTransferDirection">
+              <MappingFragment StoreEntitySet="TransferDirection">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMSPORTBetHistories">
+            <EntityTypeMapping TypeName="VendorIMSPORTModel.IMSPORTBetHistory">
+              <MappingFragment StoreEntitySet="BetHistory">
+                <ScalarProperty Name="BTStatus" ColumnName="BTStatus" />
+                <ScalarProperty Name="bettingMethod" ColumnName="bettingMethod" />
+                <ScalarProperty Name="betCancelled" ColumnName="betCancelled" />
+                <ScalarProperty Name="settled" ColumnName="settled" />
+                <ScalarProperty Name="result" ColumnName="result" />
+                <ScalarProperty Name="betAmt" ColumnName="betAmt" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="odds" ColumnName="odds" />
+                <ScalarProperty Name="oddsType" ColumnName="oddsType" />
+                <ScalarProperty Name="handicap" ColumnName="handicap" />
+                <ScalarProperty Name="selection" ColumnName="selection" />
+                <ScalarProperty Name="betType" ColumnName="betType" />
+                <ScalarProperty Name="favouriteTeamFlag" ColumnName="favouriteTeamFlag" />
+                <ScalarProperty Name="awayTeam" ColumnName="awayTeam" />
+                <ScalarProperty Name="homeTeam" ColumnName="homeTeam" />
+                <ScalarProperty Name="leagueName" ColumnName="leagueName" />
+                <ScalarProperty Name="matchID" ColumnName="matchID" />
+                <ScalarProperty Name="sportsName" ColumnName="sportsName" />
+                <ScalarProperty Name="matchDateTime" ColumnName="matchDateTime" />
+                <ScalarProperty Name="memberCode" ColumnName="memberCode" />
+                <ScalarProperty Name="betTime" ColumnName="betTime" />
+                <ScalarProperty Name="betId" ColumnName="betId" />
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="RecordXml" ColumnName="RecordXml" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

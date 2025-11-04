@@ -1,0 +1,479 @@
+﻿@using LocalResourse = SuperKingdom.Views.Help.Resources.HelpResources;
+
+@{
+    ViewBag.Title = LocalResourse.headerNavTitle_QA;
+}
+
+<script type="text/javascript">
+
+    function QA1() {
+        document.getElementById("QA1_c").style.display = "";
+        document.getElementById("QA2_c").style.display = "none";
+        document.getElementById("QA3_c").style.display = "none";
+
+    }
+
+    function QA2() {
+        document.getElementById("QA1_c").style.display = "none";
+        document.getElementById("QA2_c").style.display = "";
+        document.getElementById("QA3_c").style.display = "none";
+
+    }
+
+    function QA3() {
+        document.getElementById("QA1_c").style.display = "none";
+        document.getElementById("QA2_c").style.display = "none";
+        document.getElementById("QA3_c").style.display = "";
+
+    }
+
+
+</script>
+<body id="HelpContentBG">
+    <div class="helpContent" id="QA">
+        <div class="container-fluid">
+            <div class="row">
+                @{Html.RenderAction("HeaderNavigation", "Help");}
+            </div>
+            <div class="row">
+                <div class="helpContentInner">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td>
+                                <p><br /></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="QA_Content">
+                                    <div class="col-md-2 left-linksQA">
+                                        <ul>
+                                            <li onclick=" QA1() ">常见问题</li>
+                                            <li onclick=" QA2() ">如何注册</li>
+                                            <li onclick=" QA3() ">存取款信息</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="col-md-10 right-contentQA" id="QA1_c">
+                                        <h1>@LocalResourse.headerNavTitle_QA</h1>
+
+                                        @*<p><br /></p>
+                                            <ol style="list-style-type: decimal;" class="qa-list list-paddingleft-2">
+                                                <li><p>我能够开设什么货币的账户？</p></li>
+                                                <li><p>我能够注册几个帐号？</p></li>
+                                                <li><p>我可否使用我的资料帮别人注册账号？</p></li>
+                                                <li><p>忘记密码了，怎么办？</p></li>
+                                                <li><p>我的个人资料安全吗？</p></li>
+                                                <li><p>我绑定的银行卡姓名与我的真实姓名不相符，行吗？</p></li>
+                                                <li><p>如何更改个人信息？ </p></li>
+                                                <li><p>请问手机可以下注吗？</p></li>
+                                                <li><p>无法登陆游戏怎么办？</p></li>
+                                                <li><p>为什么会出现掉线的情况？</p></li>
+                                            </ol>*@
+
+                                        <div class="panel-group" id="accordion">
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a data-toggle="collapse" data-parent="#accordion" href="#collapse1">
+                                                        1. 我能够开设什么货币的账户？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse1" class="panel-collapse collapse in">
+                                                    <div class="panel-body">
+                                                        您可以开设以下货币账户：
+                                                        <ol style="list-style-type:inherit;">
+                                                            <li>
+                                                                <p>人民币(RMB)</p>
+                                                            </li>
+                                                        </ol>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse2">
+                                                        2. 我能够注册几个帐号？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse2" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        每位玩家只能注册一个账号。如果您拥有多个账号，我们将视之为不寻常的账号。我们有权在任何时候和无通知的情况下关闭其账号。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse3">
+                                                        3. 我可否使用我的资料帮别人注册账号？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse3" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        为了您的个人信息安全，请确保您的资料仅用于您的个人账号。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse4">
+                                                        4. 忘记密码了，怎么办？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse4" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        请点击网站上方小锁 <img src="~/Image/HelpImage/lock.jpg" />，输入您注册时所填写的邮箱地址，我们系统将会为您发送临时密码至您的邮箱。<br />
+                                                        如果你没有收到邮件，请您检查您的垃圾邮箱。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse5">
+                                                        5. 我的个人资料安全吗？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse5" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        豪城决不会将客户的数据透露给第三方，除非我们的保密条款有其它的要求。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse6">
+                                                        6. 我绑定的银行卡姓名与我的真实姓名不相符，行吗？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse6" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        为了保障会员的资金安全,银行卡姓名与真实姓名必须一致。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse7">
+                                                        7. 如何更改个人信息？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse7" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        请您点击页面上的个人中心进行信息更改。<br />
+                                                        注：为了您的账户安全，邮箱地址和真实姓名将不能更改。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse8">
+                                                        8. 请问手机可以下注吗？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse8" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        即将到来
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse9">
+                                                        9. 无法登陆游戏怎么办？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse9" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        建议您清除浏览器记录，或者更换浏览器进行再次尝试，如问题仍然存在，请您保存您的错误信息截图，联系我们24小时在线客服。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse10">
+                                                        10. 为什么会出现掉线的情况？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse10" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        可能是因为您过长时间未进行操作，为防止您长时间离开电脑时他人操作下注造成损失，系统自动登出账号。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            @*<div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse2">
+                                                            2. 我的个人资料安全吗？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse2" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            豪城不会将客户的数据透露给第三方，除非我们的保密条款有其它的要求。
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse3">
+                                                            3. 在豪城网站存款或者提款会收取手续费吗？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse3" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            您在豪城网站的存款及取款交易，都不需要支付任何手续费。除非我们特别提醒您，您要求的交易方式是需要额外收费的。
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse4">
+                                                            4. 我在豪城可以投注哪些体育项目？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse4" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            您可以有很多体育项目选择，其中有广受欢迎的足球、篮球、棒球、曲棍球和网球。我们努力向会员提供最佳服务，包括提供不断增加的新的体育项目。
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse5">
+                                                            5. 我的投注清单和登录框不能正常显示，怎么解决？？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse5" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            一些客户可能会遇到“投注清单”和“登录框”移到了荧幕外而看不到的情况。这通常是由于您的个人电脑荧幕解析度设置得太低造成的（低于1024X768）。为了更好地使用本网站，请确保您的电脑荧幕解析度设置为1024X768或更高。
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse6">
+                                                            6. 在豪城上最大的投注金额是多少？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse6" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            每个体育项目和博彩产品都有他们各自最大的投注金额，而最大投注金额根据下注的时间和彩池的大小有可能增加或减少。建议您通过点击您想下注的水位来打开您屏幕左边的小型投注清单，清单上“最大金额”的数值即为您可参考的该项目最大投注金额。
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse7">
+                                                            7. 在豪城上最小的投注金额是多少？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse7" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+                                                            <table class="col-md-12 table-QA">
+                                                                <tr class="table-QA-title">
+                                                                    <td class="col-md-6">货币</td>
+                                                                    <td class="col-md-6">最小下注金额</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="col-md-6">RMB</td>
+                                                                    <td class="col-md-6">1</td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse8">
+                                                            8. 比赛结束后我的投注多久才结算输赢？
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse8" class="panel-collapse collapse">
+                                                        <div class="panel-body ">
+
+                                                            我们将尽快地进行所有投注的输赢结算，不过有一些赛事则需要官方确认赛果后才能进行结算，这将有可能延迟进行结算的过程。
+                                                        </div>
+                                                    </div>
+                                                </div>*@
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-10 right-contentQA" style="display: none;" id="QA2_c">
+
+                                        <h1>如何注册</h1>
+
+                                        <p>
+                                            <br />
+                                        </p>
+
+                                        <p>
+                                            欢迎来到亚洲回馈最高的博彩公司-豪城，我们致力于为您提供最优质的服务、最先进的游戏平台以及最丰富的回馈计划。立即注册，开始谱写您尊贵人生的篇章。
+                                            您只需根据提示，按下列步骤操作即可开通账户：
+                                        </p>
+
+                                        <ol style="list-style-type: decimal;" class=" list-paddingleft-2">
+                                            <li>
+                                                <p>点击网站上方的“立即注册”按钮进入注册页面。</p>
+                                            </li>
+                                            <li>
+                                                <p>正确填写表格中的各项内容，并勾选确认已年满18周岁且接受豪城的各项政策。</p>
+                                            </li>
+                                            <li>
+                                                <p>一旦您提交的资料已确认完毕，系统将会出现弹窗提示您已注册成功。</p>
+                                            </li>
+                                        </ol>
+
+                                        <p>接下来您可以进行存款,开始在豪城游戏</p>
+                                        <p>若您对存款有任何疑问,您可以点击右手边的按钮了解如何进行存款或联系我们的在线客服人员寻求帮助</p>
+
+                                        <p>
+                                            <h3>欢迎加入豪城,在此祝您游戏愉快.</h3>
+                                        </p>
+                                    </div>
+
+                                    <div class="col-md-10 right-contentQA" style="display: none;" id="QA3_c">
+
+                                        <h1>存取款信息</h1>
+
+                                        <p>
+                                            <br />
+                                        </p>
+
+                                        <p>豪城每次单笔存款限制为：最低RMB 100，最高RMB50,000(在线存款&易支付)。每日最高可存款RMB150,000。</p>
+
+                                        <p>
+                                            <h3>存款</h3>
+                                        </p>
+
+                                        <div class="col-md-12 col-xs-12 table-qa-deposit-head">人民币存款</div>
+                                        <table class="col-md-12 col-xs-12 table-qa-deposit">
+                                            <tr>
+                                                <td class="table-qa-deposit-title">方式</td>
+                                                <td class="table-qa-deposit-title">手续费/处理时间</td>
+                                                <td colspan="2" class="table-qa-deposit-title">单笔存款限额</td>
+                                                <td class="table-qa-deposit-title">每日存款限额</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table-qa-deposit-title">本地银行转账</td>
+                                                <td>0%/1小时内</td>
+                                                <td>最低 100元</td>
+                                                <td>最高 50,000元</td>
+                                                <td>150,000元</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="table-qa-deposit-title">在线存款&易支付</td>
+                                                <td>0%/立即</td>
+                                                <td>最低 100元</td>
+                                                <td>最高 50,000元</td>
+                                                <td>150,000元</td>
+                                            </tr>
+                                        </table>
+
+                                        <p>
+                                            <h3>提款处理详表</h3>
+                                        </p>
+
+                                        <div class="col-md-12 col-xs-12 table-qa-deposit-head">人民币提款</div>
+                                        <table class="col-md-12 col-xs-12 table-qa-deposit">
+                                            <tr>
+                                                <td class="table-qa-deposit-title">方式</td>
+                                                <td colspan="2" class="table-qa-deposit-title">手续费/处理时间</td>
+                                                <td colspan="2" class="table-qa-deposit-title">单笔提款限额</td>
+                                                <td class="table-qa-deposit-title">每日提款限额</td>
+                                            </tr>
+                                            <tr>
+                                                <td rowspan="2" class="table-qa-deposit-title">本地银行转账</td>
+                                                <td>第一次提款</td>
+                                                <td>0%/ 3小时内</td>
+                                                <td rowspan="2">最低 100元</td>
+                                                <td rowspan="2">最高 50,000元</td>
+                                                <td rowspan="2">150,000元</td>
+                                            </tr>
+                                            <tr>
+                                                <td>之后的提款</td>
+                                                <td>0%/ 1小时内</td>
+                                            </tr>
+                                        </table>
+
+                                        <p>
+                                            <br />
+                                        </p>
+
+                                        <ol style="list-style-type: decimal; padding-left: 32px;" class="qa-list list-paddingleft-2">
+                                            <li>
+                                                <p>为什么我进行在线充值后真人游戏账号没有到款？</p>
+                                            </li>
+                                            <li>
+                                                <p>达到优惠所需的要求后，得到的红利是否可以立即提款？</p>
+                                            </li>
+                                            <li>
+                                                <p>不要奖金是否可以随时提款？</p>
+                                            </li>
+                                        </ol>
+
+                                        <div class="panel-group" id="accordion3">
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a data-toggle="collapse" data-parent="#accordion3" href="#collapse3-1">
+                                                        1.为什么我进行在线充值后真人游戏账号没有到款？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse3-1" class="panel-collapse collapse in">
+                                                    <div class="panel-body ">
+                                                        请您点击转账按钮，然后将您想转账的数额转入游戏钱包。
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion3" href="#collapse3-2">
+                                                        2.达到优惠所需的要求后，得到的红利是否可以立即提款？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse3-2" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        不同的优惠活动有不同的提款要求，请您在申请优惠之前详细了解提款要求。
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">
+                                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordion3" href="#collapse3-3">
+                                                        3.不要奖金是否可以随时提款？
+                                                    </a>
+                                                </div>
+                                                <div id="collapse3-3" class="panel-collapse collapse">
+                                                    <div class="panel-body ">
+                                                        您只需要完成总本金的1倍流水，即可随时提款。
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <p>
+                                    <br />
+                                </p>
+                            </td>
+                        </tr>
+
+                        @*<tr>
+                                <td>
+                                    @{Html.RenderAction("FooterContent", "Help");}
+                                </td>
+                            </tr>*@
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="HelpBottomContentDevider"></div>
+</body>

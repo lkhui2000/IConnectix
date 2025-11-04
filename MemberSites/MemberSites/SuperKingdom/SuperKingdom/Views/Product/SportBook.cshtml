@@ -1,0 +1,33 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<body class="bodyFixed1024" id="SportBookContainer">
+    <div>
+        <div>
+            <div style="margin:auto;text-align:center;height:100%">
+                <iframe id="SportBook" src="@ViewData["SportBookURL"]" style="border: 0; overflow: auto; min-width: 1024px; min-height:768px" frameborder="no" framespacing="0" border="0" allowtransparency="true"></iframe>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script type="text/javascript">
+    var totalMargin = 16;
+    var adjustableHeight = 142;
+    $(function () {
+        $('#SportBook').attr('src', $('#SportBook').attr('tempsrc'));
+        resizeFrame();
+        $(window).resize(function () { resizeFrame(); });
+    });
+    function resizeFrame() {
+        $("#SportBook").height($(window).height() - adjustableHeight);
+    }
+    function ChangeScreen() {
+        adjustableHeight = 0;
+        $('#_PartialFooterContainer').hide();
+        resizeFrame();
+    }
+</script>

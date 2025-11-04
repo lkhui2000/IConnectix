@@ -1,0 +1,392 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountName" xml:space="preserve">
+    <value>Account Name</value>
+    <comment>Account Name</comment>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+    <comment>Active</comment>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+    <comment>Amount</comment>
+  </data>
+  <data name="AnonmyousUri" xml:space="preserve">
+    <value>Anonmyous Uri</value>
+    <comment>Anonmyous Uri</comment>
+  </data>
+  <data name="ApiUrl" xml:space="preserve">
+    <value>Api Url</value>
+    <comment>Api Url</comment>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Balance</value>
+    <comment>Balance</comment>
+  </data>
+  <data name="BetSize" xml:space="preserve">
+    <value>Bet Size</value>
+    <comment>Bet Size</comment>
+  </data>
+  <data name="BettingDataFileID" xml:space="preserve">
+    <value>Betting Data File ID</value>
+    <comment>Betting Data File ID</comment>
+  </data>
+  <data name="BettingDataFileName" xml:space="preserve">
+    <value>Betting Data File Name</value>
+    <comment>Betting Data File Name</comment>
+  </data>
+  <data name="CategoryType" xml:space="preserve">
+    <value>Category Type</value>
+    <comment>Category Type</comment>
+  </data>
+  <data name="ClientName" xml:space="preserve">
+    <value>Client Name</value>
+    <comment>Client Name</comment>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+    <comment>Country</comment>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>Created Date</value>
+    <comment>Created Date</comment>
+  </data>
+  <data name="CurrencyCode" xml:space="preserve">
+    <value>Currency Code</value>
+    <comment>Currency Code</comment>
+  </data>
+  <data name="CurrencyName" xml:space="preserve">
+    <value>Currency Name</value>
+    <comment>Currency Name</comment>
+  </data>
+  <data name="CustomCategoryID" xml:space="preserve">
+    <value>Custom Category ID</value>
+    <comment>Custom Category ID</comment>
+  </data>
+  <data name="CustomCategoryName" xml:space="preserve">
+    <value>Custom Category Name</value>
+    <comment>Custom Category Name</comment>
+  </data>
+  <data name="CustomCategoryNames" xml:space="preserve">
+    <value>Custom Category Names</value>
+    <comment>Custom Category Names</comment>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+    <comment>Email</comment>
+  </data>
+  <data name="ErrorCode" xml:space="preserve">
+    <value>Error Code</value>
+    <comment>Error Code</comment>
+  </data>
+  <data name="ErrorID" xml:space="preserve">
+    <value>Error ID</value>
+    <comment>Error ID</comment>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Error Message</value>
+    <comment>Error Message</comment>
+  </data>
+  <data name="FilePath" xml:space="preserve">
+    <value>File Path</value>
+    <comment>File Path</comment>
+  </data>
+  <data name="GameCode" xml:space="preserve">
+    <value>Game Code</value>
+    <comment>Game Code - Slot Game Code in PTGAMELIST</comment>
+  </data>
+  <data name="GameDate" xml:space="preserve">
+    <value>Game Date</value>
+    <comment>Game Date</comment>
+  </data>
+  <data name="GameType" xml:space="preserve">
+    <value>Game Type</value>
+    <comment>Game Type</comment>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+    <comment>Gender - 1 = male, 0 = female</comment>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+    <comment>ID</comment>
+  </data>
+  <data name="JackpotCode" xml:space="preserve">
+    <value>Jackpot Code</value>
+    <comment>Jackpot Code - Progressive Game Group in PT GAMELIST</comment>
+  </data>
+  <data name="JackpotGameCode" xml:space="preserve">
+    <value>Jackpot Game Code</value>
+    <comment>Jackpot Game Code - Progressive Game Code2 in PT GAMELIST</comment>
+  </data>
+  <data name="JackpotGroupCode" xml:space="preserve">
+    <value>Jackpot Group Code</value>
+    <comment>Jackpot Group Code</comment>
+  </data>
+  <data name="JackpotName" xml:space="preserve">
+    <value>Jackpot Name</value>
+    <comment>Jackpot Name</comment>
+  </data>
+  <data name="KeryxID" xml:space="preserve">
+    <value>Keryx ID</value>
+    <comment>Keryx ID</comment>
+  </data>
+  <data name="LanguageCode" xml:space="preserve">
+    <value>Language Code</value>
+    <comment>Language Code</comment>
+  </data>
+  <data name="LoginDate" xml:space="preserve">
+    <value>Login Date</value>
+    <comment>Login Date</comment>
+  </data>
+  <data name="LoginStatus" xml:space="preserve">
+    <value>Login Status</value>
+    <comment>Login Status</comment>
+  </data>
+  <data name="LogoutDate" xml:space="preserve">
+    <value>Logout Date</value>
+    <comment>Logout Date</comment>
+  </data>
+  <data name="MemberCode" xml:space="preserve">
+    <value>Member Code</value>
+    <comment>Member Code</comment>
+  </data>
+  <data name="MemberID" xml:space="preserve">
+    <value>Member ID</value>
+    <comment>Member ID</comment>
+  </data>
+  <data name="MemberName" xml:space="preserve">
+    <value>Member Name</value>
+    <comment>Member Name</comment>
+  </data>
+  <data name="MemberUri" xml:space="preserve">
+    <value>Member Uri</value>
+    <comment>Member Uri</comment>
+  </data>
+  <data name="MerchantCode" xml:space="preserve">
+    <value>Merchant Code</value>
+    <comment>Merchant Code</comment>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Name</comment>
+  </data>
+  <data name="Names" xml:space="preserve">
+    <value>Names</value>
+    <comment>Names</comment>
+  </data>
+  <data name="NoOfGames" xml:space="preserve">
+    <value>No Of Games</value>
+    <comment>No Of Games</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+    <comment>Password</comment>
+  </data>
+  <data name="PlayerGroup" xml:space="preserve">
+    <value>Player Group</value>
+    <comment>Player Group</comment>
+  </data>
+  <data name="PlayGroup" xml:space="preserve">
+    <value>Play Group</value>
+    <comment>Play Group</comment>
+  </data>
+  <data name="ProgressiveShare" xml:space="preserve">
+    <value>Progressive Share</value>
+    <comment>Progressive Share</comment>
+  </data>
+  <data name="ProgressiveWins" xml:space="preserve">
+    <value>Progressive Wins</value>
+    <comment>Progressive Wins</comment>
+  </data>
+  <data name="PTRefID" xml:space="preserve">
+    <value>PT Reference ID</value>
+    <comment>PT Reference ID</comment>
+  </data>
+  <data name="RealMoneyBets" xml:space="preserve">
+    <value>Real Money Bets</value>
+    <comment>Real Money Bets</comment>
+  </data>
+  <data name="RealMoneyPayout" xml:space="preserve">
+    <value>Real Money Payout</value>
+    <comment>Real Money Payout</comment>
+  </data>
+  <data name="RealMoneyWins" xml:space="preserve">
+    <value>Real Money Wins</value>
+    <comment>Real Money Wins</comment>
+  </data>
+  <data name="RefID" xml:space="preserve">
+    <value>Reference ID</value>
+    <comment>Reference ID</comment>
+  </data>
+  <data name="ShortCode" xml:space="preserve">
+    <value>Short Code</value>
+    <comment>Short Code</comment>
+  </data>
+  <data name="SiteName" xml:space="preserve">
+    <value>Site Name</value>
+    <comment>Site Name</comment>
+  </data>
+  <data name="SubmittedMemberCode" xml:space="preserve">
+    <value>Submitted Member Code</value>
+    <comment>Submitted Member Code</comment>
+  </data>
+  <data name="TimeStamp" xml:space="preserve">
+    <value>TimeStamp</value>
+    <comment>TimeStamp</comment>
+  </data>
+  <data name="TotalBets" xml:space="preserve">
+    <value>Total Bets</value>
+    <comment>Total Bets</comment>
+  </data>
+  <data name="TotalLiveGameTips" xml:space="preserve">
+    <value>Total Live Game Tips</value>
+    <comment>Total Live Game Tips</comment>
+  </data>
+  <data name="TransactionStatus" xml:space="preserve">
+    <value>Transaction Status</value>
+    <comment>Status - 1 = Deposit, 2 = Withdraw</comment>
+  </data>
+  <data name="UpdatedDate" xml:space="preserve">
+    <value>Updated Date</value>
+    <comment>Updated Date</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
+    <comment>Version</comment>
+  </data>
+  <data name="BettingRecord" xml:space="preserve">
+    <value>Betting Record</value>
+    <comment>Betting Record</comment>
+  </data>
+  <data name="TotalWins" xml:space="preserve">
+    <value>Total Wins</value>
+    <comment>Total Wins</comment>
+  </data>
+  <data name="GameIncomeShare" xml:space="preserve">
+    <value>Game Income Share</value>
+    <comment>Game Income Share</comment>
+  </data>
+  <data name="GamePayoutPercent" xml:space="preserve">
+    <value>Game Payout Percent</value>
+    <comment>Game Payout Percent</comment>
+  </data>
+</root>

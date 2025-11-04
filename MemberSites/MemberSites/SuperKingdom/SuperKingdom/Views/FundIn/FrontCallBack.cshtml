@@ -1,0 +1,102 @@
+﻿@model IConnectix.GameCenter.DataModels.Payment
+@using IConnectix.CommonLibrary.Extensions
+<!-----------------------------------------------------------Backend Return Landing Page when Deposit---------------------------------------------------------------------------------------->
+@using LocalResourse = SuperKingdom.Views.FundIn.Resources.FrontCallBack_cshtml;
+
+@{
+    ViewBag.Title = LocalResourse.ResourceManager.GetString(Model.PaymentTypeCode);
+}
+
+<div class="container-fluid">
+    <table class="PageHeaderTitleTable">
+        <tr>
+            <td>
+                <h3><i class="fa fa-university"></i>&nbsp;@ViewBag.Title</h3>
+            </td>
+            <td>
+                @Html.Partial("_LiveChat")
+            </td>
+        </tr>
+    </table>
+</div>
+   
+<div id="funds" style="background-color: white;">
+    <div id="account-info">
+        @{　Html.RenderAction("_ShareTab", "Balance"); }
+        <div class="trans_sd" style="background-color: white;">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_MemberCode, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.Member.Code)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_BankCode, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.BankCode)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_CurrencyCode, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.CurrencyCode)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class=" col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_Amount, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.Amount)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_Fee, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.Fee)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_PaymentTypeCode, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.PaymentTypeCode)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_PaymentStatusCode, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.PaymentStatusCode)
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4 col-sm-4 col-xs-4">
+                        @Html.Label(@LocalResourse.lbl_TransactionDate, new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8 col-sm-8 col-xs-8">
+                        @Html.DisplayFor(model => model.TransactionDate)
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <a href="/Payment/Deposit" class="btn btn-default" role="button" style="width:100%">@LocalResourse.btn_Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+    $(".btn-deposit").removeClass('btn-gray-2').addClass('btn-blue-2');
+    $(".btn-deposit").append("<span class='logo-sj5'></span>");
+</script>

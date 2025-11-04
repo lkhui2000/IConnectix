@@ -1,0 +1,158 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using SuperKingdom.Classes;
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="bodyKeno">
+    <div id="KenoContainerOuter">
+        <div id="KenoContainer">
+            <div class="container-fuild">
+                <div class="row">
+                    <div class="k-products-title">
+                        <img src="../../Image/KenoPageImage/kenoTitle.png" alt=""/>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <div class="container-fuild">
+                            <div class="row">
+                                @if (Request.IsAuthenticated)
+                                {
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="window.open('@AppSettings.Game_W88_Keno_URL', '' , 'fullscreen=yes,width=1000,height=700,resizable=yes')">
+                                            <div class=" kIcon W88">
+                                            </div>
+                                        </a>
+                                        <div>
+                                            <a href="#" onclick="window.open('@AppSettings.Game_W88_Keno_URL', '' , 'fullscreen=yes,width=1000,height=700,resizable=yes')" class=" btn btn-default">立即开始</a>
+                                            <p>最佳设计平台</p>
+                                            <p>操作简单明了</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()">
+                                            <div class="kIcon IM">
+                                            </div>
+                                        </a>
+                                        <div>
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>5分钟超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()">
+                                            <div class="kIcon BM1">
+                                            </div>
+                                        </a>
+                                        <div>
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()">
+                                            <div class="kIcon BM2">
+                                            </div>
+                                        </a>
+                                        <div>
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                    @*<div class="k-products col-sm-6 col-md-3">
+                                            <a href="#" onclick="window.open('@AppSettings.Game_IM_Keno_URL', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')">
+                                                <div class="kIcon IM">
+                                                </div>
+                                            </a>
+                                            <div>
+
+                                                <a href="#" onclick="window.open('@AppSettings.Game_IM_Keno_URL', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')" class="btn btn-default">立即开始</a>
+                                                <p>5分钟超快开奖</p>
+                                                <p>成就您的富豪梦</p>
+                                            </div>
+                                        </div>
+                                        <div class="k-products col-sm-6 col-md-3">
+                                            <a href="#" onclick="window.open('@AppSettings.Game_BM_Keno_LiuHeCai', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')">
+                                                <div class="kIcon BM1">
+                                                </div>
+                                            </a>
+                                            <div>
+
+                                                <a href="#" onclick="window.open('@AppSettings.Game_BM_Keno_LiuHeCai', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')" class="btn btn-default">立即开始</a>
+                                                <p>超快开奖</p>
+                                                <p>成就您的富豪梦</p>
+                                            </div>
+                                        </div>
+                                        <div class="k-products col-sm-6 col-md-3">
+                                            <a href="#" onclick="window.open('@AppSettings.Game_BM_Keno_ShiShiCai', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')">
+                                                <div class="kIcon BM2">
+                                                </div>
+                                            </a>
+                                            <div>
+
+                                                <a href="#" onclick="window.open('@AppSettings.Game_BM_Keno_ShiShiCai', '', 'fullscreen=yes,width=1000,height=700,resizable=yes')" class="btn btn-default">立即开始</a>
+                                                <p>超快开奖</p>
+                                                <p>成就您的富豪梦</p>
+                                            </div>
+                                        </div>*@
+                                }
+                                else
+                                {
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupRequireLogin()">
+                                            <div class="kIcon W88">
+                                            </div>
+                                        </a>
+                                        <div>
+
+                                            <a href="#" onclick="popupRequireLogin()" class="btn btn-default">立即开始</a>
+                                            <p>最佳设计平台</p>
+                                            <p>操作简单明了</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()">
+                                            <div class="kIcon IM">
+                                            </div>
+                                        </a>
+                                        <div>
+
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>5分钟超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()()">
+                                            <div class="kIcon BM1">
+                                            </div>
+                                        </a>
+                                        <div>
+
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                    <div class="k-products col-sm-6 col-md-3">
+                                        <a href="#" onclick="popupComingSoon()">
+                                            <div class="kIcon BM2">
+                                            </div>
+                                        </a>
+                                        <div>
+
+                                            <a href="#" onclick="popupComingSoon()" class="btn btn-default">立即开始</a>
+                                            <p>超快开奖</p>
+                                            <p>成就您的富豪梦</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

@@ -1,0 +1,2304 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="RankingModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Active" Type="bit" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MemberNM" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegisterDT" Type="datetime" Nullable="false" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="RankID" Type="int" />
+          <Property Name="RankFirstDT" Type="datetime" />
+          <Property Name="RankUpDT" Type="datetime" />
+          <Property Name="RankDownDT" Type="datetime" />
+          <Property Name="ActiveFG" Type="bit" />
+        </EntityType>
+        <EntityType Name="MemberRanking">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="RankChangeDT" Type="datetime" />
+          <Property Name="CurrentRankID" Type="int" />
+          <Property Name="DepositAmtRTD" Type="money" />
+          <Property Name="DepositAmtMT" Type="money" />
+          <Property Name="DepositAmtLTD" Type="money" />
+          <Property Name="TurnoverAmtRTD" Type="money" />
+          <Property Name="TurnoverAmtMT" Type="money" />
+          <Property Name="TurnoverAmtLTD" Type="money" />
+          <Property Name="WinLossRTD" Type="money" />
+          <Property Name="WinLossMT" Type="money" />
+          <Property Name="WinLossLTD" Type="money" />
+          <Property Name="BetCountWeek" Type="int" />
+          <Property Name="BetCountMonth" Type="int" />
+          <Property Name="BetCountMT" Type="int" />
+          <Property Name="RankingDaysRTD" Type="int" />
+          <Property Name="RankingDaysLTD" Type="int" />
+          <Property Name="MT_FG" Type="bit" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="RankingCalcDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="pRaining">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="LosePerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRandomizer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NetProfitAmt" Type="money" Nullable="false" />
+          <Property Name="MaxMinPerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="VariationPerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRank">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Names" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRankMT">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="DepositAmt" Type="money" Nullable="false" />
+          <Property Name="TurnoverAmt" Type="money" Nullable="false" />
+          <Property Name="BetCount" Type="int" Nullable="false" />
+          <Property Name="DaysPeriod" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRankUp">
+          <Key>
+            <PropertyRef Name="QualifyRankID" />
+          </Key>
+          <Property Name="QualifyRankID" Type="int" Nullable="false" />
+          <Property Name="DepositAmt" Type="money" Nullable="false" />
+          <Property Name="TurnoverAmt" Type="money" Nullable="false" />
+          <Property Name="BetCountWeek" Type="int" Nullable="false" />
+          <Property Name="BetCountMonth" Type="int" Nullable="false" />
+          <Property Name="DaysInRank" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRebate">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="VendorCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RebatePercentage" Type="decimal" Precision="5" Scale="4" />
+          <Property Name="Turnover_Min" Type="money" />
+          <Property Name="Turnover_Max" Type="money" />
+          <Property Name="Max_7Day_Payout" Type="money" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pRoyaltyPayout">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="ProfitPerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="ActiveFG" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="pVendor">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="50" />
+          <Property Name="Active" Type="bit" />
+        </EntityType>
+        <EntityType Name="pVendorProduct">
+          <Key>
+            <PropertyRef Name="VendorCode" />
+            <PropertyRef Name="ProductCode" />
+          </Key>
+          <Property Name="VendorCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="pWishList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="ActiveFG" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="RainingRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="LosePerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="CreatedDT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayout">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="PayoutDate" Type="datetime" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="ProfitPerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="NetProfitAmt" Type="money" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayoutGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PayoutID" Type="int" Nullable="false" />
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="ActiveMemberCount" Type="int" Nullable="false" />
+          <Property Name="AmountPerMember" Type="money" />
+          <Property Name="PayoutPerc" Type="decimal" Precision="5" Scale="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayoutRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="PayoutGroupID" Type="int" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="IsApprovedFG" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="RoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="ShareholderAmt" Type="money" />
+          <Property Name="WishlistAmt" Type="money" />
+          <Property Name="RainyAmt" Type="money" />
+          <Property Name="RebateAmt" Type="money" />
+          <Property Name="Withdrawn_ShareholderAmt" Type="money" />
+          <Property Name="Withdrawn_WishlistAmt" Type="money" />
+          <Property Name="Withdrawn_RainyAmt" Type="money" />
+          <Property Name="Withdrawn_RebateAmt" Type="money" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="WishCategory">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="WishListRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="WishListID" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="WistListEventRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemID" Type="int" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Contact" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.AvailableRaining' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="AvailableRaining">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            
+            
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="AvailableAmount" Type="money" />
+          <Property Name="CurrentWalletAmount" Type="money" Nullable="false" />
+          <Property Name="CurrentMonthCalculated" Type="money" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.AvailableWishList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="AvailableWishList">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            
+            
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="AvailableAmount" Type="money" />
+          <Property Name="CurrentWalletAmount" Type="money" Nullable="false" />
+          <Property Name="CurrentMonthCalculated" Type="money" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.RainingRoyaltyWallet' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="RainingRoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            <PropertyRef Name="RainingAmt" />
+            <PropertyRef Name="Withdrawn_Raining" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="RainingAmt" Type="money" Nullable="false" />
+          <Property Name="Withdrawn_Raining" Type="money" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.View_Get_MemberList_Current_Raining' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_Get_MemberList_Current_Raining">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Month" Type="int" />
+          <Property Name="Year" Type="int" />
+          <Property Name="CurrentCalculatedRaining" Type="money" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.View_Get_MemberList_Current_WishList' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_Get_MemberList_Current_WishList">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Month" Type="int" />
+          <Property Name="Year" Type="int" />
+          <Property Name="CurrentCalculatedWishList" Type="money" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.VIPRankCurrent' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VIPRankCurrent">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CurrentRank" Type="int" />
+          <Property Name="RankName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RankChangeDT" Type="datetime" />
+          <Property Name="DepositAmtRTD" Type="money" />
+          <Property Name="DepositAmtLTD" Type="money" />
+          <Property Name="TurnoverAmtRTD" Type="money" />
+          <Property Name="TurnoverAmtLTD" Type="money" />
+          <Property Name="WinLossRTD" Type="money" />
+          <Property Name="WinLossLTD" Type="money" />
+          <Property Name="BetCountWeek" Type="int" />
+          <Property Name="BetCountMonth" Type="int" />
+          <Property Name="RankingDaysRTD" Type="int" />
+          <Property Name="RankingDaysLTD" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.VIPRankEligible' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="VIPRankEligible">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="RankChangeDT" Type="datetime" />
+          <Property Name="DepositAmtRTD" Type="money" />
+          <Property Name="DepositAmtLTD" Type="money" />
+          <Property Name="TurnoverAmtRTD" Type="money" />
+          <Property Name="TurnoverAmtLTD" Type="money" />
+          <Property Name="WinLossRTD" Type="money" />
+          <Property Name="WinLossLTD" Type="money" />
+          <Property Name="BetCountWeek" Type="int" />
+          <Property Name="BetCountMonth" Type="int" />
+          <Property Name="RankingDaysRTD" Type="int" />
+          <Property Name="RankingDaysLTD" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.WishListEventRecordView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="WishListEventRecordView">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="ItemID" Type="int" />
+          <Property Name="MemberName" Type="nvarchar" MaxLength="50" />
+          <Property Name="MemberEmail" Type="nvarchar" MaxLength="100" />
+          <Property Name="MemberContact" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="ItemCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'GameDWDB.dbo.WishListRoyaltyWallet' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="WishListRoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            <PropertyRef Name="WishListAmt" />
+            <PropertyRef Name="Withdrawn_WishList" />
+          </Key>
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="MemberCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="WishListAmt" Type="money" Nullable="false" />
+          <Property Name="Withdrawn_WishList" Type="money" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="0..1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberRanking_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberRanking" Type="Self.MemberRanking" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberRanking">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberRanking_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="0..1" />
+          <End Role="MemberRanking" Type="Self.MemberRanking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberRanking">
+              <PropertyRef Name="CurrentRankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRaining_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRaining" Type="Self.pRaining" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRaining">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRankMT_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRankMT" Type="Self.pRankMT" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRankMT">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRankUp_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRankUp" Type="Self.pRankUp" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRankUp">
+              <PropertyRef Name="QualifyRankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRebate_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRebate" Type="Self.pRebate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRebate">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRebate_ProductCode">
+          <End Role="pVendorProduct" Type="Self.pVendorProduct" Multiplicity="0..1" />
+          <End Role="pRebate" Type="Self.pRebate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pVendorProduct">
+              <PropertyRef Name="VendorCode" />
+              <PropertyRef Name="ProductCode" />
+            </Principal>
+            <Dependent Role="pRebate">
+              <PropertyRef Name="VendorCode" />
+              <PropertyRef Name="ProductCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRoyaltyPayout_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="pRoyaltyPayout" Type="Self.pRoyaltyPayout" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pRoyaltyPayout">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRoyaltyPayout_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRoyaltyPayout" Type="Self.pRoyaltyPayout" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRoyaltyPayout">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pVendorProduct_pVendor">
+          <End Role="pVendor" Type="Self.pVendor" Multiplicity="1" />
+          <End Role="pVendorProduct" Type="Self.pVendorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pVendor">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pVendorProduct">
+              <PropertyRef Name="VendorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pWishList_WishCategory">
+          <End Role="WishCategory" Type="Self.WishCategory" Multiplicity="0..1" />
+          <End Role="pWishList" Type="Self.pWishList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WishCategory">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pWishList">
+              <PropertyRef Name="CategoryCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayout_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="RoyaltyPayout" Type="Self.RoyaltyPayout" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RoyaltyPayout">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutGroup_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutGroup_RoyaltyPayout">
+          <End Role="RoyaltyPayout" Type="Self.RoyaltyPayout" Multiplicity="1" />
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoyaltyPayout">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="PayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup">
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="1" />
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="PayoutGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyWallet_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RoyaltyWallet" Type="Self.RoyaltyWallet" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyWallet">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WishListRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="WishListRecord" Type="Self.WishListRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WishListRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WishListRecord_pWishList">
+          <End Role="pWishList" Type="Self.pWishList" Multiplicity="1" />
+          <End Role="WishListRecord" Type="Self.WishListRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pWishList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WishListRecord">
+              <PropertyRef Name="WishListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Get_MemberList_Available_Raining" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Get_MemberList_Available_WishList" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Settlement_RainingByMemberID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="memberid" Type="int" Mode="In" />
+          <Parameter Name="amount" Type="money" Mode="In" />
+        </Function>
+        <Function Name="Settlement_WishListByMemberID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="memberid" Type="int" Mode="In" />
+          <Parameter Name="amount" Type="money" Mode="In" />
+        </Function>
+        <Function Name="Transfer_Raining_RoyaltyWallet" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="memberid" Type="int" Mode="In" />
+          <Parameter Name="amount" Type="money" Mode="In" />
+        </Function>
+        <Function Name="Transfer_WishList_RoyaltyWallet" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="memberid" Type="int" Mode="In" />
+          <Parameter Name="amount" Type="money" Mode="In" />
+        </Function>
+        <Function Name="Update_Member_VIP_Rank" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MemberID" Type="int" Mode="In" />
+          <Parameter Name="NewRank" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="RankingModelStoreContainer">
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MemberRanking" EntityType="Self.MemberRanking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRaining" EntityType="Self.pRaining" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRandomizer" EntityType="Self.pRandomizer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRank" EntityType="Self.pRank" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRankMT" EntityType="Self.pRankMT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRankUp" EntityType="Self.pRankUp" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRebate" EntityType="Self.pRebate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pRoyaltyPayout" EntityType="Self.pRoyaltyPayout" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pVendor" EntityType="Self.pVendor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pVendorProduct" EntityType="Self.pVendorProduct" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pWishList" EntityType="Self.pWishList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RainingRecord" EntityType="Self.RainingRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoyaltyPayout" EntityType="Self.RoyaltyPayout" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoyaltyPayoutGroup" EntityType="Self.RoyaltyPayoutGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoyaltyPayoutRecord" EntityType="Self.RoyaltyPayoutRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoyaltyWallet" EntityType="Self.RoyaltyWallet" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WishCategory" EntityType="Self.WishCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WishListRecord" EntityType="Self.WishListRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WistListEventRecord" EntityType="Self.WistListEventRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AvailableRaining" EntityType="Self.AvailableRaining" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AvailableRaining].[MemberID] AS [MemberID], 
+    [AvailableRaining].[MemberCode] AS [MemberCode], 
+    [AvailableRaining].[AvailableAmount] AS [AvailableAmount], 
+    [AvailableRaining].[CurrentWalletAmount] AS [CurrentWalletAmount], 
+    [AvailableRaining].[CurrentMonthCalculated] AS [CurrentMonthCalculated]
+    FROM [dbo].[AvailableRaining] AS [AvailableRaining]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="AvailableWishList" EntityType="Self.AvailableWishList" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AvailableWishList].[MemberID] AS [MemberID], 
+    [AvailableWishList].[MemberCode] AS [MemberCode], 
+    [AvailableWishList].[AvailableAmount] AS [AvailableAmount], 
+    [AvailableWishList].[CurrentWalletAmount] AS [CurrentWalletAmount], 
+    [AvailableWishList].[CurrentMonthCalculated] AS [CurrentMonthCalculated]
+    FROM [dbo].[AvailableWishList] AS [AvailableWishList]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="RainingRoyaltyWallet" EntityType="Self.RainingRoyaltyWallet" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [RainingRoyaltyWallet].[MemberID] AS [MemberID], 
+    [RainingRoyaltyWallet].[MemberCode] AS [MemberCode], 
+    [RainingRoyaltyWallet].[RainingAmt] AS [RainingAmt], 
+    [RainingRoyaltyWallet].[Withdrawn_Raining] AS [Withdrawn_Raining]
+    FROM [dbo].[RainingRoyaltyWallet] AS [RainingRoyaltyWallet]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="View_Get_MemberList_Current_Raining" EntityType="Self.View_Get_MemberList_Current_Raining" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_Get_MemberList_Current_Raining].[MemberID] AS [MemberID], 
+    [View_Get_MemberList_Current_Raining].[MemberCode] AS [MemberCode], 
+    [View_Get_MemberList_Current_Raining].[Month] AS [Month], 
+    [View_Get_MemberList_Current_Raining].[Year] AS [Year], 
+    [View_Get_MemberList_Current_Raining].[CurrentCalculatedRaining] AS [CurrentCalculatedRaining]
+    FROM [dbo].[View_Get_MemberList_Current_Raining] AS [View_Get_MemberList_Current_Raining]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="View_Get_MemberList_Current_WishList" EntityType="Self.View_Get_MemberList_Current_WishList" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_Get_MemberList_Current_WishList].[MemberID] AS [MemberID], 
+    [View_Get_MemberList_Current_WishList].[MemberCode] AS [MemberCode], 
+    [View_Get_MemberList_Current_WishList].[Month] AS [Month], 
+    [View_Get_MemberList_Current_WishList].[Year] AS [Year], 
+    [View_Get_MemberList_Current_WishList].[CurrentCalculatedWishList] AS [CurrentCalculatedWishList]
+    FROM [dbo].[View_Get_MemberList_Current_WishList] AS [View_Get_MemberList_Current_WishList]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VIPRankCurrent" EntityType="Self.VIPRankCurrent" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VIPRankCurrent].[MemberID] AS [MemberID], 
+    [VIPRankCurrent].[MemberCode] AS [MemberCode], 
+    [VIPRankCurrent].[CurrentRank] AS [CurrentRank], 
+    [VIPRankCurrent].[RankName] AS [RankName], 
+    [VIPRankCurrent].[RankChangeDT] AS [RankChangeDT], 
+    [VIPRankCurrent].[DepositAmtRTD] AS [DepositAmtRTD], 
+    [VIPRankCurrent].[DepositAmtLTD] AS [DepositAmtLTD], 
+    [VIPRankCurrent].[TurnoverAmtRTD] AS [TurnoverAmtRTD], 
+    [VIPRankCurrent].[TurnoverAmtLTD] AS [TurnoverAmtLTD], 
+    [VIPRankCurrent].[WinLossRTD] AS [WinLossRTD], 
+    [VIPRankCurrent].[WinLossLTD] AS [WinLossLTD], 
+    [VIPRankCurrent].[BetCountWeek] AS [BetCountWeek], 
+    [VIPRankCurrent].[BetCountMonth] AS [BetCountMonth], 
+    [VIPRankCurrent].[RankingDaysRTD] AS [RankingDaysRTD], 
+    [VIPRankCurrent].[RankingDaysLTD] AS [RankingDaysLTD]
+    FROM [dbo].[VIPRankCurrent] AS [VIPRankCurrent]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="VIPRankEligible" EntityType="Self.VIPRankEligible" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [VIPRankEligible].[MemberID] AS [MemberID], 
+    [VIPRankEligible].[MemberCode] AS [MemberCode], 
+    [VIPRankEligible].[RankChangeDT] AS [RankChangeDT], 
+    [VIPRankEligible].[DepositAmtRTD] AS [DepositAmtRTD], 
+    [VIPRankEligible].[DepositAmtLTD] AS [DepositAmtLTD], 
+    [VIPRankEligible].[TurnoverAmtRTD] AS [TurnoverAmtRTD], 
+    [VIPRankEligible].[TurnoverAmtLTD] AS [TurnoverAmtLTD], 
+    [VIPRankEligible].[WinLossRTD] AS [WinLossRTD], 
+    [VIPRankEligible].[WinLossLTD] AS [WinLossLTD], 
+    [VIPRankEligible].[BetCountWeek] AS [BetCountWeek], 
+    [VIPRankEligible].[BetCountMonth] AS [BetCountMonth], 
+    [VIPRankEligible].[RankingDaysRTD] AS [RankingDaysRTD], 
+    [VIPRankEligible].[RankingDaysLTD] AS [RankingDaysLTD]
+    FROM [dbo].[VIPRankEligible] AS [VIPRankEligible]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="WishListEventRecordView" EntityType="Self.WishListEventRecordView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [WishListEventRecordView].[ID] AS [ID], 
+    [WishListEventRecordView].[ItemID] AS [ItemID], 
+    [WishListEventRecordView].[MemberName] AS [MemberName], 
+    [WishListEventRecordView].[MemberEmail] AS [MemberEmail], 
+    [WishListEventRecordView].[MemberContact] AS [MemberContact], 
+    [WishListEventRecordView].[CreatedDate] AS [CreatedDate], 
+    [WishListEventRecordView].[ItemCode] AS [ItemCode], 
+    [WishListEventRecordView].[Name] AS [Name], 
+    [WishListEventRecordView].[Names] AS [Names]
+    FROM [dbo].[WishListEventRecordView] AS [WishListEventRecordView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="WishListRoyaltyWallet" EntityType="Self.WishListRoyaltyWallet" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [WishListRoyaltyWallet].[MemberID] AS [MemberID], 
+    [WishListRoyaltyWallet].[MemberCode] AS [MemberCode], 
+    [WishListRoyaltyWallet].[WishListAmt] AS [WishListAmt], 
+    [WishListRoyaltyWallet].[Withdrawn_WishList] AS [Withdrawn_WishList]
+    FROM [dbo].[WishListRoyaltyWallet] AS [WishListRoyaltyWallet]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_pRank" Association="Self.FK_Member_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberRanking_Member" Association="Self.FK_MemberRanking_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberRanking" EntitySet="MemberRanking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberRanking_pRank" Association="Self.FK_MemberRanking_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="MemberRanking" EntitySet="MemberRanking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRaining_pRank" Association="Self.FK_pRaining_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="pRaining" EntitySet="pRaining" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRankMT_pRank" Association="Self.FK_pRankMT_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="pRankMT" EntitySet="pRankMT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRankUp_pRank" Association="Self.FK_pRankUp_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="pRankUp" EntitySet="pRankUp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRebate_pRank" Association="Self.FK_pRebate_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="pRebate" EntitySet="pRebate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRebate_ProductCode" Association="Self.FK_pRebate_ProductCode">
+            <End Role="pVendorProduct" EntitySet="pVendorProduct" />
+            <End Role="pRebate" EntitySet="pRebate" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRoyaltyPayout_Currency" Association="Self.FK_pRoyaltyPayout_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="pRoyaltyPayout" EntitySet="pRoyaltyPayout" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRoyaltyPayout_pRank" Association="Self.FK_pRoyaltyPayout_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="pRoyaltyPayout" EntitySet="pRoyaltyPayout" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pVendorProduct_pVendor" Association="Self.FK_pVendorProduct_pVendor">
+            <End Role="pVendor" EntitySet="pVendor" />
+            <End Role="pVendorProduct" EntitySet="pVendorProduct" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pWishList_WishCategory" Association="Self.FK_pWishList_WishCategory">
+            <End Role="WishCategory" EntitySet="WishCategory" />
+            <End Role="pWishList" EntitySet="pWishList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_Currency" Association="Self.FK_RainingRecord_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="RainingRecord" EntitySet="RainingRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_Member" Association="Self.FK_RainingRecord_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="RainingRecord" EntitySet="RainingRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_pRank" Association="Self.FK_RainingRecord_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="RainingRecord" EntitySet="RainingRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayout_Currency" Association="Self.FK_RoyaltyPayout_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="RoyaltyPayout" EntitySet="RoyaltyPayout" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutGroup_pRank" Association="Self.FK_RoyaltyPayoutGroup_pRank">
+            <End Role="pRank" EntitySet="pRank" />
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutGroup_RoyaltyPayout" Association="Self.FK_RoyaltyPayoutGroup_RoyaltyPayout">
+            <End Role="RoyaltyPayout" EntitySet="RoyaltyPayout" />
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_Currency" Association="Self.FK_RoyaltyPayoutRecord_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_Member" Association="Self.FK_RoyaltyPayoutRecord_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup" Association="Self.FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup">
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroup" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyWallet_Member" Association="Self.FK_RoyaltyWallet_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="RoyaltyWallet" EntitySet="RoyaltyWallet" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WishListRecord_Member" Association="Self.FK_WishListRecord_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="WishListRecord" EntitySet="WishListRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WishListRecord_pWishList" Association="Self.FK_WishListRecord_pWishList">
+            <End Role="pWishList" EntitySet="pWishList" />
+            <End Role="WishListRecord" EntitySet="WishListRecord" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="RankingModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Currency" FromRole="Currency" ToRole="Member" />
+          <NavigationProperty Name="pRoyaltyPayouts" Relationship="Self.FK_pRoyaltyPayout_Currency" FromRole="Currency" ToRole="pRoyaltyPayout" />
+          <NavigationProperty Name="RainingRecords" Relationship="Self.FK_RainingRecord_Currency" FromRole="Currency" ToRole="RainingRecord" />
+          <NavigationProperty Name="RoyaltyPayouts" Relationship="Self.FK_RoyaltyPayout_Currency" FromRole="Currency" ToRole="RoyaltyPayout" />
+          <NavigationProperty Name="RoyaltyPayoutRecords" Relationship="Self.FK_RoyaltyPayoutRecord_Currency" FromRole="Currency" ToRole="RoyaltyPayoutRecord" />
+          <Property Name="Active" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="MemberNM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterDT" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="RankID" Type="Int32" />
+          <Property Name="RankUpDT" Type="DateTime" Precision="3" />
+          <Property Name="RankDownDT" Type="DateTime" Precision="3" />
+          <Property Name="ActiveFG" Type="Boolean" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_Member_Currency" FromRole="Member" ToRole="Currency" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_Member_pRank" FromRole="Member" ToRole="pRank" />
+          <NavigationProperty Name="MemberRanking" Relationship="Self.FK_MemberRanking_Member" FromRole="Member" ToRole="MemberRanking" />
+          <NavigationProperty Name="RainingRecords" Relationship="Self.FK_RainingRecord_Member" FromRole="Member" ToRole="RainingRecord" />
+          <NavigationProperty Name="RoyaltyPayoutRecords" Relationship="Self.FK_RoyaltyPayoutRecord_Member" FromRole="Member" ToRole="RoyaltyPayoutRecord" />
+          <NavigationProperty Name="RoyaltyWallet" Relationship="Self.FK_RoyaltyWallet_Member" FromRole="Member" ToRole="RoyaltyWallet" />
+          <NavigationProperty Name="WishListRecords" Relationship="Self.FK_WishListRecord_Member" FromRole="Member" ToRole="WishListRecord" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RankFirstDT" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="MemberRanking">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="RankChangeDT" Type="DateTime" Precision="3" />
+          <Property Name="CurrentRankID" Type="Int32" />
+          <Property Name="DepositAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="DepositAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BetCountWeek" Type="Int32" />
+          <Property Name="BetCountMonth" Type="Int32" />
+          <Property Name="RankingDaysRTD" Type="Int32" />
+          <Property Name="RankingDaysLTD" Type="Int32" />
+          <Property Name="MT_FG" Type="Boolean" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_MemberRanking_Member" FromRole="MemberRanking" ToRole="Member" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_MemberRanking_pRank" FromRole="MemberRanking" ToRole="pRank" />
+          <Property Name="DepositAmtMT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtMT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossMT" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BetCountMT" Type="Int32" />
+          <Property Name="RankingCalcDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="pRaining">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="LosePerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_pRaining_pRank" FromRole="pRaining" ToRole="pRank" />
+        </EntityType>
+        <EntityType Name="pRandomizer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NetProfitAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="MaxMinPerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="VariationPerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="pRank">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Names" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_pRank" FromRole="pRank" ToRole="Member" />
+          <NavigationProperty Name="MemberRankings" Relationship="Self.FK_MemberRanking_pRank" FromRole="pRank" ToRole="MemberRanking" />
+          <NavigationProperty Name="pRaining" Relationship="Self.FK_pRaining_pRank" FromRole="pRank" ToRole="pRaining" />
+          <NavigationProperty Name="pRankMT" Relationship="Self.FK_pRankMT_pRank" FromRole="pRank" ToRole="pRankMT" />
+          <NavigationProperty Name="pRankUp" Relationship="Self.FK_pRankUp_pRank" FromRole="pRank" ToRole="pRankUp" />
+          <NavigationProperty Name="pRoyaltyPayout" Relationship="Self.FK_pRoyaltyPayout_pRank" FromRole="pRank" ToRole="pRoyaltyPayout" />
+          <NavigationProperty Name="RainingRecords" Relationship="Self.FK_RainingRecord_pRank" FromRole="pRank" ToRole="RainingRecord" />
+          <NavigationProperty Name="RoyaltyPayoutGroups" Relationship="Self.FK_RoyaltyPayoutGroup_pRank" FromRole="pRank" ToRole="RoyaltyPayoutGroup" />
+          <NavigationProperty Name="pRebates" Relationship="RankingModel.FK_pRebate_pRank" FromRole="pRank" ToRole="pRebate" />
+        </EntityType>
+        <EntityType Name="pRankMT">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="DepositAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="TurnoverAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="BetCount" Type="Int32" Nullable="false" />
+          <Property Name="DaysPeriod" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_pRankMT_pRank" FromRole="pRankMT" ToRole="pRank" />
+        </EntityType>
+        <EntityType Name="pRankUp">
+          <Key>
+            <PropertyRef Name="QualifyRankID" />
+          </Key>
+          <Property Name="QualifyRankID" Type="Int32" Nullable="false" />
+          <Property Name="DepositAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="TurnoverAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="BetCountWeek" Type="Int32" Nullable="false" />
+          <Property Name="BetCountMonth" Type="Int32" Nullable="false" />
+          <Property Name="DaysInRank" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_pRankUp_pRank" FromRole="pRankUp" ToRole="pRank" />
+        </EntityType>
+        <EntityType Name="pRoyaltyPayout">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProfitPerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="ActiveFG" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_pRoyaltyPayout_Currency" FromRole="pRoyaltyPayout" ToRole="Currency" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_pRoyaltyPayout_pRank" FromRole="pRoyaltyPayout" ToRole="pRank" />
+        </EntityType>
+        <EntityType Name="pWishList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ActiveFG" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="WishCategory" Relationship="Self.FK_pWishList_WishCategory" FromRole="pWishList" ToRole="WishCategory" />
+          <NavigationProperty Name="WishListRecords" Relationship="Self.FK_WishListRecord_pWishList" FromRole="pWishList" ToRole="WishListRecord" />
+        </EntityType>
+        <EntityType Name="RainingRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="LosePerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_RainingRecord_Currency" FromRole="RainingRecord" ToRole="Currency" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_RainingRecord_Member" FromRole="RainingRecord" ToRole="Member" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_RainingRecord_pRank" FromRole="RainingRecord" ToRole="pRank" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayout">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PayoutDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProfitPerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <Property Name="NetProfitAmt" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_RoyaltyPayout_Currency" FromRole="RoyaltyPayout" ToRole="Currency" />
+          <NavigationProperty Name="RoyaltyPayoutGroups" Relationship="Self.FK_RoyaltyPayoutGroup_RoyaltyPayout" FromRole="RoyaltyPayout" ToRole="RoyaltyPayoutGroup" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayoutGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PayoutID" Type="Int32" Nullable="false" />
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="ActiveMemberCount" Type="Int32" Nullable="false" />
+          <Property Name="AmountPerMember" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="PayoutPerc" Type="Decimal" Precision="5" Scale="4" Nullable="false" />
+          <NavigationProperty Name="pRank" Relationship="Self.FK_RoyaltyPayoutGroup_pRank" FromRole="RoyaltyPayoutGroup" ToRole="pRank" />
+          <NavigationProperty Name="RoyaltyPayout" Relationship="Self.FK_RoyaltyPayoutGroup_RoyaltyPayout" FromRole="RoyaltyPayoutGroup" ToRole="RoyaltyPayout" />
+          <NavigationProperty Name="RoyaltyPayoutRecords" Relationship="Self.FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup" FromRole="RoyaltyPayoutGroup" ToRole="RoyaltyPayoutRecord" />
+        </EntityType>
+        <EntityType Name="RoyaltyPayoutRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="PayoutGroupID" Type="Int32" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="IsApprovedFG" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_RoyaltyPayoutRecord_Currency" FromRole="RoyaltyPayoutRecord" ToRole="Currency" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_RoyaltyPayoutRecord_Member" FromRole="RoyaltyPayoutRecord" ToRole="Member" />
+          <NavigationProperty Name="RoyaltyPayoutGroup" Relationship="Self.FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup" FromRole="RoyaltyPayoutRecord" ToRole="RoyaltyPayoutGroup" />
+        </EntityType>
+        <EntityType Name="RoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="ShareholderAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WishlistAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="RainyAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_RoyaltyWallet_Member" FromRole="RoyaltyWallet" ToRole="Member" />
+          <Property Name="RebateAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_ShareholderAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_WishlistAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_RainyAmt" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_RebateAmt" Type="Decimal" Precision="19" Scale="4" />
+        </EntityType>
+        <EntityType Name="WishCategory">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pWishLists" Relationship="Self.FK_pWishList_WishCategory" FromRole="WishCategory" ToRole="pWishList" />
+        </EntityType>
+        <EntityType Name="WishListRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="WishListID" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_WishListRecord_Member" FromRole="WishListRecord" ToRole="Member" />
+          <NavigationProperty Name="pWishList" Relationship="Self.FK_WishListRecord_pWishList" FromRole="WishListRecord" ToRole="pWishList" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRoyaltyPayout_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="pRoyaltyPayout" Type="Self.pRoyaltyPayout" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pRoyaltyPayout">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayout_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="RoyaltyPayout" Type="Self.RoyaltyPayout" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RoyaltyPayout">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="0..1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberRanking_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberRanking" Type="Self.MemberRanking" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberRanking">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyWallet_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="RoyaltyWallet" Type="Self.RoyaltyWallet" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyWallet">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WishListRecord_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="WishListRecord" Type="Self.WishListRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WishListRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MemberRanking_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="0..1" />
+          <End Role="MemberRanking" Type="Self.MemberRanking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberRanking">
+              <PropertyRef Name="CurrentRankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRaining_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRaining" Type="Self.pRaining" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRaining">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRankMT_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRankMT" Type="Self.pRankMT" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRankMT">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRankUp_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRankUp" Type="Self.pRankUp" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRankUp">
+              <PropertyRef Name="QualifyRankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRoyaltyPayout_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="pRoyaltyPayout" Type="Self.pRoyaltyPayout" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRoyaltyPayout">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RainingRecord_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="RainingRecord" Type="Self.RainingRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RainingRecord">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutGroup_pRank">
+          <End Role="pRank" Type="Self.pRank" Multiplicity="1" />
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pWishList_WishCategory">
+          <End Role="WishCategory" Type="Self.WishCategory" Multiplicity="0..1" />
+          <End Role="pWishList" Type="Self.pWishList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WishCategory">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pWishList">
+              <PropertyRef Name="CategoryCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WishListRecord_pWishList">
+          <End Role="pWishList" Type="Self.pWishList" Multiplicity="1" />
+          <End Role="WishListRecord" Type="Self.WishListRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pWishList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WishListRecord">
+              <PropertyRef Name="WishListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutGroup_RoyaltyPayout">
+          <End Role="RoyaltyPayout" Type="Self.RoyaltyPayout" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoyaltyPayout">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="PayoutID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup">
+          <End Role="RoyaltyPayoutGroup" Type="Self.RoyaltyPayoutGroup" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="RoyaltyPayoutRecord" Type="Self.RoyaltyPayoutRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoyaltyPayoutGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RoyaltyPayoutRecord">
+              <PropertyRef Name="PayoutGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="RankingDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Currencies" EntityType="Self.Currency" />
+          <EntitySet Name="Members" EntityType="Self.Member" />
+          <EntitySet Name="MemberRankings" EntityType="Self.MemberRanking" />
+          <EntitySet Name="pRainings" EntityType="Self.pRaining" />
+          <EntitySet Name="pRandomizers" EntityType="Self.pRandomizer" />
+          <EntitySet Name="pRanks" EntityType="Self.pRank" />
+          <EntitySet Name="pRankMTs" EntityType="Self.pRankMT" />
+          <EntitySet Name="pRankUps" EntityType="Self.pRankUp" />
+          <EntitySet Name="pRoyaltyPayouts" EntityType="Self.pRoyaltyPayout" />
+          <EntitySet Name="pWishLists" EntityType="Self.pWishList" />
+          <EntitySet Name="RainingRecords" EntityType="Self.RainingRecord" />
+          <EntitySet Name="RoyaltyPayouts" EntityType="Self.RoyaltyPayout" />
+          <EntitySet Name="RoyaltyPayoutGroups" EntityType="Self.RoyaltyPayoutGroup" />
+          <EntitySet Name="RoyaltyPayoutRecords" EntityType="Self.RoyaltyPayoutRecord" />
+          <EntitySet Name="RoyaltyWallets" EntityType="Self.RoyaltyWallet" />
+          <EntitySet Name="WishCategories" EntityType="Self.WishCategory" />
+          <EntitySet Name="WishListRecords" EntityType="Self.WishListRecord" />
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRoyaltyPayout_Currency" Association="Self.FK_pRoyaltyPayout_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="pRoyaltyPayout" EntitySet="pRoyaltyPayouts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_Currency" Association="Self.FK_RainingRecord_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="RainingRecord" EntitySet="RainingRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayout_Currency" Association="Self.FK_RoyaltyPayout_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="RoyaltyPayout" EntitySet="RoyaltyPayouts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_Currency" Association="Self.FK_RoyaltyPayoutRecord_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_pRank" Association="Self.FK_Member_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberRanking_Member" Association="Self.FK_MemberRanking_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="MemberRanking" EntitySet="MemberRankings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_Member" Association="Self.FK_RainingRecord_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="RainingRecord" EntitySet="RainingRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_Member" Association="Self.FK_RoyaltyPayoutRecord_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyWallet_Member" Association="Self.FK_RoyaltyWallet_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="RoyaltyWallet" EntitySet="RoyaltyWallets" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WishListRecord_Member" Association="Self.FK_WishListRecord_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="WishListRecord" EntitySet="WishListRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MemberRanking_pRank" Association="Self.FK_MemberRanking_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="MemberRanking" EntitySet="MemberRankings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRaining_pRank" Association="Self.FK_pRaining_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="pRaining" EntitySet="pRainings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRankMT_pRank" Association="Self.FK_pRankMT_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="pRankMT" EntitySet="pRankMTs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRankUp_pRank" Association="Self.FK_pRankUp_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="pRankUp" EntitySet="pRankUps" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRoyaltyPayout_pRank" Association="Self.FK_pRoyaltyPayout_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="pRoyaltyPayout" EntitySet="pRoyaltyPayouts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RainingRecord_pRank" Association="Self.FK_RainingRecord_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="RainingRecord" EntitySet="RainingRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutGroup_pRank" Association="Self.FK_RoyaltyPayoutGroup_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pWishList_WishCategory" Association="Self.FK_pWishList_WishCategory">
+            <End Role="WishCategory" EntitySet="WishCategories" />
+            <End Role="pWishList" EntitySet="pWishLists" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WishListRecord_pWishList" Association="Self.FK_WishListRecord_pWishList">
+            <End Role="pWishList" EntitySet="pWishLists" />
+            <End Role="WishListRecord" EntitySet="WishListRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutGroup_RoyaltyPayout" Association="Self.FK_RoyaltyPayoutGroup_RoyaltyPayout">
+            <End Role="RoyaltyPayout" EntitySet="RoyaltyPayouts" />
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup" Association="Self.FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup">
+            <End Role="RoyaltyPayoutGroup" EntitySet="RoyaltyPayoutGroups" />
+            <End Role="RoyaltyPayoutRecord" EntitySet="RoyaltyPayoutRecords" />
+          </AssociationSet>
+          <EntitySet Name="pRebates" EntityType="RankingModel.pRebate" />
+          <EntitySet Name="pVendorProducts" EntityType="RankingModel.pVendorProduct" />
+          <AssociationSet Name="FK_pRebate_pRank" Association="RankingModel.FK_pRebate_pRank">
+            <End Role="pRank" EntitySet="pRanks" />
+            <End Role="pRebate" EntitySet="pRebates" />
+          </AssociationSet>
+          <AssociationSet Name="FK_pRebate_ProductCode" Association="RankingModel.FK_pRebate_ProductCode">
+            <End Role="pVendorProduct" EntitySet="pVendorProducts" />
+            <End Role="pRebate" EntitySet="pRebates" />
+          </AssociationSet>
+          <EntitySet Name="pVendors" EntityType="RankingModel.pVendor" />
+          <AssociationSet Name="FK_pVendorProduct_pVendor" Association="RankingModel.FK_pVendorProduct_pVendor">
+            <End Role="pVendor" EntitySet="pVendors" />
+            <End Role="pVendorProduct" EntitySet="pVendorProducts" />
+          </AssociationSet>
+          <EntitySet Name="View_Get_MemberList_Current_Raining" EntityType="RankingModel.View_Get_MemberList_Current_Raining" />
+          <EntitySet Name="View_Get_MemberList_Current_WishList" EntityType="RankingModel.View_Get_MemberList_Current_WishList" />
+          <FunctionImport Name="Transfer_Raining_RoyaltyWallet">
+            <Parameter Name="memberid" Mode="In" Type="Int32" />
+            <Parameter Name="amount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Transfer_WishList_RoyaltyWallet">
+            <Parameter Name="memberid" Mode="In" Type="Int32" />
+            <Parameter Name="amount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <EntitySet Name="RainingRoyaltyWallets" EntityType="RankingModel.RainingRoyaltyWallet" />
+          <EntitySet Name="WishListRoyaltyWallets" EntityType="RankingModel.WishListRoyaltyWallet" />
+          <FunctionImport Name="Settlement_RainingByMemberID">
+            <Parameter Name="memberid" Mode="In" Type="Int32" />
+            <Parameter Name="amount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Settlement_WishListByMemberID">
+            <Parameter Name="memberid" Mode="In" Type="Int32" />
+            <Parameter Name="amount" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <EntitySet Name="VIPRankEligibles" EntityType="RankingModel.VIPRankEligible" />
+          <FunctionImport Name="Update_Member_VIP_Rank">
+            <Parameter Name="MemberID" Mode="In" Type="Int32" />
+            <Parameter Name="NewRank" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="VIPRankCurrents" EntityType="RankingModel.VIPRankCurrent" />
+          <EntitySet Name="AvailableRainings" EntityType="RankingModel.AvailableRaining" />
+          <EntitySet Name="AvailableWishLists" EntityType="RankingModel.AvailableWishList" />
+          <EntitySet Name="WistListEventRecords" EntityType="RankingModel.WistListEventRecord" />
+          <EntitySet Name="WishListEventRecordViews" EntityType="RankingModel.WishListEventRecordView" />
+          </EntityContainer>
+        <EntityType Name="pRebate">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VendorCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RebatePercentage" Type="Decimal" Precision="5" Scale="4" />
+          <Property Name="Turnover_Min" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Turnover_Max" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Max_7Day_Payout" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pRank" Relationship="RankingModel.FK_pRebate_pRank" FromRole="pRebate" ToRole="pRank" />
+          <NavigationProperty Name="pVendorProduct" Relationship="RankingModel.FK_pRebate_ProductCode" FromRole="pRebate" ToRole="pVendorProduct" />
+        </EntityType>
+        <EntityType Name="pVendorProduct">
+          <Key>
+            <PropertyRef Name="VendorCode" />
+            <PropertyRef Name="ProductCode" />
+          </Key>
+          <Property Name="VendorCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProductCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="pRebates" Relationship="RankingModel.FK_pRebate_ProductCode" FromRole="pVendorProduct" ToRole="pRebate" />
+          <NavigationProperty Name="pVendor" Relationship="RankingModel.FK_pVendorProduct_pVendor" FromRole="pVendorProduct" ToRole="pVendor" />
+        </EntityType>
+        <Association Name="FK_pRebate_pRank">
+          <End Type="RankingModel.pRank" Role="pRank" Multiplicity="1" />
+          <End Type="RankingModel.pRebate" Role="pRebate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pRank">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="pRebate">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_pRebate_ProductCode">
+          <End Type="RankingModel.pVendorProduct" Role="pVendorProduct" Multiplicity="0..1" />
+          <End Type="RankingModel.pRebate" Role="pRebate" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pVendorProduct">
+              <PropertyRef Name="VendorCode" />
+              <PropertyRef Name="ProductCode" />
+            </Principal>
+            <Dependent Role="pRebate">
+              <PropertyRef Name="VendorCode" />
+              <PropertyRef Name="ProductCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="pVendor">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <NavigationProperty Name="pVendorProducts" Relationship="RankingModel.FK_pVendorProduct_pVendor" FromRole="pVendor" ToRole="pVendorProduct" />
+        </EntityType>
+        <Association Name="FK_pVendorProduct_pVendor">
+          <End Type="RankingModel.pVendor" Role="pVendor" Multiplicity="1" />
+          <End Type="RankingModel.pVendorProduct" Role="pVendorProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pVendor">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="pVendorProduct">
+              <PropertyRef Name="VendorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="View_Get_MemberList_Current_Raining">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Month" Type="Int32" />
+          <Property Name="Year" Type="Int32" />
+          <Property Name="CurrentCalculatedRaining" Type="Decimal" Precision="19" Scale="4" />
+        </EntityType>
+        <EntityType Name="View_Get_MemberList_Current_WishList">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Month" Type="Int32" />
+          <Property Name="Year" Type="Int32" />
+          <Property Name="CurrentCalculatedWishList" Type="Decimal" Precision="19" Scale="4" />
+        </EntityType>
+        <EntityType Name="RainingRoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            <PropertyRef Name="RainingAmt" />
+            <PropertyRef Name="Withdrawn_Raining" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RainingAmt" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_Raining" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+        </EntityType>
+        <EntityType Name="WishListRoyaltyWallet">
+          <Key>
+            <PropertyRef Name="MemberID" />
+            <PropertyRef Name="WishListAmt" />
+            <PropertyRef Name="Withdrawn_WishList" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WishListAmt" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Withdrawn_WishList" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+        </EntityType>
+        <EntityType Name="VIPRankEligible">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RankChangeDT" Type="DateTime" Precision="3" />
+          <Property Name="DepositAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="DepositAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BetCountWeek" Type="Int32" />
+          <Property Name="BetCountMonth" Type="Int32" />
+          <Property Name="RankingDaysRTD" Type="Int32" />
+          <Property Name="RankingDaysLTD" Type="Int32" />
+        </EntityType>
+        <EntityType Name="VIPRankCurrent">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrentRank" Type="Int32" />
+          <Property Name="RankName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RankChangeDT" Type="DateTime" Precision="3" />
+          <Property Name="DepositAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="DepositAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TurnoverAmtLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossRTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="WinLossLTD" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="BetCountWeek" Type="Int32" />
+          <Property Name="BetCountMonth" Type="Int32" />
+          <Property Name="RankingDaysRTD" Type="Int32" />
+          <Property Name="RankingDaysLTD" Type="Int32" />
+        </EntityType>
+        <EntityType Name="AvailableRaining">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AvailableAmount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="CurrentWalletAmount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="CurrentMonthCalculated" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AvailableWishList">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="MemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AvailableAmount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="CurrentWalletAmount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="CurrentMonthCalculated" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WistListEventRecord">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemID" Type="Int32" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Contact" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="WishListEventRecordView">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="ItemID" Type="Int32" />
+          <Property Name="MemberName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MemberContact" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="ItemCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="RankingModelStoreContainer" CdmEntityContainer="RankingDataContext">
+          <EntitySetMapping Name="Currencies">
+            <EntityTypeMapping TypeName="RankingModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Members">
+            <EntityTypeMapping TypeName="RankingModel.Member">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="RankFirstDT" ColumnName="RankFirstDT" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MemberNM" ColumnName="MemberNM" />
+                <ScalarProperty Name="RegisterDT" ColumnName="RegisterDT" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="RankUpDT" ColumnName="RankUpDT" />
+                <ScalarProperty Name="RankDownDT" ColumnName="RankDownDT" />
+                <ScalarProperty Name="ActiveFG" ColumnName="ActiveFG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberRankings">
+            <EntityTypeMapping TypeName="RankingModel.MemberRanking">
+              <MappingFragment StoreEntitySet="MemberRanking">
+                <ScalarProperty Name="RankingCalcDate" ColumnName="RankingCalcDate" />
+                <ScalarProperty Name="BetCountMT" ColumnName="BetCountMT" />
+                <ScalarProperty Name="WinLossMT" ColumnName="WinLossMT" />
+                <ScalarProperty Name="TurnoverAmtMT" ColumnName="TurnoverAmtMT" />
+                <ScalarProperty Name="DepositAmtMT" ColumnName="DepositAmtMT" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="RankChangeDT" ColumnName="RankChangeDT" />
+                <ScalarProperty Name="CurrentRankID" ColumnName="CurrentRankID" />
+                <ScalarProperty Name="DepositAmtRTD" ColumnName="DepositAmtRTD" />
+                <ScalarProperty Name="DepositAmtLTD" ColumnName="DepositAmtLTD" />
+                <ScalarProperty Name="TurnoverAmtRTD" ColumnName="TurnoverAmtRTD" />
+                <ScalarProperty Name="TurnoverAmtLTD" ColumnName="TurnoverAmtLTD" />
+                <ScalarProperty Name="WinLossRTD" ColumnName="WinLossRTD" />
+                <ScalarProperty Name="WinLossLTD" ColumnName="WinLossLTD" />
+                <ScalarProperty Name="BetCountWeek" ColumnName="BetCountWeek" />
+                <ScalarProperty Name="BetCountMonth" ColumnName="BetCountMonth" />
+                <ScalarProperty Name="RankingDaysRTD" ColumnName="RankingDaysRTD" />
+                <ScalarProperty Name="RankingDaysLTD" ColumnName="RankingDaysLTD" />
+                <ScalarProperty Name="MT_FG" ColumnName="MT_FG" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRainings">
+            <EntityTypeMapping TypeName="RankingModel.pRaining">
+              <MappingFragment StoreEntitySet="pRaining">
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="LosePerc" ColumnName="LosePerc" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRandomizers">
+            <EntityTypeMapping TypeName="RankingModel.pRandomizer">
+              <MappingFragment StoreEntitySet="pRandomizer">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NetProfitAmt" ColumnName="NetProfitAmt" />
+                <ScalarProperty Name="MaxMinPerc" ColumnName="MaxMinPerc" />
+                <ScalarProperty Name="VariationPerc" ColumnName="VariationPerc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRanks">
+            <EntityTypeMapping TypeName="RankingModel.pRank">
+              <MappingFragment StoreEntitySet="pRank">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRankMTs">
+            <EntityTypeMapping TypeName="RankingModel.pRankMT">
+              <MappingFragment StoreEntitySet="pRankMT">
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="DepositAmt" ColumnName="DepositAmt" />
+                <ScalarProperty Name="TurnoverAmt" ColumnName="TurnoverAmt" />
+                <ScalarProperty Name="BetCount" ColumnName="BetCount" />
+                <ScalarProperty Name="DaysPeriod" ColumnName="DaysPeriod" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRankUps">
+            <EntityTypeMapping TypeName="RankingModel.pRankUp">
+              <MappingFragment StoreEntitySet="pRankUp">
+                <ScalarProperty Name="QualifyRankID" ColumnName="QualifyRankID" />
+                <ScalarProperty Name="DepositAmt" ColumnName="DepositAmt" />
+                <ScalarProperty Name="TurnoverAmt" ColumnName="TurnoverAmt" />
+                <ScalarProperty Name="BetCountWeek" ColumnName="BetCountWeek" />
+                <ScalarProperty Name="BetCountMonth" ColumnName="BetCountMonth" />
+                <ScalarProperty Name="DaysInRank" ColumnName="DaysInRank" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRoyaltyPayouts">
+            <EntityTypeMapping TypeName="RankingModel.pRoyaltyPayout">
+              <MappingFragment StoreEntitySet="pRoyaltyPayout">
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="ProfitPerc" ColumnName="ProfitPerc" />
+                <ScalarProperty Name="ActiveFG" ColumnName="ActiveFG" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pWishLists">
+            <EntityTypeMapping TypeName="RankingModel.pWishList">
+              <MappingFragment StoreEntitySet="pWishList">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CategoryCode" ColumnName="CategoryCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ActiveFG" ColumnName="ActiveFG" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RainingRecords">
+            <EntityTypeMapping TypeName="RankingModel.RainingRecord">
+              <MappingFragment StoreEntitySet="RainingRecord">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="LosePerc" ColumnName="LosePerc" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="CreatedDT" ColumnName="CreatedDT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoyaltyPayouts">
+            <EntityTypeMapping TypeName="RankingModel.RoyaltyPayout">
+              <MappingFragment StoreEntitySet="RoyaltyPayout">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PayoutDate" ColumnName="PayoutDate" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="ProfitPerc" ColumnName="ProfitPerc" />
+                <ScalarProperty Name="NetProfitAmt" ColumnName="NetProfitAmt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoyaltyPayoutGroups">
+            <EntityTypeMapping TypeName="RankingModel.RoyaltyPayoutGroup">
+              <MappingFragment StoreEntitySet="RoyaltyPayoutGroup">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="PayoutID" ColumnName="PayoutID" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="ActiveMemberCount" ColumnName="ActiveMemberCount" />
+                <ScalarProperty Name="AmountPerMember" ColumnName="AmountPerMember" />
+                <ScalarProperty Name="PayoutPerc" ColumnName="PayoutPerc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoyaltyPayoutRecords">
+            <EntityTypeMapping TypeName="RankingModel.RoyaltyPayoutRecord">
+              <MappingFragment StoreEntitySet="RoyaltyPayoutRecord">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="PayoutGroupID" ColumnName="PayoutGroupID" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="IsApprovedFG" ColumnName="IsApprovedFG" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoyaltyWallets">
+            <EntityTypeMapping TypeName="RankingModel.RoyaltyWallet">
+              <MappingFragment StoreEntitySet="RoyaltyWallet">
+                <ScalarProperty Name="Withdrawn_RebateAmt" ColumnName="Withdrawn_RebateAmt" />
+                <ScalarProperty Name="Withdrawn_RainyAmt" ColumnName="Withdrawn_RainyAmt" />
+                <ScalarProperty Name="Withdrawn_WishlistAmt" ColumnName="Withdrawn_WishlistAmt" />
+                <ScalarProperty Name="Withdrawn_ShareholderAmt" ColumnName="Withdrawn_ShareholderAmt" />
+                <ScalarProperty Name="RebateAmt" ColumnName="RebateAmt" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ShareholderAmt" ColumnName="ShareholderAmt" />
+                <ScalarProperty Name="WishlistAmt" ColumnName="WishlistAmt" />
+                <ScalarProperty Name="RainyAmt" ColumnName="RainyAmt" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WishCategories">
+            <EntityTypeMapping TypeName="RankingModel.WishCategory">
+              <MappingFragment StoreEntitySet="WishCategory">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WishListRecords">
+            <EntityTypeMapping TypeName="RankingModel.WishListRecord">
+              <MappingFragment StoreEntitySet="WishListRecord">
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="WishListID" ColumnName="WishListID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pRebates">
+            <EntityTypeMapping TypeName="RankingModel.pRebate">
+              <MappingFragment StoreEntitySet="pRebate">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Max_7Day_Payout" ColumnName="Max_7Day_Payout" />
+                <ScalarProperty Name="Turnover_Max" ColumnName="Turnover_Max" />
+                <ScalarProperty Name="Turnover_Min" ColumnName="Turnover_Min" />
+                <ScalarProperty Name="RebatePercentage" ColumnName="RebatePercentage" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="VendorCode" ColumnName="VendorCode" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pVendorProducts">
+            <EntityTypeMapping TypeName="RankingModel.pVendorProduct">
+              <MappingFragment StoreEntitySet="pVendorProduct">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="VendorCode" ColumnName="VendorCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pVendors">
+            <EntityTypeMapping TypeName="RankingModel.pVendor">
+              <MappingFragment StoreEntitySet="pVendor">
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_Get_MemberList_Current_Raining">
+            <EntityTypeMapping TypeName="RankingModel.View_Get_MemberList_Current_Raining">
+              <MappingFragment StoreEntitySet="View_Get_MemberList_Current_Raining">
+                <ScalarProperty Name="CurrentCalculatedRaining" ColumnName="CurrentCalculatedRaining" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="Month" ColumnName="Month" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_Get_MemberList_Current_WishList">
+            <EntityTypeMapping TypeName="RankingModel.View_Get_MemberList_Current_WishList">
+              <MappingFragment StoreEntitySet="View_Get_MemberList_Current_WishList">
+                <ScalarProperty Name="CurrentCalculatedWishList" ColumnName="CurrentCalculatedWishList" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="Month" ColumnName="Month" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Transfer_Raining_RoyaltyWallet" FunctionName="RankingModel.Store.Transfer_Raining_RoyaltyWallet" />
+          <FunctionImportMapping FunctionImportName="Transfer_WishList_RoyaltyWallet" FunctionName="RankingModel.Store.Transfer_WishList_RoyaltyWallet" />
+          <EntitySetMapping Name="RainingRoyaltyWallets">
+            <EntityTypeMapping TypeName="RankingModel.RainingRoyaltyWallet">
+              <MappingFragment StoreEntitySet="RainingRoyaltyWallet">
+                <ScalarProperty Name="Withdrawn_Raining" ColumnName="Withdrawn_Raining" />
+                <ScalarProperty Name="RainingAmt" ColumnName="RainingAmt" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WishListRoyaltyWallets">
+            <EntityTypeMapping TypeName="RankingModel.WishListRoyaltyWallet">
+              <MappingFragment StoreEntitySet="WishListRoyaltyWallet">
+                <ScalarProperty Name="Withdrawn_WishList" ColumnName="Withdrawn_WishList" />
+                <ScalarProperty Name="WishListAmt" ColumnName="WishListAmt" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Settlement_RainingByMemberID" FunctionName="RankingModel.Store.Settlement_RainingByMemberID" />
+          <FunctionImportMapping FunctionImportName="Settlement_WishListByMemberID" FunctionName="RankingModel.Store.Settlement_WishListByMemberID" />
+          <EntitySetMapping Name="VIPRankEligibles">
+            <EntityTypeMapping TypeName="RankingModel.VIPRankEligible">
+              <MappingFragment StoreEntitySet="VIPRankEligible">
+                <ScalarProperty Name="RankingDaysLTD" ColumnName="RankingDaysLTD" />
+                <ScalarProperty Name="RankingDaysRTD" ColumnName="RankingDaysRTD" />
+                <ScalarProperty Name="BetCountMonth" ColumnName="BetCountMonth" />
+                <ScalarProperty Name="BetCountWeek" ColumnName="BetCountWeek" />
+                <ScalarProperty Name="WinLossLTD" ColumnName="WinLossLTD" />
+                <ScalarProperty Name="WinLossRTD" ColumnName="WinLossRTD" />
+                <ScalarProperty Name="TurnoverAmtLTD" ColumnName="TurnoverAmtLTD" />
+                <ScalarProperty Name="TurnoverAmtRTD" ColumnName="TurnoverAmtRTD" />
+                <ScalarProperty Name="DepositAmtLTD" ColumnName="DepositAmtLTD" />
+                <ScalarProperty Name="DepositAmtRTD" ColumnName="DepositAmtRTD" />
+                <ScalarProperty Name="RankChangeDT" ColumnName="RankChangeDT" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Update_Member_VIP_Rank" FunctionName="RankingModel.Store.Update_Member_VIP_Rank" />
+          <EntitySetMapping Name="VIPRankCurrents">
+            <EntityTypeMapping TypeName="RankingModel.VIPRankCurrent">
+              <MappingFragment StoreEntitySet="VIPRankCurrent">
+                <ScalarProperty Name="RankingDaysLTD" ColumnName="RankingDaysLTD" />
+                <ScalarProperty Name="RankingDaysRTD" ColumnName="RankingDaysRTD" />
+                <ScalarProperty Name="BetCountMonth" ColumnName="BetCountMonth" />
+                <ScalarProperty Name="BetCountWeek" ColumnName="BetCountWeek" />
+                <ScalarProperty Name="WinLossLTD" ColumnName="WinLossLTD" />
+                <ScalarProperty Name="WinLossRTD" ColumnName="WinLossRTD" />
+                <ScalarProperty Name="TurnoverAmtLTD" ColumnName="TurnoverAmtLTD" />
+                <ScalarProperty Name="TurnoverAmtRTD" ColumnName="TurnoverAmtRTD" />
+                <ScalarProperty Name="DepositAmtLTD" ColumnName="DepositAmtLTD" />
+                <ScalarProperty Name="DepositAmtRTD" ColumnName="DepositAmtRTD" />
+                <ScalarProperty Name="RankChangeDT" ColumnName="RankChangeDT" />
+                <ScalarProperty Name="RankName" ColumnName="RankName" />
+                <ScalarProperty Name="CurrentRank" ColumnName="CurrentRank" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AvailableRainings">
+            <EntityTypeMapping TypeName="RankingModel.AvailableRaining">
+              <MappingFragment StoreEntitySet="AvailableRaining">
+                <ScalarProperty Name="CurrentMonthCalculated" ColumnName="CurrentMonthCalculated" />
+                <ScalarProperty Name="CurrentWalletAmount" ColumnName="CurrentWalletAmount" />
+                <ScalarProperty Name="AvailableAmount" ColumnName="AvailableAmount" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AvailableWishLists">
+            <EntityTypeMapping TypeName="RankingModel.AvailableWishList">
+              <MappingFragment StoreEntitySet="AvailableWishList">
+                <ScalarProperty Name="CurrentMonthCalculated" ColumnName="CurrentMonthCalculated" />
+                <ScalarProperty Name="CurrentWalletAmount" ColumnName="CurrentWalletAmount" />
+                <ScalarProperty Name="AvailableAmount" ColumnName="AvailableAmount" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WistListEventRecords">
+            <EntityTypeMapping TypeName="RankingModel.WistListEventRecord">
+              <MappingFragment StoreEntitySet="WistListEventRecord">
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Contact" ColumnName="Contact" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WishListEventRecordViews">
+            <EntityTypeMapping TypeName="RankingModel.WishListEventRecordView">
+              <MappingFragment StoreEntitySet="WishListEventRecordView">
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="MemberContact" ColumnName="MemberContact" />
+                <ScalarProperty Name="MemberEmail" ColumnName="MemberEmail" />
+                <ScalarProperty Name="MemberName" ColumnName="MemberName" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

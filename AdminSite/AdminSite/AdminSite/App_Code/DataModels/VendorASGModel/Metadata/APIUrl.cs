@@ -1,0 +1,43 @@
+﻿namespace DataModels.VendorASGModel
+{
+    using GameCenter;
+    using IConnectix.CommonLibrary.DataAnnotations;
+    using IConnectix.CommonLibrary.DynamicData;
+    using IConnectix.CommonLibrary.Extensions;
+    using IConnectix.CommonLibrary.Helpers;
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.ComponentModel.DataAnnotations;
+
+    [LocalizeDisplayName(ResourceType = typeof(Resources.IBCResource), Name = "APIUrl")]
+    [MetadataType(typeof(Metadata.MetaAPIUrl))]
+    public partial class APIUrl
+    {
+        public override string ToString()
+        {
+            return String.Format("{0}-{1}-{2}", this.MethodCalled, this.SiteDomain, this.AccountName);
+        }
+    }
+
+    namespace Metadata
+    {
+        public abstract class MetaAPIUrl
+        {
+            [Display(Order = 1000, ResourceType = typeof(Resources.ASGResource), Name = "MethodCalled")]
+            public virtual APIMethod APIMethod { get; set; }
+            public string MethodCalled { get; set; }
+
+            [Display(Order = 2000, ResourceType = typeof(Resources.IBCResource), Name = "SiteDomain")]
+            public string SiteDomain { get; set; }
+
+            [Display(Order = 3000, ResourceType = typeof(Resources.IBCResource), Name = "AccountName")]
+            public virtual ASGAccount Account { get; set; }
+            public string AccountName { get; set; }
+
+            [UIHint("Url")]
+            [Display(Order = 4000, ResourceType = typeof(Resources.ASGResource), Name = "Url")]
+            public string Url { get; set; }
+        }
+    }
+}

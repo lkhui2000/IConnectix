@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IConnectix.CommonLibrary.DataAnnotations
+{
+    [AttributeUsage(AttributeTargets.Property)]
+    public class AllowNavigationAttribute : Attribute
+    {
+        public Boolean Show { get; private set; }
+
+        public AllowNavigationAttribute() : this(true) { }
+
+        public AllowNavigationAttribute(Boolean show)
+        {
+            Show = show;
+        }
+
+        public static AllowNavigationAttribute Default = new AllowNavigationAttribute(true);
+    }
+}

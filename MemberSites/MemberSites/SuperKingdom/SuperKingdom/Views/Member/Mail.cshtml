@@ -1,0 +1,252 @@
+﻿@{
+    ViewBag.Title = "信息中心";
+}
+
+<div id="Mail" style="margin:auto;width:1000px">
+    <div class="container" style="padding:0">
+        <div id="fix-messagepopup" class="fix-messagepopup" style="overflow-y: scroll; display: none;">
+            <div class="msgpop-main">
+                <div id="message-box">
+                    <span class="close">
+                        <em></em>
+                    </span><h2 class="title">消息</h2>
+                    <h3 id="msg-subject"></h3>
+                    <div class="b-1">
+                        <span class="k">时间：</span>
+                        <span class="v">2015/6/2 19:27:05</span>
+                    </div><div class="l"></div><div id="msg-content" class="posts"></div>
+                    <div class="btn-blue-2" onclick="closeModal()">关闭</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <table class="PageHeaderTitleTable">
+                <tr>
+                    <td>
+                        <h3><i class="fa fa-user"></i>&nbsp;@ViewBag.Title</h3>
+                    </td>
+                    <td>
+                        @Html.Partial("_LiveChat")
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="mainContent clear">
+            <div id="content" style="min-height: 448px; overflow: hidden;">
+                <div id="member-center">
+                    @*<div class="mc-hd">
+                            <div class="comp-tips">绑定真实姓名，奖5元</div>
+                            <div class="mc-progress">
+                                <div class="bd">
+                                    <h3>个人中心</h3>
+                                    <p>安全指数</p>
+                                    <span id="info-complete" data-complete="0">0%</span>
+                                </div>
+                                <div style="display:inline;width:110px;height:110px;"><canvas width="110" height="110"></canvas><input type="text" value="0" class="dial" style="display: none; width: 0px; visibility: hidden;" autocomplete="off" readonly="readonly"></div>
+                            </div>
+                            <div class="ls">
+                                <div class="g-hello"><strong class="time">早上好，</strong><strong class="name">username123</strong><span class="tips">点根香烟喝杯茶，让大脑放松一下。</span></div>
+                                <div class="info">
+                                    <ul>
+                                        <li><label class="k">真实姓名：</label><span id="memberHeader_runatMemberName" class="v"><a href="http://www.uedbet.net/zh-cn/member/safeSetting.aspx#name" class="a">马上填写真实姓名？</a></span></li>
+                                        <li>
+                                            <label class="k">手机号码：</label>
+                                            <span id="memberHeader_runatPhone" class="v">
+                                                <a class="a " href="http://www.uedbet.net/zh-cn/member/bindMobilePhone.aspx" data-dialog="绑定手机|470|300" title="尚未绑定，立即绑定？">
+
+                                                    尚未绑定手机，立即绑定？
+                                                </a>
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <label class="k">注册邮箱：</label><span id="memberHeader_runatEmail" class="v">
+                                                <a class="a " href="http://www.uedbet.net/zh-cn/member/bindEmail.aspx" data-dialog="绑定邮箱|470|300" title="尚未绑定，立即绑定？">
+                                                    a@a.com
+                                                </a>
+                                            </span>
+                                        </li>
+                                        <li><label class="k">上次登录：</label><span id="memberHeader_runatLastLoginTime" class="v">1小时前</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>*@
+                    @{　Html.RenderAction("_MemberSidebar", "Member"); }
+                    <div class="mc-main">
+                        <div class="mc-content">
+                            <div class="message">
+                                <div class="com-1">
+                                    <h3>
+                                        消息中心
+                                    </h3>
+                                </div>
+                                <div class="mcj_a">
+                                    <!--页签-->
+                                    <div class="mcj_b">
+                                        <ul class="mcj_c" style="padding:0">
+                                            <li id="tab0" class="slt" onclick="changeTab(0)">
+                                                <div class="logo-msgbox-r"></div>
+                                                <div class="mcj_d">收件箱</div>
+                                                <div id="receive-newcounts"></div>
+                                            </li>
+                                            <li id="tab1" onclick="changeTab(1)" class="">
+                                                <div class="logo-msgbox-s"></div>
+                                                <div class="mcj_d">发件箱</div>
+                                                <div id="send-newcounts"></div>
+                                            </li>
+                                            <li id="tab2" onclick="changeTab(2)" class="">
+                                                <div class="logo-msgbox-n">
+                                                </div>
+                                                <div class="mcj_d">发送新消息</div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <!--页签-->
+                                    <!-- 内容-->
+                                    <div class="mcj_e">
+                                        <div id="SearchResult" style="display: block;">
+                                            <div class="mcj_f" id="msg-receive">
+                                                <ul class="mcj_g" style="padding:0">
+
+                                                    <li class="">
+                                                        <div class="clearfix">
+                                                            <div class="mcj_h">
+                                                                <input type="checkbox" name="Id" value="8992">
+                                                            </div>
+                                                            <div class="mcj_i">
+                                                            </div>
+                                                            <div class="mcj_j" data-msgid="8992">
+                                                                <a href="#" data-popup="receive" onclick="callMessageDetailID();">
+                                                                    Hc88欢迎您的加入！
+                                                                </a>
+                                                            </div>
+                                                            <div class="mcj_k">2015/6/2 19:27:05</div>
+                                                            <div class="a">(<a href="#" onclick="callMessageDetailID();" data-popup="receive">详情</a>)</div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                                <div class="mcj_l">
+
+                                                    <div class="mcj_m">
+                                                        <input type="checkbox" name="all" id="all" class="all" value="1"><label for="all"><a>全选</a></label><a id="del-receivemsg">删除</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- 收件箱-->
+                                        <!-- 收件箱-->
+                                        <!-- 发件箱-->
+                                        <!-- 发件箱-->
+                                        <!-- 发新消息-->
+                                        <div class="mcj_f" id="msg-create" style="display: none;">
+                                            <form name="form1" id="form1" action="message.aspx" method="post" novalidate="novalidate">
+                                                <input type="hidden" name="action" id="action" value="create">
+                                                <div class="mcj_o">
+                                                    <div class="mcj_p">
+                                                        发送至:
+                                                    </div>
+                                                    <div class="mcj_q sl-2">
+                                                        <select id="MsgType" name="MsgType" style="">
+                                                            <option value="1" selected="selected">财务问题</option>
+                                                            <option value="2">技术问题</option>
+                                                            <option value="3">业务咨询</option>
+                                                            <option value="4">意见建议</option>
+                                                            <option value="100">其他问题</option>
+                                                        </select>
+                                                        <div class="newListSelected" tabindex="0" style="position: static;display: none;">
+                                                            <div class="selectedTxt">财务问题</div>
+                                                            <ul class="newList" style="visibility: visible; top: 0px; height: 0px; left: -1px; display: none;">
+                                                                <li><a href="JavaScript:void(0);" class="hiLite">财务问题</a></li>
+                                                                <li><a href="JavaScript:void(0);">技术问题</a></li>
+                                                                <li><a href="JavaScript:void(0);">业务咨询</a></li>
+                                                                <li><a href="JavaScript:void(0);">意见建议</a></li>
+                                                                <li><a href="JavaScript:void(0);">其他问题</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mc-qtips">@*存款未到账者请留下转账姓名，转账时间和转账金额，我们会尽快为您办理。*@</div>
+                                                </div>
+                                                <div class="mcj_title">
+                                                    <div class="k">
+                                                        标题:
+                                                    </div>
+                                                    <div class="v">
+                                                        <input type="text" name="title" id="title" autocomplete="off">
+                                                    </div>
+                                                </div>
+                                                <div class="mcj_r">
+                                                    <div class="mcj_u">
+                                                        内容:
+                                                    </div>
+                                                    <div class="mcj_s">
+                                                        <textarea class="mcj_t" name="message" id="message"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="mcj_v">
+                                                    <div class="mcj_w">
+                                                    </div>
+                                                    <button class="btn-gray-2 mcj_x" id="btn-submit">
+                                                        <span>发送</span>
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <!-- 发新消息-->
+                                    </div>
+                                    <!-- 内容-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $($(".mc-side .mc-nav ul li")[2]).addClass("on");
+    function changeTab(num) {
+        //var divList = $(".mcj_f");
+        for (var i = 0; i < 3; i++) {
+            if (i == num) {
+                $("#tab" + i)[0].className = "slt";
+                //divList[i].style.display = "block";
+            } else {
+                $("#tab" + i)[0].className = "";
+                //divList[i].style.display = "none"
+            }
+        }
+
+        if (num == 2) {
+            $("#SearchResult").hide();
+            $("#msg-create").show();
+        }
+        else {
+            $("#msg-create").hide();
+            $("#SearchResult").show();
+            //GetList(num);
+        }
+    }
+    function callMessageDetailID() {
+        $.ajax({
+            type: "GET",
+            url: "/Mail/MailDetail",
+            data: [],
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            cache: false,
+            success: function (r) {
+                $('#fix-messagepopup').modal('show');
+                $('#msg-subject').html(r.MailSubject);
+                $('#msg-content').html(r.MailContent);
+
+            }
+
+        });
+
+    }
+    function closeModal() {
+        $('#fix-messagepopup').modal('hide');
+        $('#msg-subject').html("");
+        $('#msg-content').html("");
+    }
+</script>

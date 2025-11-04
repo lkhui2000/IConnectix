@@ -1,0 +1,102 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+body.bodyCasino {
+    background: url('../../Image/CasinoPageImage/casinoBg1920.jpg') no-repeat top center fixed;
+    background-color: #000000;
+    /*-webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;*/
+}
+
+.cIcon {
+    background-image: url('../../Image/CasinoPageImage/casinoIconList.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    /*background-color: rgba(255,255,255,0.5);*/
+    &.AG {
+        background-position: -5px 0;
+
+        &:hover {
+            background-position: -215px 0;
+        }
+    }
+
+    &.W88 {
+        background-position: -428px 0;
+
+        &:hover {
+            background-position: -638px 0;
+        }
+    }
+
+    &.BM {
+        background-position: -850px 0;
+        /*background-position: -840px 0;*/
+    }
+
+    &.BMTemp {
+        background-position: -1060px 0;
+    }
+}
+
+#CasinoContainerOuter {
+    max-width: 1024px;
+    margin: 0 auto;
+
+    #CasinoContainer {
+        min-height: 500px;
+        max-width: 800px;
+        margin: 0 auto;
+
+        .e-title {
+            img {
+                max-width: 800px;
+                margin-bottom: -20px;
+                width: 100%;
+            }
+        }
+
+        .e-products {
+            text-align: center;
+
+            > div {
+                margin-top: 10px;
+                margin-bottom: 10px;
+
+                > a:nth-child(1) {
+                    background-color: #B13E73;
+                    color: #ffffff;
+                    font-size: 18px;
+                    font-weight: bolder;
+                    width: 120px;
+                    -webkit-border-radius: 5px;
+                    -moz-border-radius: 5px;
+                    border-radius: 5px;
+                    border: 0;
+
+                    &:hover {
+                        background-color: #72284a;
+                    }
+                }
+
+                > p:nth-child(2) {
+                    color: #ffffff;
+                    font-size: 16px;
+                    font-weight: bolder;
+                }
+
+                > p:nth-child(3) {
+                    color: #ffffff;
+                    font-size: 14px;
+                    font-weight: bolder;
+                }
+            }
+        }
+    }
+}

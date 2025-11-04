@@ -1,0 +1,23 @@
+﻿@{
+    var metaData = this.ViewData.ModelMetadata;
+    var modelType = this.ViewData.ModelMetadata.ModelType;
+    //var properties = this.ViewData.ModelMetadata.Properties;
+
+    var properties = this.ViewData.ModelMetadata.Properties.Where(x => x.ShowForDisplay).OrderBy(x => x.Order);
+    //var properties = this.ViewData.ModelMetadata.Properties;
+
+    var numberTypes = new List<Type>() { typeof(decimal), typeof(Int32), typeof(Int64) };
+    
+}
+
+
+
+
+@foreach (var p in properties)
+{
+    var isNumeric = numberTypes.Any(x => x == p.ModelType);
+    
+<td class='@(isNumeric?"text-right":"text-left")'>
+        @this.Html.Display(p.PropertyName)
+</td>
+}

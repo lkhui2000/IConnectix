@@ -1,0 +1,567 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<div id="MRankingContentContainer">
+    <div class="pageSubTitle">
+        <div>
+            <img src="../../Image/GeneralImage/brandLogo.png" alt="">
+        </div>
+        <div></div>
+    </div>
+
+    @{Html.RenderPartial("RankingMenuTab", "Ranking");}
+
+    <div class="rankOuter1">
+        <div class="rankContent1">
+            <div>
+                <p>会员官阶</p>
+            </div>
+            <div>
+                <p>如何升官？豪城会员等级分为10级，</p>
+                <p>升官要求及等级说明请参见下表：</p>
+            </div>
+        </div>
+        <div class="rankContent2">
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem1">
+                    官阶：一品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem1">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2">
+                    官阶：二品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem3">
+                    官阶：三品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem3">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem4">
+                    官阶：四品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem4">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB100,000 </td>
+                                <td> RMB1,000,000  </td>
+                                <td> 60天 </td>
+                                <td> 120天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem5">
+                    官阶：五品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem5">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB100,000  </td>
+                                <td> RMB1,000,000  </td>
+                                <td> 30天 </td>
+                                <td> 120天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem6">
+                    官阶：六品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem6">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB30,000 </td>
+                                <td> RMB120,000 </td>
+                                <td> 14天 </td>
+                                <td> 120天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem7">
+                    官阶：七品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem7">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB15,000  </td>
+                                <td> RMB60,000 </td>
+                                <td> 7天 </td>
+                                <td> 80天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem8">
+                    官阶：八品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem8">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB5,000  </td>
+                                <td> RMB20,000 </td>
+                                <td> 3天 </td>
+                                <td> 30天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem9">
+                    官阶：九品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem9">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB1,000  </td>
+                                <td> RMB4,000  </td>
+                                <td> 1天 </td>
+                                <td> 30天 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem10">
+                    官阶：书生
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem10">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>维持级别天数 </th>
+                                <th>30天投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> 不限 </td>
+                                <td> 不限 </td>
+                                <td> - </td>
+                                <td> 不限 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="rankContent3">
+            <div>
+                <div>名词注释：</div>
+                <div>
+                    <p>存款：即会员为达到相应官阶，在过去30天内所需的最低存款要求。</p>
+                    <p>流水：即会员为达到相应官阶，在过去30天内所需的最低流水要求。</p>
+                    <p>维持级别天数：即会员为达到相应官阶，需要持续保持在九品官或以上官阶的最低天数。</p>
+                    <p>该天数从会员晋升为九品官开始计算，会员在书生等级所累积的级别天数不被计入。</p>
+                    <p>30天投注次数：即会员为达到相应官阶，在过去30天内所需的最低投注次数要求。</p>
+                </div>
+            </div>
+            <div>
+                <div>注意事项：</div>
+                <div>
+                    <p>1.&nbsp;无论会员升官或贬职，上表中相应的存款，流水，等要求均重新从零开始计算。</p>
+                    <p>2.&nbsp;无论会员升官或贬职，上表中相应的存款，流水，等要求均重新从零开始计算。</p>
+                </div>
+            </div>
+            <div>
+                <div>例1：</div>
+                <div>
+                    <p>会员A在10月1日晋升为九品官。会员A在接下来的3天内，累积存款50,000元，</p>
+                    <p>累积流水800,000元，则会员A在3天后晋升为八品官。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="rankOuter2">
+        <div class="rankContent1">
+            <div>
+                <p>如何维持官阶？</p>
+            </div>
+            <div>
+                <p>
+                    如何维持官阶：会员要维持所在官阶，需要在升官后60天内满足相应要求。
+                </p>
+                <p>详细请参见下表：</p>
+            </div>
+        </div>
+        <div class="rankContent2">
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_1">
+                    官阶：一品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_1">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_2">
+                    官阶：二品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_2">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_3">
+                    官阶：三品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_3">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3"> 仅供邀请 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_4">
+                    官阶：四品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_4">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB50,000 </td>
+                                <td> RMB1,000,000 </td>
+                                <td> 50次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_5">
+                    官阶：五品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_5">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB50,000 </td>
+                                <td> RMB500,000 </td>
+                                <td> 50次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_6">
+                    官阶：六品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_6">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB50,000 </td>
+                                <td> RMB500,000 </td>
+                                <td> 50次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_7">
+                    官阶：七品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_7">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB15,000 </td>
+                                <td> RMB60,000 </td>
+                                <td> 40次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_8">
+                    官阶：八品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_8">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB7,500 </td>
+                                <td> RMB30,000 </td>
+                                <td> 30次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_9">
+                    官阶：九品官
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_9">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> RMB2,500 </td>
+                                <td> RMB10,000 </td>
+                                <td> 20次 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="itemCollapse">
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rankItem2_10">
+                    官阶：书生
+                    <i class="glyphicon glyphicon-chevron-up"></i>
+                </a>
+                <div class="collapse" id="rankItem2_10">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>存款</th>
+                                <th>流水</th>
+                                <th>投注次数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td> 不限 </td>
+                                <td> 不限 </td>
+                                <td> 不限 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+        $('.collapse').on('shown.bs.collapse', function () {
+            $("a[href=#" + $(this).attr("id") + "]> i ").removeClass("glyphicon-chevron-up").addClass("glyphicon-chevron-down");
+        });
+
+        $('.collapse').on('hidden.bs.collapse', function () {
+            $("a[href=#" + $(this).attr("id") + "]> i ").removeClass("glyphicon-chevron-down").addClass("glyphicon-chevron-up");
+            //$(".glyphicon").removeClass("glyphicon-chevron-down").addClass("glyphicon-chevron-up");
+        });
+    </script>
+</div>

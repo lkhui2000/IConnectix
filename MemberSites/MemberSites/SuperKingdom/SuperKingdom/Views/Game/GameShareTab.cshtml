@@ -1,0 +1,118 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    Layout = null;
+}
+<body class="bodyGameShareTab">
+    <div id="GameShareTab" class="container-fluid">
+        <div class="row">
+            <div class="s-products-title">
+                <img src="../../Image/SlotPageImage/slotTitle.png" alt=""/>
+            </div>
+        </div>
+        <div class="row">
+            <div class="s-products">
+                <a href="/Game/PT">
+                    <div class="sIcon PT">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/PT" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>PT</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+            <div class="s-products">
+                <a href="/Game/AG">
+                    <div class="sIcon AG">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/AG" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>AG</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+            @*<div class="s-products">
+                <a href="/Game/IM">
+                    <div class="sIcon IM">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/IM" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>IM</p>
+                    <p>老虎机</p>
+                </div>
+            </div>*@
+            <div class="s-products">
+                <a href="/Game/BS">
+                    <div class="sIcon BS">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/BS" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>BS</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+            <div class="s-products">
+                <a href="/Game/AGS">
+                    <div class="sIcon AGS">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/AGS" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>AGS</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+            <div class="s-products">
+                <a href="/Game/PNG">
+                    <div class="sIcon PNG">
+                    </div>
+                </a>
+                <div>
+                    <a href="/Game/PNG" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>PNG</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+            <div class="s-products">
+                <a href="#" onclick="popupComingSoon()">
+                    <div class="sIcon GP3DTemp">
+                    </div>
+                </a>
+                <div>
+                    <a onclick="popupComingSoon()" class="btn btn-default">
+                        点击选择
+                    </a>
+                    <p>GP3D</p>
+                    <p>老虎机</p>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <br/>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('div.slotNavigationOuter > div.slotNavigationInner > ul> li > a').click(function () {
+                $(".slotLinkActive").removeClass();
+                $(this).addClass("slotLinkActive");
+            });
+        });
+    </script>
+</body>

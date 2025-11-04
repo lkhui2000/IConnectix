@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5e88f2583f564f1ba0ca1db736267fa5" Name="Diagram1" ZoomLevel="49" DisplayType="false">
+        <EntityTypeShape EntityType="GameCenterDataModels.AccountEntry" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.AdjustmentStatus" Width="2.25" PointX="9.375" PointY="19.875" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Bank" Width="1.5" PointX="0.75" PointY="26.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Currency" Width="1.5" PointX="3" PointY="28.5" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Fee" Width="1.5" PointX="3" PointY="18.375" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Language" Width="1.5" PointX="6" PointY="19.375" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Member" Width="2.875" PointX="16" PointY="23.125" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberBankAccount" Width="1.5" PointX="13.5" PointY="28.625" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberTransfer" Width="2.875" PointX="21" PointY="30.625" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberTransferStatus" Width="2.5" PointX="20.875" PointY="25.5" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Nation" Width="1.5" PointX="6" PointY="43" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Payment" Width="2.625" PointX="6.625" PointY="61.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentAccount" Width="2.125" PointX="9" PointY="54.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentAccountBankCurrency" Width="1.5" PointX="5.25" PointY="28.375" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentAccountFee" Width="2" PointX="5.25" PointY="22.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentProvider" Width="1.5" PointX="11.25" PointY="25.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentStatus" Width="1.5" PointX="13.5" PointY="26" />
+        <EntityTypeShape EntityType="GameCenterDataModels.RefTable" Width="2.5" PointX="8.25" PointY="23.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Role" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Site" Width="2.25" PointX="59.375" PointY="61.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.SiteDomain" Width="1.5" PointX="21" PointY="27.625" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Timezone" Width="1.5" PointX="11.25" PointY="40.375" />
+        <EntityTypeShape EntityType="GameCenterDataModels.TransferDirection" Width="2.25" PointX="24" PointY="27.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Vendor" Width="1.5" PointX="8.25" PointY="42.625" />
+        <EntityTypeShape EntityType="GameCenterDataModels.VendorAccount" Width="4" PointX="10.5" PointY="34" />
+        <EntityTypeShape EntityType="GameCenterDataModels.VendorAccountCurrent" Width="2.375" PointX="18.75" PointY="36" />
+        <EntityTypeShape EntityType="GameCenterDataModels.VendorAccountTransfer" Width="2.125" PointX="27.875" PointY="30.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.VendorActionStatus" Width="2.25" PointX="23.25" PointY="36.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Date" Width="2.875" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Time" Width="1.5" PointX="4.75" PointY="0.75" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBankAccount_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Payment_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountBankCurrency_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountFee_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Member_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBankAccount_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Payment_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountBankCurrency_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountFee_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountCurrent_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountFee_Fee" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Member_Language" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Member_Nation" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Member_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBankAccount_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountCurrent_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_MemberTransferStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_Site" >
+          <ConnectorPoint PointX="26.760416666666668" PointY="30.65625" />
+          <ConnectorPoint PointX="25.208333333333332" PointY="30.65625" />
+          <ConnectorPoint PointX="25.041666666666668" PointY="30.65625" />
+          <ConnectorPoint PointX="23.875" PointY="30.65625" /></AssociationConnector>
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_VendorAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberTransfer_VendorAccount1" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_MemberTransfer" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Payment_PaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Payment_PaymentStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccount_PaymentProvider" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccount_Timezone" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountBankCurrency_PaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentAccountFee_PaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Site_Timezone" />
+        <AssociationConnector Association="GameCenterDataModels.FK_SiteDomain_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_TransferDirection" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccount_Vendor" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountCurrent_VendorAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_VendorAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountCurrent_VendorActionStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccountTransfer_VendorActionStatus" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyBank" />
+        <AssociationConnector Association="GameCenterDataModels.MemberPaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.SiteCurrency" />
+        <AssociationConnector Association="GameCenterDataModels.SitePaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.SiteVendorAccount" />
+        <AssociationConnector Association="GameCenterDataModels.VendorAccountMember" />
+        <EntityTypeShape EntityType="GameCenterDataModels.FundInPayment" Width="1.5" PointX="54.375" PointY="26.75" />
+        <InheritanceConnector EntityType="GameCenterDataModels.FundInPayment" />
+        <AssociationConnector Association="GameCenterDataModels.MemberFundInPayment" />
+        <EntityTypeShape EntityType="GameCenterDataModels.FundOutPayment" Width="2.625" PointX="55" PointY="32.25" IsExpanded="true" />
+        <InheritanceConnector EntityType="GameCenterDataModels.FundOutPayment" />
+        <AssociationConnector Association="GameCenterDataModels.MemberFundOutPayment" />
+        <AssociationConnector Association="GameCenterDataModels.MemberBankAccountFundOutPayment" />
+        <AssociationConnector Association="GameCenterDataModels.SiteFundInPayment" />
+        <AssociationConnector Association="GameCenterDataModels.SiteFundOutPayment" />
+        <AssociationConnector Association="GameCenterDataModels.FK_VendorAccount_Timezone" />
+        <EntityTypeShape EntityType="GameCenterDataModels.RebateStatus" Width="1.5" PointX="45.125" PointY="16.5" />
+        <EntityTypeShape EntityType="GameCenterDataModels.RebateType" Width="1.5" PointX="48.375" PointY="19" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Adjustment" Width="2.375" PointX="25" PointY="22.375" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Adjustment_AdjustmentStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Adjustment_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Adjustment_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Adjustment_RefTable" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Adjustment_Site" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Rebate" Width="2.375" PointX="54" PointY="20.125" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_RebateStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_RebateType" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Rebate_VendorAccount" />
+        <EntityTypeShape EntityType="GameCenterDataModels.BetHistoryMemberDailySummary" Width="3.625" PointX="31.5" PointY="17" />
+        <AssociationConnector Association="GameCenterDataModels.SiteBetHistoryMemberDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.MemberBetHistoryMemberDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyBetHistoryMemberDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.VendorAccountBetHistoryMemberDailySummary" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberBalance" Width="2.5" PointX="7.75" PointY="5.125" />
+        <EntityTypeShape EntityType="GameCenterDataModels.BetHistorySiteDailySummary" Width="3.25" PointX="14.875" PointY="6" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyBetHistorySiteDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.SiteBetHistorySiteDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.VendorAccountBetHistorySiteDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.BetHistorySiteDailySummaryBetHistoryMemberDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.SiteMemberBalance" />
+        <AssociationConnector Association="GameCenterDataModels.MemberMemberBalance" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyMemberBalance" />
+        <AssociationConnector Association="GameCenterDataModels.VendorAccountMemberBalance" />
+        <EntityTypeShape EntityType="GameCenterDataModels.SiteDepositDailySummary" Width="1.5" PointX="63.125" PointY="65.125" />
+        <EntityTypeShape EntityType="GameCenterDataModels.SiteWithdrawDailySummary" Width="1.5" PointX="63" PointY="60.875" />
+        <AssociationConnector Association="GameCenterDataModels.SiteSiteDepositDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.SiteSiteWithdrawDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencySiteDepositDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencySiteWithdrawDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountSiteDepositDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountSiteWithdrawDailySummary" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MiscLog" Width="1.5" PointX="68.875" PointY="18.625" />
+        <EntityTypeShape EntityType="GameCenterDataModels.SitePaymentAccountOption" Width="2.625" PointX="72.875" PointY="44" />
+        <AssociationConnector Association="GameCenterDataModels.FK_SitePaymentAccountOption_PaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_SitePaymentAccountOption_Site" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentType" Width="1.5" PointX="76.5" PointY="44.125" />
+        <AssociationConnector Association="GameCenterDataModels.FK_SitePaymentAccountOption_PaymentType" />
+        <AssociationConnector Association="GameCenterDataModels.FK_SitePaymentAccountOption_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountCurrency" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountFundInPayment" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountFundOutPayment" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentAccountFundInDailySummary" Width="3.25" PointX="10.125" PointY="70.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentAccountFundOutDailySummary" Width="2.875" PointX="6.75" PointY="70.25" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountPaymentAccountFundInDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyPaymentAccountFundInDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyPaymentAccountFundOutDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentAccountPaymentAccountFundOutDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.DatePaymentAccountFundInDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.DatePaymentAccountFundOutDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.DateBetHistorySiteDailySummary" />
+        <EntityTypeShape EntityType="GameCenterDataModels.BetHistory" Width="2" PointX="62" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCenterDataModels.BetHistoryStatus" Width="2.125" PointX="64.875" PointY="3.25" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_BetHistoryStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_Vendor" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_VendorAccount" />
+        <EntityTypeShape EntityType="GameCenterDataModels.RecordType" Width="1.5" PointX="57" PointY="1.5" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_RecordType" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_Member" />
+        <EntityTypeShape EntityType="GameCenterDataModels.BetHistoryVendorAccountDailySummary" Width="2.5" PointX="9.375" PointY="0.75" />
+        <AssociationConnector Association="GameCenterDataModels.VendorAccountBetHistoryVendorAccountDailySummary" />
+        <AssociationConnector Association="GameCenterDataModels.CurrencyBetHistoryVendorAccountDailySummary" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberRemark" Width="1.5" PointX="19.625" PointY="22.25" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberRemark_Member" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentFundOutAmountChecking" Width="2.5" PointX="62.375" PointY="45.25" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutAmountChecking_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutAmountChecking_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutAmountChecking_PaymentAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutAmountChecking_Site" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Tag" Width="2.25" PointX="70.125" PointY="52.375" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Tag_Site" />
+        <AssociationConnector Association="GameCenterDataModels.MemberTag" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentFundOutAmountCheckingExemptedTag" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentFundOutCheckResult" Width="1.5" PointX="52.25" PointY="36.375" />
+        <AssociationConnector Association="GameCenterDataModels.FundOutPaymentPaymentFundOutCheckResult" />
+        <AssociationConnector Association="GameCenterDataModels.SitePaymentAccountOptionTag" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Template" Width="1.5" PointX="62.375" PointY="69.625" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Template_Site" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Message" Width="2.125" PointX="64" PointY="40.125" />
+        <EntityTypeShape EntityType="GameCenterDataModels.SiteMessage" Width="1.5" PointX="66.625" PointY="42.25" />
+        <InheritanceConnector EntityType="GameCenterDataModels.SiteMessage" />
+        <AssociationConnector Association="GameCenterDataModels.SiteSiteMessage" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Message_Language" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberMessage" Width="2.5" PointX="67.375" PointY="39.125" />
+        <InheritanceConnector EntityType="GameCenterDataModels.MemberMessage" />
+        <AssociationConnector Association="GameCenterDataModels.MemberMessageMemberMessage" ManuallyRouted="true" >
+          <ConnectorPoint PointX="68.2500366811899" PointY="41.489889322916667" />
+          <ConnectorPoint PointX="68.2500366811899" PointY="338.37026047653603" />
+          <ConnectorPoint PointX="69.017818714943914" PointY="338.37026047653603" />
+          <ConnectorPoint PointX="69.017818714943914" PointY="41.489889322916667" />
+        </AssociationConnector>
+        <AssociationConnector Association="GameCenterDataModels.SiteMemberMessage" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberMessage_Member" />
+        <AssociationConnector Association="GameCenterDataModels.SiteMessageTag" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBankAccount_Nation" />
+        <EntityTypeShape EntityType="GameCenterDataModels.TemplateType" Width="1.5" PointX="57.375" PointY="75.5" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Template_TemplateType1" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Deposit" Width="1.5" PointX="66.375" PointY="50.125" />
+        <EntityTypeShape EntityType="GameCenterDataModels.DepositAccount" Width="1.5" PointX="64.125" PointY="73.75" />
+        <EntityTypeShape EntityType="GameCenterDataModels.DepositBankAccount" Width="1.5" PointX="64.125" PointY="51.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.DepositMethod" Width="1.5" PointX="64.125" PointY="57.25" />
+        <EntityTypeShape EntityType="GameCenterDataModels.DepositStatus" Width="1.5" PointX="64.125" PointY="54.5" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_DepositAccount" ManuallyRouted="true" >
+          <ConnectorPoint PointX="65.625" PointY="74.547841796874991" />
+          <ConnectorPoint PointX="67.353269824218756" PointY="74.547841796874991" />
+          <ConnectorPoint PointX="67.353269824218756" PointY="57.4897265625" />
+        </AssociationConnector>
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_DepositBankAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_DepositMethod" ManuallyRouted="true" >
+          <ConnectorPoint PointX="65.625" PointY="58.143992513020834" />
+          <ConnectorPoint PointX="65.916666666666671" PointY="58.143992513020834" />
+          <ConnectorPoint PointX="66.083333333333329" PointY="58.143992513020834" />
+          <ConnectorPoint PointX="66.83288241210937" PointY="58.143992513020834" />
+          <ConnectorPoint PointX="66.83288241210937" PointY="57.4897265625" />
+        </AssociationConnector>
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_DepositStatus" />
+        <AssociationConnector Association="GameCenterDataModels.FK_DepositBankAccount_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_DepositBankAccount_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Deposit_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FundInPaymentDeposit" />
+        <EntityTypeShape EntityType="GameCenterDataModels.PaymentFundOutBankAccount" Width="1.5" PointX="3" PointY="24.875" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutBankAccount_Bank" />
+        <AssociationConnector Association="GameCenterDataModels.FK_PaymentFundOutBankAccount_Site" />
+        <AssociationConnector Association="GameCenterDataModels.PaymentFundOutBankAccountFundOutPayment" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberBalanceTransaction" Width="2.875" PointX="69.375" PointY="42.5" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_Currency" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_Member" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_RefTable" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_Site" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_VendorAccount" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberBalanceTransaction_VendorAccount1" />
+        <EntityTypeShape EntityType="GameCenterDataModels.Product" Width="1.5" PointX="0.75" PointY="9.875" />
+        <AssociationConnector Association="GameCenterDataModels.FK_BetHistory_Product" />
+        <EntityTypeShape EntityType="GameCenterDataModels.IP" Width="1.5" PointX="20.375" PointY="14.875" />
+        <EntityTypeShape EntityType="GameCenterDataModels.IPAction" Width="1.5" PointX="20.375" PointY="19.375" />
+        <EntityTypeShape EntityType="GameCenterDataModels.IPRecord" Width="1.5" PointX="22.625" PointY="21.375" />
+        <AssociationConnector Association="GameCenterDataModels.FK_IPRecord_IP" />
+        <AssociationConnector Association="GameCenterDataModels.FK_IPRecord_IPAction" />
+        <AssociationConnector Association="GameCenterDataModels.FK_IPRecord_Member" />
+        <EntityTypeShape EntityType="GameCenterDataModels.IPRecordSummary" Width="2.75" PointX="3.375" PointY="9.75" />
+        <AssociationConnector Association="GameCenterDataModels.IPRecordSummaryIPRecord" />
+        <AssociationConnector Association="GameCenterDataModels.IPIPRecordSummary" />
+        <AssociationConnector Association="GameCenterDataModels.MemberIPRecordSummary" />
+        <AssociationConnector Association="GameCenterDataModels.IPActionIPRecordSummary" />
+        <EntityTypeShape EntityType="GameCenterDataModels.IPMemberAccess" Width="2" PointX="7.375" PointY="9.75" />
+        <AssociationConnector Association="GameCenterDataModels.IPIPMemberAccess" />
+        <AssociationConnector Association="GameCenterDataModels.MemberIPMemberAccess" />
+        <AssociationConnector Association="GameCenterDataModels.FK_Payment_IP" />
+        <AssociationConnector Association="GameCenterDataModels.IPMemberAccessIPRecord" />
+        <AssociationConnector Association="GameCenterDataModels.DepositAccountDepositBankAccount" />
+        <EntityTypeShape EntityType="GameCenterDataModels.MemberActionTrace" Width="1.5" PointX="25.625" PointY="17.875" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberActionTrace_IP" />
+        <AssociationConnector Association="GameCenterDataModels.FK_MemberActionTrace_Member" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

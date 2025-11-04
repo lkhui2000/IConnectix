@@ -1,0 +1,99 @@
+﻿.dd-gridview {
+  padding-bottom: 10px;
+}
+.dd-gridview .dd-gridview-table {
+  background-color: white;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header {
+  background-color: #606060;
+  color: #f2f2f2;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header a {
+  color: #ffffff;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-row > td.wrap {
+  -ms-word-wrap: break-word;
+  word-wrap: break-word;
+  white-space: normal;
+  width: auto;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh {
+  font-weight: bold;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh.dd-danger,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh.dd-danger {
+  background-color: rgba(217, 83, 79, 0.382);
+  color: #d9534f;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh.dd-warning,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh.dd-warning {
+  background-color: rgba(240, 173, 78, 0.382);
+  color: #f0ad4e;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh.dd-info,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh.dd-info {
+  background-color: rgba(91, 192, 222, 0.382);
+  color: #5bc0de;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh.dd-primary,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh.dd-primary {
+  background-color: rgba(51, 122, 183, 0.382);
+  color: #337ab7;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th.dd-gridview-row-highligh.dd-success,
+.dd-gridview .dd-gridview-table .dd-gridview-row.dd-gridview-row-highligh.dd-success {
+  background-color: rgba(92, 184, 92, 0.382);
+  color: #5cb85c;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th > td,
+.dd-gridview .dd-gridview-table .dd-gridview-row > td {
+  padding: 10px 10px;
+  /*.form-control-static{
+                        padding:0;
+                    }*/
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th > td.dd-align-left,
+.dd-gridview .dd-gridview-table .dd-gridview-row > td.dd-align-left {
+  text-align: left;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th > td.dd-align-center,
+.dd-gridview .dd-gridview-table .dd-gridview-row > td.dd-align-center {
+  text-align: center;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th > td.dd-align-right,
+.dd-gridview .dd-gridview-table .dd-gridview-row > td.dd-align-right {
+  text-align: right;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header th > td.dd-actions,
+.dd-gridview .dd-gridview-table .dd-gridview-row > td.dd-actions {
+  white-space: nowrap;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-header > th {
+  white-space: nowrap;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-pager .dd-gridview-pager-size {
+  display: inline-block;
+  vertical-align: top;
+  padding: 8px 0 0 0;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-pager .dd-gridview-pager-nav {
+  display: inline-block;
+  padding: 8px 0 0 0;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-pager .dd-gridview-pager-nav .pagination {
+  margin: 0;
+}
+.dd-gridview .dd-gridview-table .dd-gridview-empty {
+  color: #5bc0de;
+  padding: 10px;
+}
+.dd-gridview .dd-gridview-table table.dd-form-innerTable td {
+  padding: 8px 5px ;
+  margin: 0;
+  padding-top: 0;
+}
+.dd-gridview .dd-gridview-table table.dd-form-innerTable td.innerTable-label:after {
+  content: "";
+}
+/*# sourceMappingURL=gridview.css.map */

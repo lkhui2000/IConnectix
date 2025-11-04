@@ -1,0 +1,87 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@model WishListEventModel
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    //Layout = "~/Views/Shared/_LayoutEmpty.cshtml";
+}
+
+<div id="WishListOuterContainer">
+    <div id="WishListInnerContainer">
+        <div class="container-fluid text-center">
+            <div class="row">
+                <img class="imgBrandLogo" src="../../Image/GeneralImage/brandLogo.png" alt=""/>
+            </div>
+            <div class="row">
+                <img class="imgSlogan" src="../../Image/EventPageImage/wishListSlogan.png" alt=""/>
+            </div>
+            <div class="row">
+                <div class="wlList">
+                    <div>
+                        <div class="imgWishListItem item1">
+                        </div>
+                        <div>
+                            <p class="css-p">我要买车!</p>
+                            <input value="1" type="radio" name="radio_wishlist" id="radio_wishlist1" class="css-checkbox" checked="checked">
+                            <label for="radio_wishlist1" class="css-label"></label>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="imgWishListItem item2">
+                        </div>
+                        <div>
+                            <p class="css-p">我要买房!</p>
+                            <input value="2" type="radio" name="radio_wishlist" id="radio_wishlist2" class="css-checkbox">
+                            <label for="radio_wishlist2" class="css-label"></label>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="imgWishListItem item3">
+                        </div>
+                        <div>
+                            <p class="css-p">环游世界!</p>
+                            <input value="3" type="radio" name="radio_wishlist" id="radio_wishlist3" class="css-checkbox">
+                            <label for="radio_wishlist3" class="css-label"></label>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="imgWishListItem item4">
+                        </div>
+                        <div>
+                            <p class="css-p">亿万富翁!</p>
+                            <input value="4" type="radio" name="radio_wishlist" id="radio_wishlist4" class="css-checkbox">
+                            <label for="radio_wishlist4" class="css-label"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="divSkipPage">
+                    @if (Request.IsAuthenticated)
+                    {
+                        @AjaxExtensions.ActionLink(Ajax, @ViewBag.TextSubmit, "WishSubmit", new { i = "1" }, new AjaxOptions
+                            {
+                                UpdateTargetId = "wishListContentContainer",
+                                InsertionMode = InsertionMode.Replace,
+                                HttpMethod = "GET"
+                            }, new { @id = "SKIP", @name = "WishSubmit" })
+                    }
+                    else
+                    {
+                        @AjaxExtensions.ActionLink(Ajax, @ViewBag.TextSubmit, "WishForm", new { i = "1" }, new AjaxOptions
+                        {
+                            UpdateTargetId = "wishListContentContainer",
+                            InsertionMode = InsertionMode.Replace,
+                            HttpMethod = "GET"
+                        }, new { @id = "SKIP", @name = "WishForm" })
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $("input[name='radio_wishlist']").click(function () {
+        $("#WishListOuterContainer").removeClass().addClass("landingBgWish_0" + $(this).val());
+        $("#SKIP").attr("href", "/Event/" + $("#SKIP").attr("name") + "?i=" + $('input[name="radio_wishlist"]:checked').val());
+    });
+</script>

@@ -1,0 +1,83 @@
+﻿@using LocalResourse = SuperKingdom.Views.Shared.Resources._SharedResource;
+
+<script type="text/javascript">
+    function bootStrapSmallModal(title, content, callback) {
+        $('#smallModalLabel').html(title);
+        $('#smallModalBody').html(content);
+        $('#smallModal').modal('show');
+
+        $("#smallModal").modal({
+            keyboard: false
+        });
+
+        $('#smallModal').on('hidden.bs.modal', function (e) {
+            if (callback != null && callback != "")
+                callback();
+        });
+    }
+
+    function bootStrapConfirmModal(title, content, callback, parameter1) {
+        $('#confirmModalLabel').html(title);
+        $('#confirmModalBody').html(content);
+        $('#confirmModal').modal('show');
+
+        $("#confirmModal").modal({
+            keyboard: false
+        });
+
+        $("#btnConfirm").unbind().click(function () {
+            if (callback != null && callback != "")
+                if (parameter1 != null && parameter1 != "")
+                    callback(parameter1);
+                else
+                    callback(null);
+        });
+    }
+</script>
+
+<!-- Small modal -->
+<div style="z-index:9999" class="modal fade" id="smallModal" tabindex="-1" role="dialog" aria-labelledby="smallModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="smallModalLabel"></h4>
+            </div>
+            <div class="modal-body">
+                <h5 class="modal-body" id="smallModalBody"></h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-block" data-dismiss="modal">@LocalResourse.btn_Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ConfirmModal modal -->
+<div style="z-index:9999" class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="confirmModalLabel"></h4>
+            </div>
+            <div class="modal-body">
+                <h5 class="modal-body" id="confirmModalBody"></h5>
+            </div>
+            <div class="modal-footer">
+                <button id="btnConfirm" type="button" class="btn btn-default" data-dismiss="modal">@LocalResourse.btn_Confirm</button>
+                <button id="btnclose" type="button" class="btn btn-default" data-dismiss="modal">@LocalResourse.btn_Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function popupRequireLogin() {
+        //alert("您还没登录,请在上方登录然后再进入游戏，谢谢。");
+        bootStrapSmallModal("信息", "您还没登录,请登录然后再进入游戏，谢谢。", null);
+    }
+    function popupComingSoon() {
+        //alert("您还没登录,请在上方登录然后再进入游戏，谢谢。");
+        bootStrapSmallModal("信息", "即将来临", null);
+    }
+</script>

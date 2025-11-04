@@ -1,0 +1,54 @@
+﻿@model IEnumerable<MemberBonusByVendorModel>
+@using VendorCommonResource = SuperKingdom.Resources.VendorAccountNameSiteMappingResource;
+@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource;
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <tr>
+            <th>
+                @LocalResourse.lbl_Title_WalletBonus
+            </th>
+            <th>
+                @LocalResourse.lbl_Title_WalletAmount
+            </th>
+        </tr>
+        @if (Model != null)
+        {
+            if (Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @(String.IsNullOrEmpty(VendorCommonResource.ResourceManager.GetString(item.VendorName)) ? item.VendorName : VendorCommonResource.ResourceManager.GetString(item.VendorName))
+                        </td>
+
+                        <td>
+                            @item.BonusBalance.ToString("0.00")
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="2">
+                        <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="2">
+                    <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

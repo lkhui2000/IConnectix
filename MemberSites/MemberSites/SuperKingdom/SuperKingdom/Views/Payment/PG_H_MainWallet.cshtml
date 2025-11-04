@@ -1,0 +1,123 @@
+﻿@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource
+@using SuperKingdom.Classes;
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = (int)EnumValue.MenuID.PG_H_MainWallet }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_MainWallet)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        @if (ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+                        <tr class="tr_title">
+                            <th>
+                                <span class="table_title">@LocalResources.TransactionID</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.Type</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.VendorType</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.Amount</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.BeforeAmount</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.AfterAmount</span>
+                            </th>
+                            <th>
+                                <span class="table_title">@LocalResources.SubmitDate</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data">
+                                <td>@item.RefID.ToString()</td>
+                                <td>@LocalResources.ResourceManager.GetString(item.RefTableName)</td>
+                                <td>
+                                    @if (item.VendorAccountNameCredit.ToUpper() == "WITHDRAWING")
+                                    {
+                                        @LocalResources.WithdrawFail
+                                    }
+                                    else
+                                    {
+                                        @(SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountNameDebit))
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.VendorAccountNameDebit.ToUpper() == "MAIN")
+                                    {
+                                        <span style="color:blue;font-weight:bolder;"> +  @item.Amount.ToString("#0.00")</span>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:red;font-weight:bolder;"> - @item.Amount.ToString("#0.00")</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.VendorAccountNameDebit.ToUpper() == "MAIN")
+                                    {
+                                        if (item.VendorAccountNameCredit.ToUpper() == "WITHDRAWING")
+                                        {
+                                            <span>-</span>
+                                        }
+                                        else
+                                        {
+                                            @item.GetAccountDebitBalanceBefore().ToString("#0.00")
+                                        }
+                                       
+                                    }
+                                    else
+                                    {
+                                        @item.GetAccountCreditBalanceBefore().ToString("#0.00")
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.VendorAccountNameDebit.ToUpper() == "MAIN")
+                                    {
+                                        @item.GetAccountDebitBalanceAfter().ToString("#0.00")
+                                    }
+                                    else
+                                    {
+                                        @item.GetAccountCreditBalanceAfter().ToString("#0.00")
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.CreatedDate != null)
+                                    {
+                                        @item.CreatedDate.ToString()
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+    </div>
+</div>

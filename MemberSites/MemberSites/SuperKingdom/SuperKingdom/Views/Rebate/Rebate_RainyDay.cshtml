@@ -1,0 +1,74 @@
+﻿
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    
+}
+<body id="RebateContainer" style="background-color: #141517;">
+    <div id="RebateContentContainer">
+        <div class="rbTitle">
+            <img src="~/Image/RebatePageImage/rbTitle.png" />
+        </div>
+        @{Html.RenderPartial("RebateMenuTab", "Rebate");}
+        <br />
+        <br />
+        <div class="rbContent">
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle"> 什么是救济金？</div>
+                <div class="description">
+                    当会员等级达到五品官或以上时，即可享有豪城专属的救济金特权优惠。救济金优惠根据会员每周
+                    （计算时间为每周日00:00至下周六23:59）
+                    的负盈利计算，已一定的比例返还给会员。会员等级越高，可获得的返利比例越高。具体比例请参见下表：
+                </div>
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:500px;">
+                    <tr>
+                        <th width="100">等级 </th>
+                        <th width="200"> 返利比例 </th>
+                    </tr>
+                    <tr>
+                        <td> 一品官 </td>
+                        <td> 5% </td>
+                    </tr>
+                    <tr>
+                        <td> 二品官 </td>
+                        <td> 5% </td>
+                    </tr>
+                    <tr>
+                        <td> 三品官 </td>
+                        <td> 5% </td>
+                    </tr>
+                    <tr>
+                        <td> 四品官 </td>
+                        <td> 4% </td>
+                    </tr>
+                    <tr>
+                        <td> 五品官 </td>
+                        <td> 3% </td>
+                    </tr>
+                </table>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">例：</div>
+                <div class="description">
+                    会员A等级为豪城一品官，会员A 9月6日至9月12日在豪城各平台的输赢状况为：体育平台赢 RMB 5,000，
+                    娱乐场平台输 RMB 3,000，老虎机平台输 RMB 3,000。会员A的累计盈利为：5,000 - 3,000 - 3,000 = - 1,000
+                    则会员A可获得的返利为：RMB 1,000 * 5% = RMB 50
+                    注：该返利无需流水，会员可直接提款。
+
+                </div>
+
+                <br /><br /><br />
+            </div>
+           
+        </div>
+
+
+    </div>
+    <div id="RebateContentDevider"></div>
+    <script type="text/javascript">   $('.menuListItem.2').addClass('selected');</script>
+</body>

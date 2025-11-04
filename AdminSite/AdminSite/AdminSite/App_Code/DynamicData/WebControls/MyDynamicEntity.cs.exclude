@@ -1,0 +1,28 @@
+﻿
+using IConnectix.CommonLibrary.DataAnnotations;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.DynamicData;
+
+namespace DynamicData.WebControls
+{
+    public class MyDynamicEntity  : DynamicEntity
+    {
+        protected override void OnLoad(EventArgs e)
+        {
+            this.Load += MyDynamicEntity_Load;
+            base.OnLoad(e);
+        }
+
+        void MyDynamicEntity_Load(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(this.UIHint)) return;
+
+            var table = this.FindMetaTable();
+            var att = table.Attributes.OfType<EntityUIHintAttribute>().FirstOrDefault() ?? EntityUIHintAttribute.Default;
+            this.UIHint = att.EntityUIHint;
+        }
+    }
+}

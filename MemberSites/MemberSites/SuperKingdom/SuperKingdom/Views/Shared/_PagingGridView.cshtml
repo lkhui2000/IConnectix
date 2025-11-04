@@ -1,0 +1,22 @@
+﻿
+
+
+@{
+    var modelType = this.ViewData.ModelMetadata.ModelType;
+
+    var properties = this.ViewData.ModelMetadata.Properties;
+
+
+
+
+    foreach (var p in properties)
+    {
+        <div>@Html.Raw(modelType.GetProperty(p.PropertyName).GetValue(this.Model, null))</div>
+        <div>@Html.Raw(p.DisplayName)</div>
+    <div>@Html.Raw(p.ModelType)</div>
+        
+
+    }
+}
+
+

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6cf24f21cc5a413dbb09ebd7c8008f58" Name="Diagram1" ZoomLevel="83">
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.Status" Width="1.5" PointX="8.375" PointY="8.75" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.Transfer" Width="1.5" PointX="3" PointY="1.125" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_Transfer_Status" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.TransferLog" Width="1.5" PointX="5.25" PointY="1.375" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_TransferLog_Transfer" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.Account" Width="1.5" PointX="7.875" PointY="3.5" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.Bank" Width="1.5" PointX="10.5" PointY="2.75" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.Currency" Width="1.5" PointX="10.875" PointY="8.5" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_Transaction_Account" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_Transaction_Bank" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_Transaction_Currency" />
+        <EntityTypeShape EntityType="PaymentProvidersDBModel.AccountBankCurrency" Width="2.875" PointX="13.125" PointY="5.5" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Account" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Bank" />
+        <AssociationConnector Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Currency" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,136 @@
+﻿@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource
+@*@using CommonErrorResource = SuperKingdom.Resources.CommonErrorMessageResource;*@
+
+@model SuperKingdom.Models.BonusViewModel
+
+@if (Model.BonusList != null)
+{
+    if (Model.BonusList.Count > 0)
+    {
+        <br />
+        <div id="divBonusListingView">
+            <table>
+                <tr>
+                    <td>
+                        <div>@LocalResourse.lbl_IWantToApplyBonus</div>
+                    </td>
+                    <td rowspan="2">
+                        <div>@LocalResourse.lbl_WarmReminder</div>
+                        <div>
+                            @LocalResourse.lbl_WarmReminder_OneServering
+                        </div>
+                        <div>@LocalResourse.lbl_WarmReminder_OneServering_Example</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        @foreach (var item in Model.BonusList)
+                        {
+                            <div class="radio">
+                                @Html.RadioButtonFor(model => model.SelectedRadioButton, item.ID, new { id = item.ControlName })
+                                <label for="@item.ControlName">
+                                    <span>@item.Title</span>
+                                </label>
+                            </div>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <div id="divDisplayGetBonusAmount">@LocalResourse.lbl_GivenBonusAmountTitle<span id="displayGetBonusAmount"></span></div>
+                        <div id="divDisplayBonusError">@LocalResourse.lbl_ValidationErrorTitle<span id="displayBonusError"></span></div>
+                    </td>
+                </tr>
+            </table>
+            @Html.Hidden("isBonusAvailable", true)
+            @Html.Hidden("isBonusCheckingValid", false)
+            @Html.HiddenFor(model => model.amountApply, new { id = "amountApply" })
+            @Html.HiddenFor(model => model.bonusIdApply, new { id = "bonusIdApply" })
+            @Html.HiddenFor(model => model.walletApply, new { id = "walletApply" })
+        </div>
+        <script>
+            $(document).ready(function () {
+                $('input[name=SelectedRadioButton][value=0]').prop('checked', true);
+                $("#displayBonusError").text("");
+                $("#displayGetBonusAmount").text("");
+                $("#divDisplayGetBonusAmount").hide();
+                $("#divDisplayBonusError").hide();
+            });
+
+            $("input[name='SelectedRadioButton']").change(function () {
+                triggerBonusChecking();
+            });
+
+            function triggerBonusChecking() {
+
+                //Start Set the value into the BonusModel
+                $("#amountApply").val($("#txtAmount").val());
+                $("#bonusIdApply").val($('input[name=SelectedRadioButton]:radio:checked').val());
+                $("#walletApply").val($("#ddlWalletTo").val());
+                //End Set the value into the BonusModel
+
+                //ClearTheErrorMessage and ClearTheAmountDisplay
+                $("#displayBonusError").text("");
+                $("#displayGetBonusAmount").text("");
+                $("#divDisplayGetBonusAmount").hide();
+                $("#divDisplayBonusError").hide();
+
+                if ($("#TransferForm").valid()) {
+                    if (parseFloat($("#txtAmount").val()) != "NaN") {
+
+                        var modelJsonObject  = @Html.Raw(Json.Encode(Model.BonusList.ToList()));
+                        var jsonObject = {
+                            "amountApply"   : $("#amountApply").val(),
+                            "walletApply"   : $("#walletApply").val(),
+                            "bonusIdApply"  : $("#bonusIdApply").val(),
+                            "SelectedRadioButton" : $('input[name=SelectedRadioButton]:radio:checked').val(),
+                            "BonusList":  modelJsonObject
+                        }
+
+                        $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("BonusChecking", "Bonus")',
+                            data: JSON.stringify(jsonObject),
+                            contentType: "application/json;charset=utf-8",
+                            dataType: "json",
+                            success: function (data) {
+                                if (data.returnResponce == true) {
+                                    $("#displayGetBonusAmount").text(data.returnMessage);
+                                    $("#divDisplayGetBonusAmount").show();
+                                    $("#divDisplayBonusError").hide();
+                                    $("#isBonusCheckingValid").val(true);
+                                }
+                                else{
+                                    $("#displayBonusError").text(data.returnMessage);
+                                    $("#divDisplayBonusError").show();
+                                    $("#divDisplayGetBonusAmount").hide();
+                                    $("#isBonusCheckingValid").val(false);
+                                    $('input[name=SelectedRadioButton][value=0]').prop('checked', true);
+                                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                                }
+                            },
+                            error: function (data) {
+                                $('input[name=SelectedRadioButton][value=0]').prop('checked', true);
+                                bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                            }
+                        });
+                    }
+                }
+                else {
+                    bootStrapSmallModal("@LocalResourse.errorMessage_Title", "@LocalResourse.errorMessage_ModelStateInvalidBeforeSelectBonus", null);
+                    $('input[name=SelectedRadioButton][value=0]').prop('checked', true);
+                }
+            }
+        </script>
+    }
+    else
+    {
+        @Html.Hidden("isBonusAvailable", false)
+        @Html.Hidden("isBonusCheckingValid", false)
+    }
+}
+else
+{
+    @Html.Hidden("isBonusAvailable", false)
+    @Html.Hidden("isBonusCheckingValid", false)
+}

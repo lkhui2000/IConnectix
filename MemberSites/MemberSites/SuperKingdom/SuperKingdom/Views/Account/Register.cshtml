@@ -1,0 +1,201 @@
+﻿@model SuperKingdom.Models.RegisterViewModel
+
+@using SuperKingdom.Classes
+@using LocalResourse = SuperKingdom.Views.Account.Resources.Register_cshtml;
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_Title_Register;
+}
+<div id="RegisterContainer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="registerForm">
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div id="registrationForm" class="container">
+                        <div class="row">
+                            <p class="registerTitle_1">
+                                <span class="glyphicon glyphicon-user" aria-hidden="true"></span>&nbsp;  @Html.Raw(LocalResourse.hdr_RegMember)
+                            </p>
+                        </div>
+                        <div class="row">
+                            <p class="registerTitle_2">
+                                @Html.Raw(LocalResourse.hdr_RegWelcomeMsg)
+                            </p>
+                        </div>
+                        <div class="row">
+                            <div class="register_dashLine">
+                            </div>
+                        </div>
+                        <div>
+                            <div style="width:500px;float:left">
+                                <table>
+                                    <tr>
+                                        <td width="100">
+                                            @Html.RequiredLabelFor(m => m.UserName, new { @class = "customize-form-label" })
+                                        </td>
+                                        <td width="200">
+                                            @Html.TextBoxFor(m => m.UserName, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td width="100">
+                                            @Html.ValidationMessageFor(model => model.UserName, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.RequiredLabelFor(m => m.Password, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.Password, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">
+                                            <div class="customize-form-label" style="text-align:center;">
+                                                @LocalResourse.lbl_PwdRequirement
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.RequiredLabelFor(m => m.ConfirmPassword, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.ConfirmPassword, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.RequiredLabelFor(m => m.FullName, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => m.FullName, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.FullName, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">
+                                            <div class="customize-form-label" style="text-align:center;">
+                                                @LocalResourse.lbl_FullnameReminder
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.RequiredLabelFor(m => m.Email, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => m.Email, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.Email, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.RequiredLabelFor(m => m.ContactNumber, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => m.ContactNumber, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.ContactNumber, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.LabelFor(m => m.WechatID, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => m.WechatID, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.WechatID, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.LabelFor(m => m.AffiliateCode, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @if (string.IsNullOrEmpty(Model.AffiliateCode))
+                                            {
+                                                @Html.TextBoxFor(m => m.AffiliateCode, new { @class = "customize-form-control", id = "AffiliatePromoCode", onchange = "promoCodeDetected(this)" })
+                                                @Html.HiddenFor(m => m.AffiliateCode, new { @Value = Model.AffiliateCode ?? "" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(m => m.AffiliateCode, new { @class = "customize-form-control", @readonly = "readonly", Value = Model.AffiliateCode.ToString() ?? "" })
+                                                @Html.HiddenFor(m => m.AffiliateCode, new { @Value = Model.AffiliateCode.ToString() ?? "" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.AffiliateCode, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            @Html.LabelFor(m => m.Promocode, new { @class = " customize-form-label" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => m.Promocode, new { @class = "customize-form-control" })
+                                        </td>
+                                        <td>
+                                            @Html.ValidationMessageFor(model => model.Promocode, null, new { @class = "text-danger" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" style="text-align:center;">
+                                            <input type="submit" class="btn btn-default btn-custom-register-submit" value="@LocalResourse.btn_Register" data-action="submit"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">
+                                            <div class="registerTitle_2" style="text-align:center;">
+                                                @Html.Raw(LocalResourse.lbl_TAndC)
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="float:right;">
+                                <a href="/Promotion?target=OTH">
+                                    <img src="~/Image/GeneralImage/reg-banner.jpg"/>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<div style="border-bottom:solid 1px #ff6a00;"></div>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        if ('@Session["AffSiteCode"]' == '') {
+            if (window.localStorage.getItem('affCode') != null) {
+                $("#AffiliatePromoCode").val(window.localStorage.getItem('affCode'));
+                $("#AffiliatePromoCode").attr('disabled', true);
+                $("#AffiliateCode").attr('value', window.localStorage.getItem('affCode'));
+            }
+        }
+        if ('@TempData["UpdateResult"]' != "") {
+            bootStrapSmallModal("申请结果", ("@TempData["UpdateResult"]").replace(/&lt;\/br&gt;/g, '</br>'), null);
+        }
+    });
+    function promoCodeDetected(obj) {
+        $("#AffiliateCode").attr('value', obj.value);
+    }
+</script>

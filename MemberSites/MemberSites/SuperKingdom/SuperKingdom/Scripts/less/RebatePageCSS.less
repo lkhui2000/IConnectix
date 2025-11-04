@@ -1,0 +1,616 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+#RebateContentDevider {
+    background: url(/Image/RebatePageImage/Spotlight.png) top center no-repeat;
+    height: 925px;
+    margin-top: -600px;
+}
+
+#RebateContainer {
+    background: url(/Image/RebatePageImage/bgTop.png) top center no-repeat;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -999999;
+    background-color: #030000;
+    word-wrap: break-word;
+    color: #fff;
+}
+
+#RebateContentContainer {
+    margin: 0 auto;
+    min-height: 250px;
+
+    .menuList {
+        color: white;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+
+        .menuListItem {
+            background-color: #e4a631;
+            padding: 5px 15px;
+            border-radius: 2px;
+            display: inline;
+            margin-left: 8px;
+
+            > a {
+                color: #fff;
+                text-decoration: none;
+            }
+        }
+
+        .selected {
+            background-color: #1b1b1b;
+            border-top: #757575 2px solid;
+            border-left: #757575 2px solid;
+            border-right: #757575 2px solid;
+        }
+    }
+
+    .menuList_divider {
+        height: 4px;
+        background-color: #e4a631;
+        width: 1024px;
+        margin: auto;
+        position: relative;
+    }
+
+    .rbShadow {
+        text-align: center;
+    }
+
+    .rbTitle {
+        text-align: center;
+    }
+
+    .rbContent {
+        /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#250b2d+0,15051b+97,15051b+100,2989d8+100,15051b+100 */
+        background: #250b2d; /* Old browsers */
+        background: -moz-linear-gradient(top, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%); /* FF3.6+ */
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#250b2d), color-stop(97%,#15051b), color-stop(100%,#15051b), color-stop(100%,#2989d8), color-stop(100%,#15051b)); /* Chrome,Safari4+ */
+        background: -webkit-linear-gradient(top, #250b2d 0%,#15051b 97%,#15051b 100%,#2989d8 100%,#15051b 100%); /* Chrome10+,Safari5.1+ */
+        background: -o-linear-gradient(top, #250b2d 0%,#15051b 97%,#15051b 100%,#2989d8 100%,#15051b 100%); /* Opera 11.10+ */
+        background: -ms-linear-gradient(top, #250b2d 0%,#15051b 97%,#15051b 100%,#2989d8 100%,#15051b 100%); /* IE10+ */
+        background: linear-gradient(to bottom, #250b2d 0%,#15051b 97%,#15051b 100%,#2989d8 100%,#15051b 100%); /* W3C */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#250b2d', endColorstr='#15051b',GradientType=0 ); /* IE6-9 */
+        text-align: center;
+        min-height: 250px;
+        margin: 0 auto;
+        position: relative;
+        border-top: solid 1px #59455f;
+        width: 1240px;
+
+        .imgTitle {
+            float: left;
+            padding-left: 105px;
+            padding-top: 10px;
+        }
+
+        .textTitle {
+            color: #fce400;
+            text-align: left;
+            padding-top: 20px;
+            font-size: 25px;
+            font-weight: bolder;
+            line-height: 28px;
+        }
+
+        .textSubTitle {
+            color: #fce400;
+            text-align: left;
+            font-size: 16px;
+            font-weight: bolder;
+            line-height: 20px;
+        }
+
+        .tblContent {
+            width: 100%;
+
+            > table.rankChartTbl {
+                width: 1000px;
+                margin: auto;
+                background-color: #fafafa;
+                color: #17061d;
+                font-size: 15px;
+
+                > tbody {
+                    > tr {
+                        > th {
+                            height: 30px;
+                            background-color: #871f78;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: bolder;
+                            font-size: 18px;
+                        }
+
+                        > td {
+                            height: 30px;
+                            text-align: center;
+                            font-weight: bolder;
+                            font-size: 14px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .subTitle {
+            color: #f4db00;
+            font-weight: bolder;
+            font-size: 18px;
+            text-align: left;
+            line-height: 35px;
+        }
+
+        .description {
+            color: #fff;
+            font-size: 13px;
+            text-align: left;
+            line-height: 20px;
+        }
+
+        .RebateCurrent {
+            /* float: left; */
+            text-align: left;
+            padding: 20px;
+            padding-left: 20px;
+            min-width: 300px;
+            display: table-cell;
+
+            .rbBG {
+                width: 634px;
+                height: 202px;
+                margin-left: -35px;
+                background: url(/Image/RebatePageImage/bgRankNow.png) no-repeat;
+
+                > table {
+                    margin: auto;
+
+                    > tbody {
+                        > tr {
+                            > th {
+                                font-size: 30px;
+                                width: 300px;
+                                color: #dadada;
+                                text-align: center;
+                            }
+
+                            > td {
+                                background: url(/Image/RebatePageImage/bgFlip.png) center no-repeat;
+                                width: 200px;
+                                height: 49px;
+                                text-align: center;
+                                color: #e4a631;
+                                font-size: 25px;
+                                font-weight: bolder;
+
+                                > span {
+                                    color: #f5f5f5;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .rbTitle_Detail {
+                color: #983261;
+                font-size: 25px;
+                font-weight: bolder;
+            }
+
+            .rb_Detail {
+                color: #fff;
+                font-size: 16px;
+                font-weight: bolder;
+            }
+
+            .RebateProgressBarOuter {
+                @MaxBasebar: 200px;
+                @MaxBar: @MaxBasebar - 20px;
+                height: 40px;
+                position: relative;
+                display: block;
+                margin-top: 15px;
+                width: @MaxBasebar;
+                //Base
+                .RebateLoadingProgressBaseBar {
+                    background: url('../../Image/RebatePageImage/BarBase.png') no-repeat center center;
+                    height: 10px;
+                    width: 100%;
+                    position: absolute;
+                    top: 20px;
+                    max-width: @MaxBasebar;
+                    padding-left: 5px;
+                    padding-right: 5px;
+                    background-size: cover;
+                    //Loading Bar
+                    .RebateLoadingProgressBar {
+                        height: 4px;
+                        position: absolute;
+                        top: 3px;
+                        /* width: 100%; */
+                        max-width: @MaxBar;
+                        background-color: #8b2d58;
+                    }
+                    //Rebate Tooltip
+                    .RebateBar-tooltip {
+                        position: absolute;
+                        z-index: 1030;
+                        display: block;
+                        font-size: 12px;
+                        line-height: 1.4;
+                        opacity: 0;
+                        filter: alpha(opacity=0);
+                        visibility: visible;
+                        top: -25px;
+
+                        &.RebateBar-fadein {
+                            opacity: 1;
+                        }
+
+                        .RebateBar-tooltip-arrow {
+                            position: absolute;
+                            width: 0;
+                            height: 0;
+                            border-color: transparent;
+                            border-style: solid;
+                            bottom: -3px;
+                            border-width: 5px 5px 0;
+                            border-top-color: #8b2d58;
+                        }
+
+                        .RebateBar-tooltip-inner {
+                            max-width: 200px;
+                            padding: 2px;
+                            color: #fff;
+                            text-align: center;
+                            text-decoration: none;
+                            background-color: #8b2d58;
+                        }
+                    }
+                    //RebateBarBottom
+                    .RebateLoadingProgressBarValue {
+                        top: 10px;
+                        position: absolute;
+                        width: 100%;
+                        max-width: @MaxBar;
+
+                        .Rebate-progress-font-front {
+                            display: block;
+                            width: 100%;
+                            color: @defaultOrangeColor;
+                            font-size: 12px;
+                            text-align: right;
+                        }
+
+                        .Rebate-progress-font-end {
+                            display: block;
+                            width: 100%;
+                            color: @defaultOrangeColor;
+                            font-size: 12px;
+                            text-align: right;
+                        }
+                    }
+                }
+            }
+
+            .Rebate-normal-text {
+                color: #fff;
+                font-size: 12pt;
+            }
+
+            .Rebate-value-text {
+                color: #8b2d58;
+                font-size: 12pt;
+            }
+        }
+    }
+
+    #tblRebateView {
+        position: relative;
+
+        > table {
+            margin: auto;
+            width: 1024px;
+
+            tr {
+                height: 52px;
+
+                th {
+                    background: #434343; /* Old browsers */
+                    background: -moz-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%); /* FF3.6+ */
+                    background: -webkit-gradient(linear, left top, left bottom, color-stop(54%,#434343), color-stop(100%,#161616), color-stop(100%,#7db9e8)); /* Chrome,Safari4+ */
+                    background: -webkit-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* Chrome10+,Safari5.1+ */
+                    background: -o-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* Opera 11.10+ */
+                    background: -ms-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* IE10+ */
+                    background: linear-gradient(to bottom, #434343 54%,#161616 100%,#7db9e8 100%); /* W3C */
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#434343', endColorstr='#7db9e8',GradientType=0 ); /* IE6-9 */
+                    color: #fff;
+                    text-align: center;
+                    font-size: 12pt;
+                    border-right: solid #FFFFFF 1px;
+                    border-bottom: solid #FFFFFF 1px;
+                }
+
+                td {
+                    background: #434343; /* Old browsers */
+                    background: -moz-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%); /* FF3.6+ */
+                    background: -webkit-gradient(linear, left top, left bottom, color-stop(54%,#434343), color-stop(100%,#161616), color-stop(100%,#7db9e8)); /* Chrome,Safari4+ */
+                    background: -webkit-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* Chrome10+,Safari5.1+ */
+                    background: -o-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* Opera 11.10+ */
+                    background: -ms-linear-gradient(top, #434343 54%,#161616 100%,#7db9e8 100%); /* IE10+ */
+                    background: linear-gradient(to bottom, #434343 54%,#161616 100%,#7db9e8 100%); /* W3C */
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#434343', endColorstr='#7db9e8',GradientType=0 ); /* IE6-9 */
+                    color: #fff;
+                    text-align: center;
+                    font-size: 12pt;
+                    border-right: solid #FFFFFF 1px;
+                    border-bottom: solid #FFFFFF 1px;
+                }
+
+                th.categoryColumn {
+                    color: #fff;
+                    background-color: #17061d;
+                    font-weight: bolder;
+                    font-size: 16pt;
+                }
+
+                td.categoryColumn {
+                    color: #fff;
+                    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+                    background: #7d3890; /* Old browsers */
+                    background: -moz-linear-gradient(top, #17061d 54%, #17061d 100%, #17061d 100%); /* FF3.6+ */
+                    background: -webkit-gradient(linear, left top, left bottom, color-stop(54%,#17061d), color-stop(100%,#17061d), color-stop(100%,#17061d)); /* Chrome,Safari4+ */
+                    background: -webkit-linear-gradient(top, #17061d 54%,#17061d 100%,#17061d 100%); /* Chrome10+,Safari5.1+ */
+                    background: -o-linear-gradient(top, #17061d 54%,#17061d 100%,#17061d 100%); /* Opera 11.10+ */
+                    background: -ms-linear-gradient(top, #17061d 54%,#17061d 100%,#17061d 100%); /* IE10+ */
+                    background: linear-gradient(to bottom, #17061d 54%,#17061d 100%,#17061d 100%); /* W3C */
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#17061d', endColorstr='#17061d',GradientType=0 ); /* IE6-9 */
+                    font-size: 16pt;
+                    font-weight: bolder;
+                }
+
+                th.highlightColumn {
+                    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+                    background: #7d3890; /* Old browsers */
+                    background: -moz-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%); /* FF3.6+ */
+                    background: -webkit-gradient(linear, left top, left bottom, color-stop(54%,#7d3890), color-stop(100%,#161616), color-stop(100%,#7db9e8)); /* Chrome,Safari4+ */
+                    background: -webkit-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* Chrome10+,Safari5.1+ */
+                    background: -o-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* Opera 11.10+ */
+                    background: -ms-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* IE10+ */
+                    background: linear-gradient(to bottom, #7d3890 54%,#161616 100%,#7db9e8 100%); /* W3C */
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7d3890', endColorstr='#7db9e8',GradientType=0 ); /* IE6-9 */
+                }
+
+                td.highlightColumn {
+                    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+                    background: #7d3890; /* Old browsers */
+                    background: -moz-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%); /* FF3.6+ */
+                    background: -webkit-gradient(linear, left top, left bottom, color-stop(54%,#7d3890), color-stop(100%,#161616), color-stop(100%,#7db9e8)); /* Chrome,Safari4+ */
+                    background: -webkit-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* Chrome10+,Safari5.1+ */
+                    background: -o-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* Opera 11.10+ */
+                    background: -ms-linear-gradient(top, #7d3890 54%,#161616 100%,#7db9e8 100%); /* IE10+ */
+                    background: linear-gradient(to bottom, #7d3890 54%,#161616 100%,#7db9e8 100%); /* W3C */
+                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#7d3890', endColorstr='#7db9e8',GradientType=0 ); /* IE6-9 */
+                }
+            }
+        }
+    }
+}
+
+//RebateViewResult
+#RebateProgressBarResult {
+    .Rebateheader-bg1 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #A58C66;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        height: 40px;
+        border: 1px solid #ffffff;
+    }
+
+    .Rebateheader-bg2 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #956213;
+        background: url('../../Image/RebatePageImage/bgChosen.png')repeat-x;
+        //background-size: contain;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        /*border-right: 1px;
+        border-right-color: #fff;
+        border-right-width: 1px;
+        border-right-style: double;*/
+        border: 1px solid #ffffff;
+        height: 40px;
+    }
+
+    .Rebateheader-bg3 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #D08C0D;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        border: 1px solid #ffffff;
+        height: 40px;
+    }
+
+    .Rebatecol-bg1 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #A58C66;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border: 1px solid #ffffff;
+        height: 115px;
+        line-height: 90px;
+    }
+
+    .Rebatecol-bg2 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background: url('../../Image/RebatePageImage/bgBar.png')repeat;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border-top: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        height: 115px;
+        padding: 10px 40px;
+    }
+
+    .Rebatecol-bg3 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background: url('../../Image/RebatePageImage/bgBar.png')repeat;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border-top: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        border-right: 1px solid #ffffff;
+        height: 115px;
+        padding: 20px 0;
+    }
+
+    .Rebate-normal-text {
+        color: #fff;
+        font-size: 12pt;
+    }
+
+    .Rebate-current-text {
+        color: #D08C0C;
+        font-size: 12pt;
+    }
+}
+
+#RebateProgressBarResult2 {
+    .Rebateheader-bg1 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #A58C66;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        height: 40px;
+        border: 1px solid #ffffff;
+    }
+
+    .Rebateheader-bg2 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #956213;
+        background: url('../../Image/RebatePageImage/bgChosen.png')repeat-x;
+        //background-size: contain;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        /*border-right: 1px;
+        border-right-color: #fff;
+        border-right-width: 1px;
+        border-right-style: double;*/
+        border: 1px solid #ffffff;
+        height: 40px;
+    }
+
+    .Rebateheader-bg3 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #D08C0D;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        padding-top: 6px;
+        text-align: center;
+        border: 1px solid #ffffff;
+        height: 40px;
+    }
+
+    .Rebatecol-bg1 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background-color: #A58C66;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border: 1px solid #ffffff;
+        height: 150px;
+        line-height: 120px;
+    }
+
+    .Rebatecol-bg2 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background: url('../../Image/RebatePageImage/bgBar.png')repeat;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border-top: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        height: 150px;
+        padding: 20px 40px;
+    }
+
+    .Rebatecol-bg3 {
+        width: 33.33%;
+        display: block;
+        float: left;
+        background: url('../../Image/RebatePageImage/bgBar.png')repeat;
+        color: #fff;
+        font-size: 14pt;
+        font-weight: bolder;
+        text-align: center;
+        border-top: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        border-right: 1px solid #ffffff;
+        height: 150px;
+        padding: 40px 0;
+    }
+
+    .Rebate-normal-text {
+        color: #fff;
+        font-size: 12pt;
+    }
+
+    .Rebate-current-text {
+        color: #D08C0C;
+        font-size: 12pt;
+    }
+}

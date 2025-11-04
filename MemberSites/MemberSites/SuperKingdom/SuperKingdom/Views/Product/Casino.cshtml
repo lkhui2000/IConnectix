@@ -1,0 +1,89 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="bodyCasino">
+    <div id="CasinoContainerOuter">
+        <div id="CasinoContainer">
+            <div class="container-fluid">
+                @if (Request.IsAuthenticated)
+                {
+                    <div class="row text-center">
+                        <div class="e-title">
+                            <img src="../../Image/CasinoPageImage/casino_title.png" alt=""/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="e-products col-sm-4 col-md-4 col-md-offset-2 col-sm-offset-2">
+                            <a href="#" onclick="window.open('@ViewBag.AGCasinoUrl', '', 'width=700,height=700,resizable=yes') ">
+                                <div class="cIcon AG">
+                                </div>
+                            </a>
+                            <div>
+                                <a href="#" onclick="window.open('@ViewBag.AGCasinoUrl', '', 'width=700,height=700,resizable=yes') " class="btn btn-default">
+                                    立即开始
+                                </a>
+                                <p>AG真人娱乐场</p>
+                                <p>与荷官零距离互动</p>
+                            </div>
+                        </div>
+
+                        <div class="e-products col-sm-4 col-md-4">
+                            <a href="#" onclick="window.open('@ViewBag.W88CasinoUrl' + '?gameProvider=CASINO&playMode=real', '', 'width=700,height=700,resizable=yes') ">
+                                <div class="cIcon W88">
+                                </div>
+                            </a>
+                            <div>
+                                <a href="#" onclick="window.open('@ViewBag.W88CasinoUrl' + '?gameProvider=CASINO&playMode=real', '', 'width=700,height=700,resizable=yes') " class="btn btn-default">
+                                    立即开始
+                                </a>
+                                <p>88真人娱乐场</p>
+                                <p>身临其境的体验</p>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+                else
+                {
+
+                    <div class="row text-center">
+                        <div class="e-title">
+                            <img src="../../Image/CasinoPageImage/casino_title.png" alt=""/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="e-products col-sm-4 col-md-4 col-md-offset-2 col-sm-offset-2">
+                            <a href="#" onclick="popupRequireLogin()">
+                                <div class="cIcon AG">
+                                </div>
+                            </a>
+                            <div>
+                                <a href="#" onclick="popupRequireLogin()" class="btn btn-default">
+                                    立即开始
+                                </a>
+                                <p>AG真人娱乐场</p>
+                                <p>与荷官零距离互动</p>
+                            </div>
+                        </div>
+                        <div class="e-products col-sm-4 col-md-4">
+                            <a href="#" onclick="popupRequireLogin()">
+                                <div class="cIcon W88">
+                                </div>
+                            </a>
+                            <div>
+                                <a href="#" onclick="popupRequireLogin()" class="btn btn-default">
+                                    立即开始
+                                </a>
+                                <p>88真人娱乐场</p>
+                                <p>身临其境的体验</p>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+            </div>
+        </div>
+    </div>
+</body>

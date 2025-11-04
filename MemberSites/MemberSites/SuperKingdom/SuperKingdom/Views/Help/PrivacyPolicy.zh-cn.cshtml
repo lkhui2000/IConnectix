@@ -1,0 +1,42 @@
+﻿@using LocalResourse = SuperKingdom.Views.Help.Resources.HelpResources;
+
+@{
+    ViewBag.Title = LocalResourse.headerNavTitle_PrivacyPolicy;
+}
+<body id="HelpContentBG">
+    <div class="helpContent" id="PrivacyPolicy">
+        <div class="container-fluid">
+            <div class="row">
+                @{Html.RenderAction("HeaderNavigation", "Help");}
+            </div>
+            <div class="row">
+                <div class="helpContentInner">
+                    <div class="col-md-10 col-md-offset-2 col-lg-10 col-lg-offset-2">
+                        <p>
+                            <h1>@LocalResourse.headerNavTitle_PrivacyPolicy</h1>
+                        </p>
+
+                        <p>豪城十分尊重及重视会员的私隐权，我们将竭力保证您的信息与数据安全。</p>
+                        <p>
+                            豪城绝对不会将您的个人资料泄露给任意第三方，除非收到法庭传票或应可行法律的要求及判决。
+                        </p>
+                        <p>
+                            我们有权通过网站向有关付款平台服务提供商以及金融保险机构提供必要的个人信息以完成付款要求。
+                        </p>
+                        <p>
+                            会员提供的所有个人信息，其传送均通过128位SSL加密的安全端口，并存放在普通公众无法进入的保密环境之中。
+                        </p>
+                        <p>
+                            所有数据的内部出入将受到严格限制和严密监控。
+                        </p>
+                        <p>豪城与我们的合作伙伴或通过邮件将您可能感兴趣的促销优惠等消息发送给您。 </p>
+                        <p>豪城绝不会透露任何能识别个人身份的资料给任何第三方，这是我们一直遵循的隐私权政策宗旨。</p>
+
+                        <br/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="HelpBottomContentDevider"></div>
+</body>

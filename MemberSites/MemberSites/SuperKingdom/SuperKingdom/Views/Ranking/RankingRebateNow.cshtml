@@ -1,0 +1,119 @@
+﻿@using LocalResource = SuperKingdom.Models.Resources.HomeViewModelResource;
+@using RankResources = SuperKingdom.Views.Ranking.Resource.Ranking_cshtml;
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="body.RankingContainer" style="background-color: #141517;">
+    <div id="RankingContentContainer">
+        <div class="rkTitle">
+            <img src="~/Image/RankingPageImage/titleRanking.png" />
+        </div>
+        @{Html.RenderPartial("RankingMenuTab", "Ranking");}
+        <br />
+        <br />
+        <div class="rkContent">
+            <div class="RankingCurrent">
+                <span class="rkTitle_Detail">产品返水</span><br />
+                @if (ViewBag.CurrentRank.Count > 0)
+                {
+                    foreach (var item in ViewBag.CurrentRank)
+                    {
+                        <img style="margin-left:-70px;" src="~/Image/RankingPageImage/Sparkles.png" /><br />
+                        <span class="rk_Detail"> @LocalResource.ResourceManager.GetString(item.ProductCode) </span><br />
+                    }
+                }
+            </div>
+            <div class="RankingCurrent">
+                <div style="width: 100px;display: inline-block;"><span class="rkTitle_Detail">比例</span></div><span class="rkTitle_Detail">周返</span><br />
+                @if (ViewBag.CurrentRank.Count > 0)
+                {
+                    foreach (var item in ViewBag.CurrentRank)
+                    {
+                        <img src="~/Image/RankingPageImage/Sparkles1.png" /><br />
+                        <div style="width: 100px;display: inline-block;">
+                            <span class="rk_Detail">@(item.RebatePerc == null ? "-" : item.RebatePerc.ToString("#0.0") + "%") </span>
+                        </div>
+                        <span class="rk_Detail">
+
+                            @if (item.MaxWeeklyPayout == null)
+                            {
+                                @('-')
+                            }
+                            else
+                            {
+                                if (item.MaxWeeklyPayout == 0)
+                                {
+                                    @LocalResource.NoLimit
+                                }
+                                else
+                                {
+                                    @("RMB " + item.MaxWeeklyPayout.ToString("#0.00"))
+                                }
+                            }
+                        </span>
+                        <br />
+                   }
+                }
+            </div>
+
+            <div class="RankingCurrent ">
+                <div class="rkBG">
+                    <div style="text-align:center;"><img src="~/Image/RankingPageImage/titleRk4.png" /></div>
+                    <table>
+                        <tr>
+                            <th>许愿池</th>
+                            <th>救济金</th>
+                            <th>股东分红</th>
+                        </tr>
+                        <tr>
+                            @if (Convert.ToInt32(ViewData["RankID"]) >= 1 && Convert.ToInt32(ViewData["RankID"]) <= 9)
+                            {
+                                <td>@ViewData["WishList_ClaimValue"] &nbsp; 许愿币</td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <span>未解锁</span> 九品官
+                                </td>
+                            }
+                          
+
+                            @if (Convert.ToInt32(ViewData["RankID"]) >= 1 && Convert.ToInt32(ViewData["RankID"]) <= 5)
+                            {
+                                <td>
+                                    @ViewData["RainyDay_ClaimValue"]
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <span>未解锁</span> 五品官
+                                </td>
+                            }
+                            @if (Convert.ToInt32(ViewData["RankID"]) >= 1 && Convert.ToInt32(ViewData["RankID"]) <= 3)
+                            {
+                                <td>
+                                    @ViewData["Bonus_ClaimValue"]
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <span>未解锁</span> 三品官
+                                </td>
+                            }
+
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div style="text-align: center;padding-top: 60px;"> <img src="~/Image/RankingPageImage/bottomTitle.png" /></div>
+        <div id="RankingContentDevider"></div>
+        <script type="text/javascript">$('.menuListItem.0').addClass('selected');</script>
+</body>

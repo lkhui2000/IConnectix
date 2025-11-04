@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="lbl_DepositedAmt" xml:space="preserve">
+    <value>已经存款</value>
+  </data>
+  <data name="lbl_Invited" xml:space="preserve">
+    <value>仅供邀请</value>
+  </data>
+  <data name="lbl_MaintainRankDay" xml:space="preserve">
+    <value>维持官阶(60天期限)</value>
+  </data>
+  <data name="lbl_Owe" xml:space="preserve">
+    <value>还剩</value>
+  </data>
+  <data name="lbl_Period" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="lbl_Progression" xml:space="preserve">
+    <value>完成度</value>
+  </data>
+  <data name="lbl_Rank" xml:space="preserve">
+    <value>官阶</value>
+  </data>
+  <data name="lbl_Rank1" xml:space="preserve">
+    <value>一品官</value>
+  </data>
+  <data name="lbl_Rank10" xml:space="preserve">
+    <value>书生</value>
+  </data>
+  <data name="lbl_Rank2" xml:space="preserve">
+    <value>二品官</value>
+  </data>
+  <data name="lbl_Rank3" xml:space="preserve">
+    <value>三品官</value>
+  </data>
+  <data name="lbl_Rank4" xml:space="preserve">
+    <value>四品官</value>
+  </data>
+  <data name="lbl_Rank5" xml:space="preserve">
+    <value>五品官</value>
+  </data>
+  <data name="lbl_Rank6" xml:space="preserve">
+    <value>六品官</value>
+  </data>
+  <data name="lbl_Rank7" xml:space="preserve">
+    <value>七品官</value>
+  </data>
+  <data name="lbl_Rank8" xml:space="preserve">
+    <value>八品官</value>
+  </data>
+  <data name="lbl_Rank9" xml:space="preserve">
+    <value>九品官</value>
+  </data>
+  <data name="lbl_RankBelong" xml:space="preserve">
+    <value>所属官阶</value>
+  </data>
+  <data name="lbl_RankChance" xml:space="preserve">
+    <value>升官机会</value>
+  </data>
+  <data name="lbl_RankMaintain" xml:space="preserve">
+    <value>维持官阶</value>
+  </data>
+  <data name="lbl_RankPromo" xml:space="preserve">
+    <value>专属特权</value>
+  </data>
+  <data name="lbl_RankPromo1" xml:space="preserve">
+    <value>国库年终分红 / 俸禄  / 许愿池</value>
+  </data>
+  <data name="lbl_RankPromo2" xml:space="preserve">
+    <value>俸禄  / 许愿池</value>
+  </data>
+  <data name="lbl_RankPromo3" xml:space="preserve">
+    <value>许愿池</value>
+  </data>
+  <data name="lbl_StillLeft" xml:space="preserve">
+    <value>还剩</value>
+  </data>
+  <data name="lbl_UpRank" xml:space="preserve">
+    <value>完成升官</value>
+  </data>
+  <data name="lbl_UpRankCurrentCount" xml:space="preserve">
+    <value>目前已投注</value>
+  </data>
+  <data name="lbl_UpRankCurrentTurnover" xml:space="preserve">
+    <value>有效投注</value>
+  </data>
+  <data name="lbl_UpRankDay" xml:space="preserve">
+    <value>升官日期(30天内)</value>
+  </data>
+  <data name="lbl_UpRankDepositAmt" xml:space="preserve">
+    <value>存款数额</value>
+  </data>
+  <data name="lbl_UpRankLive" xml:space="preserve">
+    <value>为官天数</value>
+  </data>
+  <data name="lbl_UpRankMaintainanceProgress" xml:space="preserve">
+    <value>维持官阶进度(60天期限)</value>
+  </data>
+  <data name="lbl_UpRankMonthBetCount" xml:space="preserve">
+    <value>每月投注数量</value>
+  </data>
+  <data name="lbl_UpRankProgress" xml:space="preserve">
+    <value>升官进度</value>
+  </data>
+  <data name="lbl_UpRankTurnover" xml:space="preserve">
+    <value>总有效投注</value>
+  </data>
+  <data name="lbl_UpRankWeekBetCount" xml:space="preserve">
+    <value>每周投注数量</value>
+  </data>
+  <data name="lbl_YouAre" xml:space="preserve">
+    <value>您是</value>
+  </data>
+</root>

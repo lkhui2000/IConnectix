@@ -1,0 +1,113 @@
+﻿.dd-filters {
+  padding-bottom: 0;
+}
+.dd-filters > ul {
+  list-style-position: outside;
+  list-style-type: none;
+}
+.dd-filters > ul > li {
+  padding: 3px 0;
+  margin: 0 0 15px 0;
+  max-width: 500px;
+  min-height: 30px;
+  display: inline-block;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-filters > ul > li > span,
+.dd-filters > ul > li > label {
+  text-align: left;
+  padding-right: 10px;
+  display: block;
+  width: 200px;
+  height: 16px;
+  margin-bottom: 10px;
+}
+.dd-filters > ul > li select,
+.dd-filters > ul > li input[type=text] {
+  width: 85%;
+  display: block;
+  margin-bottom: 5px;
+  width: 180px;
+}
+.dd-filters .search {
+  text-align: left;
+  margin: 30px 0 30px 0;
+}
+@media (max-width: 768px) {
+  .dd-filters > ul > li {
+    width: 100%;
+    max-width: none;
+  }
+  .dd-filters > ul > li > label {
+    width: 100%;
+  }
+  .dd-filters > ul > li select {
+    max-width: none;
+    display: block;
+    width: 80%;
+  }
+  .dd-filters > ul > li input[type=text] {
+    width: 80%;
+  }
+  .dd-filters .search {
+    text-align: right;
+  }
+}
+.dd-fieldfilters {
+  padding-bottom: 0;
+}
+.dd-fieldfilters > ul {
+  list-style-position: outside;
+  list-style-type: none;
+}
+.dd-fieldfilters > ul > li {
+  padding: 3px 0;
+  margin: 0 0 15px 0;
+  max-width: 350px;
+  min-height: 30px;
+  display: inline-block;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-fieldfilters > ul > li > span,
+.dd-fieldfilters > ul > li > label {
+  text-align: left;
+  padding-right: 10px;
+  display: block;
+  width: 200px;
+  height: 16px;
+  margin-bottom: 10px;
+}
+.dd-fieldfilters > ul > li select,
+.dd-fieldfilters > ul > li input[type=text] {
+  width: 85%;
+  display: block;
+  margin-bottom: 5px;
+  width: 180px;
+}
+.dd-fieldfilters .search {
+  text-align: left;
+  margin: 30px 0 30px 0;
+}
+@media (max-width: 768px) {
+  .dd-fieldfilters > ul > li {
+    width: 100%;
+    max-width: none;
+  }
+  .dd-fieldfilters > ul > li > label {
+    width: 100%;
+  }
+  .dd-fieldfilters > ul > li select {
+    max-width: none;
+    display: block;
+    width: 80%;
+  }
+  .dd-fieldfilters > ul > li input[type=text] {
+    width: 80%;
+  }
+  .dd-fieldfilters .search {
+    text-align: right;
+  }
+}
+/*# sourceMappingURL=filters.css.map */

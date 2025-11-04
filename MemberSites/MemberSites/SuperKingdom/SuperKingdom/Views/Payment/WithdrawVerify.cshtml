@@ -1,0 +1,89 @@
+﻿@model SuperKingdom.Models.WithdrawVerifyViewModel
+@{
+    ViewBag.Title = "Withdraw Verify";
+    Layout = null;
+}
+ 
+<div id="_verifyWithdrawContainer">
+
+    <div class="row">
+        <div>
+            <h4>提款核对资料</h4>
+        </div>
+    </div>
+    <div class="row">
+        <div>
+            @using (Html.BeginForm("UpdateVerifyDetail", "Payment", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                <div class="form-group">
+                    <div class="cl2">
+                        <div class="leftLabel">
+                            @Html.DisplayNameFor(model => model.FullName) :
+                        </div>
+                    </div>
+                    <div class="cl10">
+                        <div>
+                            @if ((bool)ViewData["IsFullnameNull"])
+                            {
+                                @Html.TextBoxFor(m => m.FullName, new { @class = "customize-form-control" })
+
+                            }
+                            else
+                            {
+                                <div class="rightLabel">
+                                    @Html.DisplayFor(model => model.FullName)
+                                </div>
+
+                            }
+                        </div>
+                        <div>
+                            @Html.ValidationMessageFor(model => model.FullName, null, new { @class = "text-danger" })
+                    </div>
+                        <div>提款时只能用真实姓名操作，绑定后就无法修改哦~</div>
+                </div>
+                        </div>
+                <div class="form-group">
+                    <div class="cl2">
+                        <div class="leftLabel">
+                            @Html.DisplayNameFor(model => model.PhoneNumber) ：
+                            </div>
+                        </div>
+                    <div class="cl10">
+                        <div class="rightLabel">
+                            @Html.DisplayFor(model => model.PhoneNumber)
+                        </div>
+                        <div>
+                            @Html.ValidationMessageFor(model => model.PhoneNumber, null, new { @class = "text-danger" })
+                    </div>
+                        </div>
+                    </div>
+                <div class="form-group">
+                    <div class="cl2">
+                        <div class="leftLabel">
+                            @Html.DisplayNameFor(model => model.Email) :
+                </div>
+                    </div>
+                    <div class="cl10">
+                        <div class="rightLabel">
+                            @Html.DisplayFor(model => model.Email)
+                        </div>
+                        <div>
+                            @Html.ValidationMessageFor(model => model.Email, null, new { @class = "text-danger" })
+                        </div>
+                        </div>
+                    </div>
+                <div>
+                    <div class="cl2">
+                        <div class="leftLabel">
+                            &nbsp;
+                </div>
+                    </div>
+                    <div class="rightLabel">
+                        <input type="submit" class="btn btn-default btnSubmit" value="确定"/>
+                        <input type="button" class="btn btn-default btnSubmit" value="取消" onclick="closeModal(); "/>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

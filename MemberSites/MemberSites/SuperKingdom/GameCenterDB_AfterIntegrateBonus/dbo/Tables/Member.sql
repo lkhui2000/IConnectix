@@ -1,0 +1,25 @@
+﻿CREATE TABLE [dbo].[Member] (
+    [ID]           INT            IDENTITY (1, 1) NOT NULL,
+    [Code]         NVARCHAR (50)  NOT NULL,
+    [FullName]     NVARCHAR (50)  NULL,
+    [SiteName]     NVARCHAR (50)  NULL,
+    [Active]       BIT            NULL,
+    [Locked]       BIT            NULL,
+    [CurrencyCode] NVARCHAR (3)   NULL,
+    [Email]        NVARCHAR (100) NULL,
+    [LanguageCode] NVARCHAR (10)  NULL,
+    [Address]      NVARCHAR (200) NULL,
+    [State]        NVARCHAR (50)  NULL,
+    [NationCode]   NVARCHAR (3)   NULL,
+    [Gender]       BIT            NULL,
+    [CreatedDate]  DATETIME       NULL,
+    [CreatedBy]    NVARCHAR (50)  NULL,
+    [UpdatedDate]  DATETIME       NULL,
+    [UpdatedBy]    NVARCHAR (50)  NULL,
+    CONSTRAINT [PK_Member] PRIMARY KEY CLUSTERED ([ID] ASC),
+    CONSTRAINT [FK_Member_Currency] FOREIGN KEY ([CurrencyCode]) REFERENCES [dbo].[Currency] ([Code]),
+    CONSTRAINT [FK_Member_Language] FOREIGN KEY ([LanguageCode]) REFERENCES [dbo].[Language] ([Code]),
+    CONSTRAINT [FK_Member_Nation] FOREIGN KEY ([NationCode]) REFERENCES [dbo].[Nation] ([Code]),
+    CONSTRAINT [FK_Member_Site] FOREIGN KEY ([SiteName]) REFERENCES [dbo].[Site] ([Name])
+);
+

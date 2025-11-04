@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{C6311B1D-D0C2-47F8-A8AD-265D742F8CB1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Identity", "Application.Identity\Application.Identity.csproj", "{15E37058-71B3-4880-AEB7-D270755D401B}"
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "AdminSite", "http://localhost:35544", "{B12BC149-DB25-43AA-B757-FC04C6F36AB4}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = "SAK"
+		SccAuxPath = "SAK"
+		SccLocalPath = "SAK"
+		SccProvider = "SAK"
+		UseIISExpress = "true"
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.5.1"
+		ProjectReferences = "{15e37058-71b3-4880-aeb7-d270755d401b}|Application.Identity.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_35544"
+		Debug.AspNetCompiler.PhysicalPath = "AdminSite\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_35544\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_35544"
+		Release.AspNetCompiler.PhysicalPath = "AdminSite\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_35544\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		SlnRelativePath = "AdminSite\"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://lkhui.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Application.Identity\\Application.Identity.csproj
+		SccProjectName1 = Application.Identity
+		SccLocalPath1 = Application.Identity
+		SccWebProject2 = true
+		SccProjectUniqueName2 = http://localhost:35544
+		SccProjectName2 = AdminSite
+		SccLocalPath2 = AdminSite
+		SccProjectEnlistmentChoice2 = 2
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{15E37058-71B3-4880-AEB7-D270755D401B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15E37058-71B3-4880-AEB7-D270755D401B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15E37058-71B3-4880-AEB7-D270755D401B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15E37058-71B3-4880-AEB7-D270755D401B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B12BC149-DB25-43AA-B757-FC04C6F36AB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B12BC149-DB25-43AA-B757-FC04C6F36AB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B12BC149-DB25-43AA-B757-FC04C6F36AB4}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{B12BC149-DB25-43AA-B757-FC04C6F36AB4}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

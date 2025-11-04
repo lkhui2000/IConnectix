@@ -1,0 +1,289 @@
+﻿body.bodyPromotion {
+  background: url('../../Image/PromotionPageImage/promotionBg1920.png') no-repeat top center fixed;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+#PromotionIndexPageOuter {
+  width: 1024px;
+  margin: 0 auto;
+}
+#PromotionIndexPageOuter .promoIcon {
+  background-image: url('../../Image/PromotionPageImage/promotioIconList.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 96px;
+  height: 86px;
+  margin: 0 auto;
+}
+#PromotionIndexPageOuter .promoIcon.casino {
+  background-position: 0 0;
+}
+#PromotionIndexPageOuter .promoIcon.phone {
+  background-position: -200px 0;
+}
+#PromotionIndexPageOuter .promoIcon.edit {
+  background-position: -360px 0;
+}
+#PromotionIndexPageOuter .promoIcon.member {
+  background-position: -209px 0;
+}
+#PromotionIndexPageOuter .promoIcon.up {
+  background-position: -675px 0;
+}
+#PromotionIndexPageOuter .promoIcon.sport {
+  background-position: -522px 0;
+}
+#PromotionIndexPageOuter .promoIcon.slot {
+  background-position: -627px 0;
+}
+#PromotionIndexPageOuter .promoIcon.rebate {
+  background-position: -730px 0;
+}
+#PromotionIndexPageOuter .promoIcon.specialPromo {
+  background-position: -833px 0;
+}
+#PromotionIndexPageOuter #PromotionIndexPage {
+  min-height: 1700px;
+  width: 1024px;
+  margin: 0 auto;
+  position: relative;
+}
+#PromotionIndexPageOuter #PromotionIndexPage .promoTitle {
+  text-align: center;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItem {
+  color: white;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItem > div {
+  background-color: #e4a631;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+  display: inline-block;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItem > div > a {
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  padding: 5px 20px;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItem > div > a:hover {
+  background-color: #aa7716;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItem > div.active {
+  background-color: #000000;
+  border-top: 1px;
+  border-left: 1px;
+  border-right: 1px;
+  border-color: #ffffff;
+  border-style: solid;
+  border-bottom: 0;
+}
+#PromotionIndexPageOuter #PromotionIndexPage #PromotionNavigationHeader .navItemSpark {
+  width: 100%;
+  height: 4px;
+  background-color: #e4a631;
+  margin: 0 auto;
+}
+#PromotionIndexPageOuter .promotionContentInner {
+  color: #ffffff;
+  /*> table {
+            width: 100%;
+
+            tr:nth-child(1) {
+                > td {
+                    text-align: center;
+                    font-size: 40px;
+                    color: red;
+                }
+            }
+
+            tr:nth-child(2) {
+                > td {
+                    text-align: center;
+                    font-size: 30px;
+                    color: @promotionFontColor;
+                }
+            }
+
+            tr:nth-child(3) {
+                > td {
+                    text-align: center;
+                    font-size: 15px;
+                    color: @promotionFontColor;
+                }
+            }
+
+            tr > td {
+                > img {
+                    width: 100%;
+                    height: 100%;
+                    padding-bottom: 10px;
+                }
+
+                > p {
+                    color: @promotionFontColor;
+                    font-size: 14px;
+                }
+
+                > ol li {
+                    color: @promotionFontColor;
+                }
+            }
+        }*/
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > div {
+  display: none;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table {
+  width: 100%;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr > td {
+  padding: 5px;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr td:nth-child(1) {
+  text-align: center;
+  width: 10%;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr td:nth-child(2) {
+  text-align: left;
+  width: 40%;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr td:nth-child(2) > p:nth-child(1) {
+  color: #e4a631;
+  font-size: 18px;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr td:nth-child(3) {
+  text-align: center;
+  width: 30%;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .cpHeader > table tr td:nth-child(4) {
+  width: 20%;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent p {
+  color: #ffffff;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .btnReg {
+  background-color: #B13E73;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bolder;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  border: 0;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .btnReg:hover {
+  background-color: #72284a;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .btnInfo {
+  background-color: #e4a630;
+  color: #000000;
+  font-size: 15px;
+  font-weight: bolder;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  border: 0;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .btnInfo:hover {
+  background-color: #a97616;
+}
+#PromotionIndexPageOuter .promotionContentInner .CollapsePromotionContent .PromoTable tr > td {
+  text-align: center;
+  font-size: 14px !important;
+  color: #989898 !important;
+  border: 1px solid #e5e5e5;
+  padding: 5px;
+}
+#PromotionIndexPageOuter .promoSpark {
+  height: 69px;
+  display: block;
+  background-image: url('../../Image/PromotionPageImage/promotionSpark.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+#PromotionIndexPageOuter .bgflipClock {
+  width: 160px;
+  height: 60px;
+  background: url('../../Image/PromotionPageImage/bgFlipClock.png') no-repeat center center;
+  margin: 0 auto;
+  padding: 17px 0;
+  text-align: center;
+}
+#PromotionIndexPageOuter .bgflipClock > div {
+  font-size: 25px;
+  font-weight: bold;
+}
+#PromotionIndexPageOuter .bgflipClock > span {
+  margin-left: 14px;
+  margin-right: 12px;
+  font-size: 20px;
+  font-weight: bold;
+}
+#PromoBgBottom {
+  margin: 0 auto;
+  height: 925px;
+  margin-top: -600px;
+  background: url('../../Image/PromotionPageImage/promotBgBottom.png') no-repeat center center;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter {
+  width: 90%;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage {
+  min-height: unset;
+  width: auto;
+  margin: 0 auto;
+  position: unset;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner p {
+  color: #ffffff;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent {
+  margin-top: 10px;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(1) > div {
+  display: block;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(1) > div > a {
+  background-color: #16081f;
+  font-size: 18px;
+  font-weight: bold;
+  color: #e4a631;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #471A62;
+  white-space: normal;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(1) > div > a.collapsed {
+  color: #ffffff;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(1) > div > p {
+  background-color: #471A62;
+  padding: 0 10px;
+  word-break: break-all;
+  word-wrap: break-word;
+  padding-bottom: 2px;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(1) > table {
+  display: none;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(2) {
+  padding: 10px;
+  background-color: #471A62;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter > #PromotionIndexPage .promotionContentInner .CollapsePromotionContent > div:nth-child(2) .PromoTable tr > td {
+  color: #ffffff !important;
+}
+#PromotionMobileIndex > #PromotionIndexPageOuter .promoSpark {
+  display: none;
+}
+/*# sourceMappingURL=PromotionPageCSS.css.map */

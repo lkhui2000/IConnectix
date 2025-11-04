@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" enableLocalization="true" >
+
+
+  <siteMapNode url="" title="Root" roles="*">
+
+    <siteMapNode url="~/Default.aspx" title="$Resources:SiteMapResource,Home" ></siteMapNode>
+    
+    
+
+    <siteMapNode provider="SitesSiteMapProvider"  ></siteMapNode>
+    
+    <siteMapNode provider="VendorSiteMapProvider" ></siteMapNode>
+    
+    <siteMapNode provider="PaymentProviderSiteMapProvider" ></siteMapNode>
+
+    <siteMapNode url="~/OfflinePaymentGateway/" title="$Resources:SiteMapResource,OfflineDeposit" roles="" >
+      <siteMapNode url="~/GameCenter/DepositAccounts/List.aspx" title="$Resources:SiteMapResource,OfflineDeposit_Account" roles=""  ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Deposits/List.aspx" title="$Resources:SiteMapResource,OfflineDeposit_Deposits" roles=""  ></siteMapNode>
+      <siteMapNode url="~/GameCenter/DepositBankAccounts/List.aspx" title="$Resources:SiteMapResource,OfflineDeposit_BankAccount" roles=""  ></siteMapNode>
+      <siteMapNode url="~/GameCenter/DepositStatuses/List.aspx" title="$Resources:SiteMapResource,OfflineDeposit_Statuses" roles=""  ></siteMapNode>
+      <siteMapNode url="~/GameCenter/DepositMethods/List.aspx" title="$Resources:SiteMapResource,OfflineDeposit_Methods" roles=""  ></siteMapNode>
+    </siteMapNode>
+
+    <siteMapNode url="~/Ranking/" title="$Resources:SiteMapResource, Ranking" roles="Admin_Ranking_ManageRanks">
+      <siteMapNode url="~/Ranking/Members/List.aspx#" title="$Resources:RankingResource,Member">
+        <siteMapNode url="~/Ranking/Members/List.aspx" title="$Resources:RankingResource,Member"></siteMapNode>
+        <siteMapNode url="~/Ranking/MemberRankings/List.aspx" title="$Resources:RankingResource,MemberRanking"></siteMapNode>
+        <siteMapNode url="~/Ranking/RoyaltyWallets/List.aspx" title="$Resources:RankingResource,RoyaltyWallet"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/pRanks/List.aspx#" title="$Resources:RankingResource,Ranking">
+        <siteMapNode url="~/Ranking/pRanks/List.aspx" title="$Resources:RankingResource,Ranking"></siteMapNode>
+        <siteMapNode url="~/Ranking/pRankMTs/List.aspx" title="$Resources:RankingResource,RankMaintainSetting"></siteMapNode>
+        <siteMapNode url="~/Ranking/pRankUps/List.aspx" title="$Resources:RankingResource,RankUpSetting"></siteMapNode>
+        <siteMapNode url="~/Ranking/VIPRankCurrents/List.aspx" title="$Resources:RankingResource,VIPRankCurrent"></siteMapNode>
+        <siteMapNode url="~/Ranking/VIPRankEligibles/List.aspx" title="$Resources:RankingResource,VIPRankEligible"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/pRainings/List.aspx#" title="$Resources:RankingResource,RainingDays">
+        <siteMapNode url="~/Ranking/pRainings/List.aspx" title="$Resources:RankingResource,RainingDaysSetting"></siteMapNode>
+        <siteMapNode url="~/Ranking/RainingRecords/List.aspx" title="$Resources:RankingResource,RainingDaysDetail"></siteMapNode>
+        <siteMapNode url="~/Ranking/View_Get_MemberList_Current_Raining/List.aspx" title="$Resources:RankingResource,CurrentRaining"></siteMapNode>
+        <siteMapNode url="~/Ranking/AvailableRainings/List.aspx" title="$Resources:RankingResource,AvailableRaining"></siteMapNode>
+        <siteMapNode url="~/Ranking/RainingRoyaltyWallets/List.aspx" title="$Resources:RankingResource,RainingRoyaltyWallet"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/pRoyaltyPayouts/List.aspx#" title="$Resources:RankingResource,ShareholderPayout">
+        <siteMapNode url="~/Ranking/pRoyaltyPayouts/List.aspx" title="$Resources:RankingResource,ShareholderPayoutSetting"></siteMapNode>
+        <siteMapNode url="~/Ranking/RoyaltyPayouts/List.aspx" title="$Resources:RankingResource,ShareholderPayout"></siteMapNode>
+        <siteMapNode url="~/Ranking/RoyaltyPayoutGroups/List.aspx" title="$Resources:RankingResource,ShareholderPayoutGroup"></siteMapNode>
+        <siteMapNode url="~/Ranking/RoyaltyPayoutRecords/List.aspx" title="$Resources:RankingResource,ShareholderPayoutDetail"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/pWishLists/List.aspx#" title="$Resources:RankingResource,Wish">
+        <siteMapNode url="~/Ranking/WishCategories/List.aspx" title="$Resources:RankingResource,WishCategory"></siteMapNode>
+        <siteMapNode url="~/Ranking/pWishLists/List.aspx" title="$Resources:RankingResource,WishSetting"></siteMapNode>
+        <siteMapNode url="~/Ranking/WishListRecords/List.aspx" title="$Resources:RankingResource,WishListRecord"></siteMapNode>
+        <siteMapNode url="~/Ranking/View_Get_MemberList_Current_WishList/List.aspx" title="$Resources:RankingResource,CurrentWishList"></siteMapNode>
+        <siteMapNode url="~/Ranking/AvailableWishLists/List.aspx" title="$Resources:RankingResource,AvailableWishList"></siteMapNode>
+        <siteMapNode url="~/Ranking/WishListRoyaltyWallets/List.aspx" title="$Resources:RankingResource,WishListRoyaltyWallet"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/pRebates/List.aspx#" title="$Resources:RankingResource,pRebate">
+        <siteMapNode url="~/Ranking/pRebates/List.aspx" title="$Resources:RankingResource,pRebate"></siteMapNode>
+        <siteMapNode url="~/Ranking/pVendors/List.aspx" title="$Resources:RankingResource,pVendor"></siteMapNode>
+        <siteMapNode url="~/Ranking/pVendorProducts/List.aspx" title="$Resources:RankingResource,pVendorProduct"></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Ranking/Currencies/List.aspx" title="$Resources:RankingResource,Currency"></siteMapNode>
+      <siteMapNode url="~/Ranking/pRandomizers/List.aspx" title="$Resources:RankingResource,Randomizer"></siteMapNode>
+      <siteMapNode url="~/Ranking/WishListEventRecordViews/List.aspx" title="$Resources:RankingResource,WishListEventRecord"></siteMapNode>
+    </siteMapNode>
+
+    <siteMapNode url="~/Pages/Bonus/" title="$Resources:SiteMapResource, Bonus" roles="Admin_Bonus_ManageBonus">
+      <siteMapNode url="~/Pages/Bonus/BonusManagement.aspx" title="$Resources:SiteMapResource, Bonus_BonusManagement" roles="Admin_Bonus_ManageBonus"></siteMapNode>
+      <siteMapNode url="~/Pages/Bonus/MemberBonusSummary.aspx" title="$Resources:SiteMapResource, Bonus_MemberBonusSummary" roles="Admin_Bonus_ManageBonus"></siteMapNode>
+      <siteMapNode url="~/Pages/Bonus/MemberBonusDetail.aspx" title="$Resources:SiteMapResource, Bonus_MemberBonusDetail" roles="Admin_Bonus_ManageBonus"></siteMapNode>
+    </siteMapNode>
+
+    <siteMapNode url="~/ApplicationIdentity/AspNetUsers/" title="$Resources:SiteMapResource,Users" roles="Admin_User_ViewCreateEditUsers, Admin_User_ViewUsers, Admin_User_ViewTraces, Admin_Character_ViewCreateEditDeleteCharacter, Admin_Character_ViewEditCharacter, Admin_Character_ViewCharacter" >
+      <siteMapNode url="~/ApplicationIdentity/AspNetUsers/List.aspx" title="$Resources:SiteMapResource,Users_UserList" roles="Admin_User_ViewCreateEditUsers, Admin_User_ViewUsers"  ></siteMapNode>
+      <siteMapNode url="~/Account/CreateUser.aspx" title="$Resources:SiteMapResource,Users_CreateUser" roles="Admin_User_ViewCreateEditUsers"  ></siteMapNode>
+      <siteMapNode url="~/Account/ChangeUserPassword.aspx" title="$Resources:SiteMapResource,Users_ResetPassword" roles="Admin_User_ResetUserPassword"  ></siteMapNode>
+      <siteMapNode url="~/ApplicationIdentity/UserActionTraces/List.aspx" title="$Resources:SiteMapResource,Users_UserTraces" roles="Admin_User_ViewTraces"  ></siteMapNode>
+      <siteMapNode url="~/ApplicationIdentity/Characters/List.aspx" title="$Resources:SiteMapResource, Users_Characters" roles="Admin_Character_ViewCreateEditDeleteCharacter, Admin_Character_ViewEditCharacter, Admin_Character_ViewCharacter"  ></siteMapNode>
+    
+    </siteMapNode>
+
+    <siteMapNode url="Reportings" title="$Resources:SiteMapResource, Reportings"  >
+      <siteMapNode url="~/Reporting/SitePerformanceReport.aspx" title="$Resources:SiteMapResource, Reportings_SitePerformanceReport"   >
+        <siteMapNode url="~/Reporting/SPRDepositSummaryReport.aspx" title="$Resources:SiteMapResource, Reportings_SPRDepositSummaryReport"   ></siteMapNode>
+        <siteMapNode url="~/Reporting/SPRWithdrawSummaryReport.aspx" title="$Resources:SiteMapResource, Reportings_SPRWithdrawSummaryReport"   ></siteMapNode>
+        <siteMapNode url="~/Reporting/SPRBetHistoryDetailsReport.aspx" title="$Resources:SiteMapResource, Reportings_SPRBetHistoryDetailsReport"   ></siteMapNode>
+        <siteMapNode url="~/Reporting/SPRMemberSummaryReport.aspx" title="$Resources:SiteMapResource, Reportings_SPRMemberSummaryReport"   ></siteMapNode>
+      </siteMapNode>
+      <siteMapNode url="~/Reporting/VendorPerformanceReport.aspx" title="$Resources:SiteMapResource, Reportings_VendorPerformanceReport"   >
+      </siteMapNode>
+      
+      <siteMapNode url="~/Reporting/MemberWonlossReport.aspx" title="$Resources:SiteMapResource, Reportings_MemberWonlossReport"   ></siteMapNode>
+      <siteMapNode url="~/Reporting/MemberRankMTProgress.aspx" title="$Resources:SiteMapResource, Reportings_MemberRankMTProgress"   ></siteMapNode>
+      <siteMapNode url="~/Reporting/MemberRankUpProgress.aspx" title="$Resources:SiteMapResource, Reportings_MemberRankUpProgress"   ></siteMapNode>
+      <siteMapNode url="~/Reporting/MemberRebateCalcRpt.aspx" title="$Resources:SiteMapResource, Reportings_MemberRebateCalcRpt"   ></siteMapNode>
+      <siteMapNode url="~/Reporting/RoyaltyWalletReport.aspx" title="$Resources:SiteMapResource, Reportings_RoyaltyWalletReport"   ></siteMapNode>
+      <siteMapNode url="~/Reporting/WishListEventRecords.aspx" title="$Resources:SiteMapResource, Reporting_WishListEventRecord"   ></siteMapNode>
+
+    </siteMapNode>
+    
+    
+
+    <siteMapNode url="Supports" title="$Resources:SiteMapResource,Supports" roles="Admin_Support_Supports_ViewEditDeleteErrorList,Admin_Support_Supports_ViewModelsTablesPage"  >
+      <siteMapNode url="~/GameCenter/MiscLogs/List.aspx" title="$Resources:SiteMapResource, Supports_Errors" roles="Admin_Support_Supports_ViewEditDeleteErrorList " ></siteMapNode>
+      <siteMapNode url="~/DynamicData/Default.aspx" title="$Resources:SiteMapResource, Supports_Tables"  roles="Admin_Support_Supports_ViewModelsTablesPage"   ></siteMapNode>
+    </siteMapNode>
+    
+    <siteMapNode url="Settings" title="$Resources:SiteMapResource, Settings" roles="Admin_Support_Settings_ViewSettings, Admin_Support_Settings_ViewEditSettingTypes, Admin_Support_Settings_ViewCreateEditDeleteSettingTypes"  >
+      
+      <siteMapNode url="~/GameCenter/Banks/List.aspx" title="$Resources:SiteMapResource, Settings_Banks"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Currencies/List.aspx" title="$Resources:SiteMapResource, Settings_Currencies"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Timezones/List.aspx" title="$Resources:SiteMapResource, Settings_Timezones"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Fees/List.aspx" title="$Resources:SiteMapResource, Settings_FeeTypes"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Nations/List.aspx" title="$Resources:SiteMapResource, Settings_Nations"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/Languages/List.aspx" title="$Resources:SiteMapResource, Settings_Languages"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/PaymentStatuses/List.aspx" title="$Resources:SiteMapResource, Settings_PaymentStatus"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/PaymentTypes/List.aspx" title="$Resources:SiteMapResource, Settings_PaymentTypes"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/AdjustmentStatuses/List.aspx" title="$Resources:SiteMapResource, Settings_AdjustmentStatus"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/MemberTransferStatuses/List.aspx" title="$Resources:SiteMapResource, Settings_TransferStatus"   ></siteMapNode>
+      <!--<siteMapNode url="~/GameCenter/RebateStatuses/List.aspx" title="Rebate Status"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/RebateTypes/List.aspx" title="Rebate Types"   ></siteMapNode>-->
+      <siteMapNode url="~/GameCenter/RecordTypes/List.aspx" title="$Resources:SiteMapResource, Settings_RecordTypes"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/BetHistoryStatuses/List.aspx" title="$Resources:SiteMapResource, Settings_BetStatuses"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/TemplateTypes/List.aspx" title="$Resources:SiteMapResource, Settings_TemplateTypes"   ></siteMapNode>
+      <siteMapNode url="~/GameCenter/IPs/List.aspx" title="$Resources:SiteMapResource, Settings_IPs"   >
+        <siteMapNode url="~/GameCenter/IPActions/List.aspx" title="$Resources:SiteMapResource, Settings_IPs_IPActions"   ></siteMapNode>
+      </siteMapNode>
+
+      <siteMapNode url="~/GameCenter/RefTables/List.aspx" title="$Resources:SiteMapResource, Settings_ReferenceTables"   ></siteMapNode>
+    </siteMapNode>
+    
+    
+<!--
+    <siteMapNode provider="DynamicDataSitemapProvider" ></siteMapNode>
+-->
+  </siteMapNode>
+
+
+</siteMap>

@@ -1,0 +1,583 @@
+﻿@{
+    Layout = null;
+}
+
+<div class="promotionContentInner">
+    <div class="CollapsePromotionContent">
+        <div class="cpHeader">
+            <div>
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rebate1">
+                    皇家贵族专属 0.8%体育超高返水
+                </a>
+                <p>发布于 2015-10-01</p>
+                <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。。</p>
+                <p>流水计算周期：每周一开始，至当周周日结束。</p>
+            </div>
+            <table>
+                <tr>
+                    <td>
+                        <div class="promoIcon rebate">
+                        </div>
+                    </td>
+                    <td>
+                        <p>皇家贵族专属 0.8%体育超高返水</p>
+                        <p>发布于 2015-10-01</p>
+                        <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。</p>
+                        <p>流水计算周期：每周一开始，至当周周日结束。</p>
+                    </td>
+                    <td>
+                        @if (!Request.IsAuthenticated)
+                        {<a href="/Account/Register" class="btn btn-default btnReg">立即注册</a>}
+                        <a class="btn btn-default btnInfo" role="button" data-toggle="collapse" href="#rebate1">了解详情</a>
+                    </td>
+                    <td>
+                        <div class="bgflipClock">
+                            <div data-countdown="2015/12/31"></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="collapse" id="rebate1">
+            <p>返水比例：会员可根据不同的官阶等级，获得不同比例的返水。官阶越高，返水越多。具体请参见下表：</p>
+            <p>
+                体育平台：
+                <table class="PromoTable col-md-12 col-xs-12">
+                    <tr>
+                        <td>官阶</td>
+                        <td>返水</td>
+                        <td>流水</td>
+                        <td>周返上限</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">一品官</td>
+                        <td>0.80%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">无上限</td>
+                    </tr>
+                    <tr>
+                        <td>0.60%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">二品官</td>
+                        <td>0.80%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">RMB 40,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.50%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">三品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">RMB 35,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.50%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">四品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">RMB 17,500</td>
+                    </tr>
+                    <tr>
+                        <td>0.40%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">五品官</td>
+                        <td>0.60%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">RMB 15,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.30%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td>六品官</td>
+                        <td>0.50%</td>
+                        <td>RMB 1 以上 </td>
+                        <td>RMB 12,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>七品官</td>
+                        <td>0.40%</td>
+                        <td>RMB 1 以上 </td>
+                        <td>RMB 10,000</td>
+                    </tr>
+                    <tr>
+                        <td>八品官</td>
+                        <td>0.30%</td>
+                        <td>RMB 1 以上 </td>
+                        <td>RMB 7,500</td>
+                    </tr>
+                    <tr>
+                        <td>九品官</td>
+                        <td>0.20%</td>
+                        <td>RMB 1 以上 </td>
+                        <td>RMB 2,500</td>
+                    </tr>
+                    <tr>
+                        <td>书生</td>
+                        <td colspan="3">-</td>
+                    </tr>
+                </table>
+            </p>
+            <p>
+                最低有效流水额：RMB 1
+            </p>
+            <p>
+                最高返水可得：如以上表格所示
+            </p>
+            <p>
+                如何获取任务：会员无需申请，豪城会每日自动统计会员的有效流水。
+            </p>
+            <p>返水派发时间：豪城将于每周三统一派发上周会员的返水。</p>
+            <p>
+                任务注意事项：
+                <ol style="list-style-type:decimal;">
+                    <li>豪城仅对产生输赢结果的流水才计算为有效流水。如出现和局或取消，则不计为有效流水。</li>
+                </ol>
+            </p>
+            <p>*本活动需遵从豪城的一般规则。</p>
+        </div>
+    </div>
+    <div class="promoSpark"></div>
+    <div class="CollapsePromotionContent">
+        <div class="cpHeader">
+            <div>
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rebate2">
+                    皇家贵族专属 1%娱乐场至尊返水
+                </a>
+                <p>发布于 2015-10-01</p>
+                <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。</p>
+                <p>流水计算周期：每周一开始，至当周周日结束。</p>
+            </div>
+
+            <table>
+                <tr>
+                    <td>
+                        <div class="promoIcon rebate">
+                        </div>
+                    </td>
+                    <td>
+                        <p>皇家贵族专属 1%娱乐场至尊返水</p>
+                        <p>发布于 2015-10-01</p>
+                        <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。</p>
+                        <p>流水计算周期：每周一开始，至当周周日结束。</p>
+                    </td>
+                    <td>
+                        @if (!Request.IsAuthenticated)
+                        {<a href="/Account/Register" class="btn btn-default btnReg">立即注册</a>}
+                        <a class="btn btn-default btnInfo" role="button" data-toggle="collapse" href="#rebate2">了解详情</a>
+                    </td>
+                    <td>
+                        <div class="bgflipClock">
+                            <div data-countdown="2015/12/31"></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="collapse" id="rebate2">
+            <p>返水比例：会员可根据不同的官阶等级，获得不同比例的返水。官阶越高，返水越多。 具体请参见下表：</p>
+            <p>
+                娱乐场平台：
+                <table class="PromoTable col-md-12 col-xs-12">
+                    <tr>
+                        <td>官阶</td>
+                        <td>返水</td>
+                        <td>流水</td>
+                        <td>周返上限</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">一品官</td>
+                        <td>1.00%</td>
+                        <td>RMB 1,000,001 以上</td>
+                        <td rowspan="2">无上限</td>
+                    </tr>
+                    <tr>
+                        <td>0.90%</td>
+                        <td>RMB 1 - 1,000,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">二品官</td>
+                        <td>0.90%</td>
+                        <td>RMB 500,001 以上</td>
+                        <td rowspan="2">RMB 125,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.80%</td>
+                        <td>RMB 1 - 500,000</td>
+                    </tr>
+                    <tr>
+                        <td>三品官</td>
+                        <td>0.80%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 100,000</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">四品官</td>
+                        <td>0.80%</td>
+                        <td>RMB 500,001 以上</td>
+                        <td rowspan="2">RMB 75,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.70%</td>
+                        <td>RMB 1 - 500,000</td>
+                    </tr>
+                    <tr>
+                        <td>五品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 50,000</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">六品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 100,001 以上</td>
+                        <td rowspan="2">RMB 50,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.60%</td>
+                        <td>RMB 1 - 100,000</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">七品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 200,001 以上</td>
+                        <td rowspan="2">RMB 25,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.60%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td>八品官</td>
+                        <td>0.60%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 10,000</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">九品官</td>
+                        <td>0.60%</td>
+                        <td>RMB 50,001 以上</td>
+                        <td rowspan="2">RMB 2,500</td>
+                    </tr>
+                    <tr>
+                        <td>0.50%</td>
+                        <td>RMB 1 - 50,000</td>
+                    </tr>
+                    <tr>
+                        <td>书生</td>
+                        <td colspan="3">-</td>
+                    </tr>
+                </table>
+            </p>
+            <p>
+                最低有效流水额：RMB 1
+            </p>
+            <p>
+                最高返水可得：如以上表格所示
+            </p>
+            <p>如何获取任务：会员无需申请，豪城会每日自动统计会员的有效流水。</p>
+            <p>返水派发时间：豪城将于每周三统一派发上周会员的返水。</p>
+            <p>
+                任务注意事项：
+                <ol style="list-style-type:lower-alpha;">
+                    <li>有效投注即每局只能下注一方（例如：在百家乐中只能选择投注庄或闲，不能同时投注两边），对于违规者，豪城有权取消其相关红利及其盈利。</li>
+                    <li>豪城仅对产生输赢结果的流水才计算为有效流水。如出现和局或取消，则不计为有效流水。</li>
+                </ol>
+            </p>
+            <p>*本活动需遵从豪城的一般规则。</p>
+        </div>
+    </div>
+    <div class="promoSpark"></div>
+    <div class="CollapsePromotionContent">
+        <div class="cpHeader">
+            <div>
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#rebate3">
+                    皇家贵族专属 老虎机1.1%无限返水
+                </a>
+                <p>发布于 2015-10-01</p>
+                <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。</p>
+                <p>流水计算周期：每周一开始，至当周周日结束。</p>
+            </div>
+            <table>
+                <tr>
+                    <td>
+                        <div class="promoIcon rebate">
+                        </div>
+                    </td>
+                    <td>
+                        <p>皇家贵族专属 老虎机1.1%无限返水</p>
+                        <p>发布于 2015-10-01</p>
+                        <p>返水周期：2015年10月1日00:00:00(GMT+8)至2015年12月31日23:59:59(GMT+8)。</p>
+                        <p>流水计算周期：每周一开始，至当周周日结束。</p>
+                    </td>
+                    <td>
+                        @if (!Request.IsAuthenticated)
+                        {<a href="/Account/Register" class="btn btn-default btnReg">立即注册</a>}
+                        <a class="btn btn-default btnInfo" role="button" data-toggle="collapse" href="#rebate3">了解详情</a>
+                    </td>
+                    <td>
+                        <div class="bgflipClock">
+                            <div data-countdown="2015/12/31"></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="collapse" id="rebate3">
+            返水比例：会员可根据不同的官阶等级，获得不同比例的返水。官阶越高，返水越多。具体请参见下表：
+            <p>
+                <table class="PromoTable col-md-12 col-xs-12">
+                    <tr>
+                        <td>官阶</td>
+                        <td>返水</td>
+                        <td>流水</td>
+                        <td>周返上限</td>
+                    </tr>
+                    <tr>
+                        <td>一品官</td>
+                        <td>1.10%</td>
+                        <td>RMB 1 以上</td>
+                        <td>无上限</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">二品官</td>
+                        <td>1.10%</td>
+                        <td>RMB 500,001 以上</td>
+                        <td rowspan="2">RMB 125,000</td>
+                    </tr>
+                    <tr>
+                        <td>1.00%</td>
+                        <td>RMB 1 - 500,000</td>
+                    </tr>
+                    <tr>
+                        <td>三品官</td>
+                        <td>1.00%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 75,000</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">四品官</td>
+                        <td>1.00%</td>
+                        <td>RMB 500,001 以上</td>
+                        <td rowspan="2">RMB 50,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.90%</td>
+                        <td>RMB 1 - 500,000</td>
+                    </tr>
+                    <tr>
+                        <td>五品官</td>
+                        <td>0.90%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 25,000</td>
+                    </tr>
+
+                    <tr>
+                        <td rowspan="2">六品官</td>
+                        <td>0.90%</td>
+                        <td>RMb 200,001 以上</td>
+                        <td rowspan="2">RMB 20,000</td>
+                    </tr>
+                    <tr>
+                        <td>0.80%</td>
+                        <td>RMB 1 - 200,000</td>
+                    </tr>
+                    <tr>
+                        <td>七品官</td>
+                        <td>0.80%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 12,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>八品官</td>
+                        <td>0.70%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 7,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>九品官</td>
+                        <td>0.60%</td>
+                        <td>RMB 1 以上</td>
+                        <td>RMB 3,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>书生</td>
+                        <td colspan="3">-</td>
+                    </tr>
+                </table>
+            </p>
+
+            <p>
+                最低有效流水额：RMB 1
+            </p>
+            <p>
+                最高返水可得：如以上表格所示
+            </p>
+            <p>
+                如何获取任务：会员无需申请，豪城会每日自动统计会员的有效流水。
+            </p>
+            <p>返水派发时间：豪城将于每周三统一派发上周会员的返水。</p>
+            <p>
+                任务注意事项：
+                <ol style="list-style-type:lower-alpha;">
+                    <li>游戏平台中，仅拉霸老虎机流水计算为有效流水。桌面游戏、电子游戏、刮刮卡等流水，均不计入有效流水。</li>
+                </ol>
+            </p>
+            <p>*本活动需遵从豪城的一般规则。</p>
+        </div>
+    </div>
+    <div class="promoSpark"></div>
+    @*<div class="CollapsePromotionContent">
+            <table>
+                <tr>
+                    <td>
+                        <div class="promoIcon edit">
+                        </div>
+                    </td>
+                    <td>
+                        <p>皇家贵族专属 0.8%彩票超高返水</p>
+                        <p>发布于 2015-08-01</p>
+                        <p>返水周期：2015年8月1日开始，至2015年9月30日结束。</p>
+                        <p>流水计算周期：每周一开始，至当周周日结束。</p>
+                    </td>
+                    <td>
+                        @if(!Request.IsAuthenticated){<a href="/Account/Register" class="btn btn-default btnReg">立即注册</a>}
+                        <a class="btn btn-default btnInfo" role="button" data-toggle="collapse" href="#rebate4">了解详情</a>
+                    </td>
+                    <td>
+                        <div class="bgflipClock">
+                               <div data-countdown="2015/10/17"></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="collapse" id="rebate4">
+                返水比例：会员可根据不同的官阶等级，获得不同比例的返水。官阶越高，返水越多。具体请参见下表：
+                <p>
+                    彩票平台：
+                    <table class="PromoTable col-md-12 col-xs-12">
+                        <tr>
+                            <td>官阶</td>
+                            <td>返水</td>
+                            <td>流水</td>
+                            <td>周返上限</td>
+                        </tr>
+                        <tr>
+                            <td>一品官</td>
+                            <td>0.80%</td>
+                            <td>RMB 1 以上</td>
+                            <td>无上限</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">二品官</td>
+                            <td>0.80%</td>
+                            <td>RMB 500,001 以上</td>
+                            <td rowspan="2">RMB 150,000</td>
+                        </tr>
+                        <tr>
+                            <td>0.70%</td>
+                            <td>RMB 1 - 500,000</td>
+                        </tr>
+                        <tr>
+                            <td>三品官</td>
+                            <td>0.70%</td>
+                            <td>RMB 1 以上</td>
+                            <td>RMB 125,000</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">四品官</td>
+                            <td>0.70%</td>
+                            <td>RMB 200,001 以上</td>
+                            <td rowspan="2">RMB 75,000</td>
+                        </tr>
+                        <tr>
+                            <td>0.60%</td>
+                            <td>RMB 1 - 200,000</td>
+                        </tr>
+                        <tr>
+                            <td>五品官</td>
+                            <td>0.60%</td>
+                            <td>RMB 1 以上</td>
+                            <td>RMB 50,000</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">六品官</td>
+                            <td>0.60%</td>
+                            <td>RMB 200,001 以上</td>
+                            <td rowspan="2">RMB 25,000</td>
+                        </tr>
+                        <tr>
+                            <td>0.50%</td>
+                            <td>RMB 1 - 200,000</td>
+                        </tr>
+                        <tr>
+                            <td>七品官</td>
+                            <td>0.50%</td>
+                            <td>RMB 1 以上</td>
+                            <td>RMB 12,500</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">八品官</td>
+                            <td>0.50%</td>
+                            <td>RMB 100,001 以上</td>
+                            <td rowspan="2">RMB 2,500</td>
+                        </tr>
+                        <tr>
+                            <td>0.40%</td>
+                            <td>RMB 1 - 100,000</td>
+                        </tr>
+                        <tr>
+                            <td>九品官</td>
+                            <td>0.40%</td>
+                            <td>RMB 1 以上</td>
+                            <td>RMB 2,000</td>
+                        </tr>
+                        <tr>
+                            <td>书生</td>
+                            <td colspan="3">-</td>
+                        </tr>
+                    </table>
+                </p>
+
+                <p>
+                    最低有效流水额：RMB 1
+                </p>
+                <p>
+                    最高返水可得：如以上表格所示
+                </p>
+                <p>
+                    如何获取任务：会员无需申请，豪城会每日自动统计会员的有效流水。
+                </p>
+                <p>返水派发时间：豪城将于每周三统一派发上周会员的返水。</p>
+                <p>
+                    任务注意事项：
+                    <ol style="list-style-type: decimal;">
+                        <li>有效投注即每局只能下注一方（例如：在快乐彩中只能选择投注大或小，不能同时投注两边），对于违规者，豪城有权取消其相关红利及其盈利。</li>
+                        <li>豪城仅对产生输赢结果的流水才计算为有效流水。如出现和局或取消，则不计为有效流水。</li>
+                    </ol>
+                </p>
+                <p>本活动需遵从豪城的一般规则。</p>
+            </div>
+        </div>
+        <div class="promoSpark"></div>*@
+</div>

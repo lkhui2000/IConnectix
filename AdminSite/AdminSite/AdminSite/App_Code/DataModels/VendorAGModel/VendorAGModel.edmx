@@ -1,0 +1,1787 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VendorAGModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="AccountID" />
+          </Key>
+          <Property Name="AccountID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CAgent" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Domain" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Port" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="DESKey" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="MD5Key" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="LocalFTPDirectoryUrl" Type="nvarchar" MaxLength="200" />
+          <Property Name="FTPUrl" Type="nvarchar" MaxLength="200" />
+          <Property Name="DepositNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="WithdrawalNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="FTPUserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="FTPPassword" Type="nvarchar" MaxLength="50" />
+          <Property Name="Dm" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+          <Property Name="RegisterURL" Type="nvarchar(max)" />
+          <Property Name="RegisterInput" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="APILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Method" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MsgSent" Type="nvarchar(max)" />
+          <Property Name="MsgReceived" Type="nvarchar(max)" />
+          <Property Name="MemberID" Type="bigint" />
+          <Property Name="ErrorID" Type="bigint" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BetFiles">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastRowNo" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BetRecords">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="AgentCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="GameCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="NetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="BetTime" Type="datetime" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="50" />
+          <Property Name="BetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="ValidBetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="Flag" Type="int" />
+          <Property Name="PlayType" Type="int" />
+          <Property Name="TableCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="LoginIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="RecalcuTime" Type="datetime" />
+          <Property Name="PlatformID" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlatformType" Type="nvarchar" MaxLength="50" />
+          <Property Name="StringEx" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="200" />
+          <Property Name="Round" Type="nvarchar" MaxLength="20" />
+          <Property Name="Result" Type="nvarchar" MaxLength="500" />
+          <Property Name="BeforeCredit" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="DeviceType" Type="int" />
+          <Property Name="MemberID" Type="bigint" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="FileID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Version" Type="int" Nullable="false" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="CurrencyID" />
+          </Key>
+          <Property Name="CurrencyID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="CurrencyName" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="CustomGameList">
+          <Key>
+            <PropertyRef Name="GameListID" />
+            <PropertyRef Name="CustomGameTypeID" />
+          </Key>
+          <Property Name="GameListID" Type="bigint" Nullable="false" />
+          <Property Name="CustomGameTypeID" Type="bigint" Nullable="false" />
+          <Property Name="Sequence" Type="int" />
+        </EntityType>
+        <EntityType Name="CustomGameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Code" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="EGamesBetRecords">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BillNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="AgentCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="GameCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="NetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="BetTime" Type="datetime" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="50" />
+          <Property Name="BetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="ValidBetAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="Flag" Type="int" />
+          <Property Name="PlayType" Type="int" />
+          <Property Name="TableCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="LoginIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="RecalcuTime" Type="datetime" />
+          <Property Name="PlatformType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="200" />
+          <Property Name="Round" Type="nvarchar" MaxLength="20" />
+          <Property Name="SlotType" Type="int" />
+          <Property Name="Result" Type="nvarchar" MaxLength="500" />
+          <Property Name="MainBillNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="BeforeCredit" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="DeviceType" Type="int" />
+          <Property Name="BetAmountBase" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="BetAmountBonus" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="NetAmountBase" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="NetAmountBonus" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="MemberID" Type="bigint" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="FileID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Version" Type="int" Nullable="false" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Error">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="GameList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IndividualCode" Type="int" Nullable="false" />
+          <Property Name="IndependentCode" Type="int" />
+          <Property Name="Name" Type="nvarchar(max)" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="XMLGameType" Type="nvarchar" MaxLength="20" />
+          <Property Name="Remarks" Type="nvarchar" MaxLength="255" />
+          <Property Name="GameTypeID" Type="bigint" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="IsEnabled" Type="bit" Nullable="false" />
+          <Property Name="IsReleased" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="InclMobileWeb" Type="bit" />
+        </EntityType>
+        <EntityType Name="GameResult">
+          <Key>
+            <PropertyRef Name="ResultID" />
+          </Key>
+          <Property Name="ResultID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GmCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="TableCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="BeginTime" Type="datetime" />
+          <Property Name="CloseTime" Type="datetime" />
+          <Property Name="Dealer" Type="nvarchar" MaxLength="50" />
+          <Property Name="ShoeCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Flag" Type="int" />
+          <Property Name="BankerPoint" Type="int" />
+          <Property Name="PlayerPoint" Type="int" />
+          <Property Name="CardNum" Type="int" />
+          <Property Name="Pair" Type="int" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="50" />
+          <Property Name="DragonPoint" Type="int" />
+          <Property Name="TigerPoint" Type="int" />
+          <Property Name="CardList" Type="nvarchar" MaxLength="50" />
+          <Property Name="VID" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlattformType" Type="nvarchar" MaxLength="20" />
+          <Property Name="FileID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Version" Type="int" Nullable="false" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="GameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="LanguageName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VendorMemberID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RefMemID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gender" Type="int" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="AccountType" Type="int" Nullable="false" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="OddsTypeID" Type="bigint" Nullable="false" />
+          <Property Name="AccountID" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MemberBalance">
+          <Key>
+            <PropertyRef Name="BalanceID" />
+          </Key>
+          <Property Name="BalanceID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReferenceID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MemberID" Type="bigint" Nullable="false" />
+          <Property Name="BalanceAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="OddsType">
+          <Key>
+            <PropertyRef Name="OddsTypeID" />
+          </Key>
+          <Property Name="OddsTypeID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OddsTypeCode" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="Define" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SiteMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="TransferID" />
+          </Key>
+          <Property Name="TransferID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ReferenceID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TransferCredit" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="Flag" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransferType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MemberID" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TransferRecords">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="AgentCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransferID" Type="nvarchar" MaxLength="50" />
+          <Property Name="TradeNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlatformID" Type="nvarchar" MaxLength="50" />
+          <Property Name="PlatformType" Type="nvarchar" MaxLength="20" />
+          <Property Name="TransferType" Type="nvarchar" MaxLength="20" />
+          <Property Name="TransferAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="PreviousAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="CurrentAmount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="ExchangeRate" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="IP" Type="nvarchar" MaxLength="50" />
+          <Property Name="Flag" Type="int" />
+          <Property Name="CreationTime" Type="datetime" />
+          <Property Name="GameCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="MemberID" Type="bigint" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="FileID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Version" Type="int" Nullable="false" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <Association Name="fk_A_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_A_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BR_BetFile">
+          <End Role="BetFiles" Type="Self.BetFiles" Multiplicity="1" />
+          <End Role="BetRecords" Type="Self.BetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFiles">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="BetRecords">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BR_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="BetRecords" Type="Self.BetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="BetRecords">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BR_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="BetRecords" Type="Self.BetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetRecords">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_CGameType">
+          <End Role="CustomGameType" Type="Self.CustomGameType" Multiplicity="1" />
+          <End Role="CustomGameList" Type="Self.CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomGameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="CustomGameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_GameList">
+          <End Role="GameList" Type="Self.GameList" Multiplicity="1" />
+          <End Role="CustomGameList" Type="Self.CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="GameListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_BetFile">
+          <End Role="BetFiles" Type="Self.BetFiles" Multiplicity="1" />
+          <End Role="EGamesBetRecords" Type="Self.EGamesBetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFiles">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecords">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="EGamesBetRecords" Type="Self.EGamesBetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecords">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="EGamesBetRecords" Type="Self.EGamesBetRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecords">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GameType">
+          <End Role="GameType" Type="Self.GameType" Multiplicity="0..1" />
+          <End Role="GameList" Type="Self.GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GR_BetFile">
+          <End Role="BetFiles" Type="Self.BetFiles" Multiplicity="1" />
+          <End Role="GameResult" Type="Self.GameResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFiles">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="GameResult">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_MB_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="MemberBalance" Type="Self.MemberBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberBalance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_OddsType">
+          <End Role="OddsType" Type="Self.OddsType" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OddsType">
+              <PropertyRef Name="OddsTypeID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="OddsTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TC_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_BetFile">
+          <End Role="BetFiles" Type="Self.BetFiles" Multiplicity="1" />
+          <End Role="TransferRecords" Type="Self.TransferRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFiles">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="TransferRecords">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="TransferRecords" Type="Self.TransferRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="TransferRecords">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="TransferRecords" Type="Self.TransferRecords" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferRecords">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorAGModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="API" EntityType="Self.API" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="APILog" EntityType="Self.APILog" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="BetFiles" EntityType="Self.BetFiles" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="BetRecords" EntityType="Self.BetRecords" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="CustomGameList" EntityType="Self.CustomGameList" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="CustomGameType" EntityType="Self.CustomGameType" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="EGamesBetRecords" EntityType="Self.EGamesBetRecords" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="Error" EntityType="Self.Error" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="GameList" EntityType="Self.GameList" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="GameResult" EntityType="Self.GameResult" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="GameType" EntityType="Self.GameType" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="Language" EntityType="Self.Language" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="MemberBalance" EntityType="Self.MemberBalance" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="OddsType" EntityType="Self.OddsType" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="SiteMapping" EntityType="Self.SiteMapping" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="ag" store:Type="Tables" />
+          <EntitySet Name="TransferRecords" EntityType="Self.TransferRecords" Schema="ag" store:Type="Tables" />
+          <AssociationSet Name="fk_A_Error" Association="Self.fk_A_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_A_Member" Association="Self.fk_A_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Account" Association="Self.fk_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BR_BetFile" Association="Self.fk_BR_BetFile">
+            <End Role="BetFiles" EntitySet="BetFiles" />
+            <End Role="BetRecords" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BR_Currency" Association="Self.fk_BR_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="BetRecords" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BR_Member" Association="Self.fk_BR_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetRecords" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_CGameType" Association="Self.fk_CGL_CGameType">
+            <End Role="CustomGameType" EntitySet="CustomGameType" />
+            <End Role="CustomGameList" EntitySet="CustomGameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_GameList" Association="Self.fk_CGL_GameList">
+            <End Role="GameList" EntitySet="GameList" />
+            <End Role="CustomGameList" EntitySet="CustomGameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="Self.fk_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_BetFile" Association="Self.fk_EBR_BetFile">
+            <End Role="BetFiles" EntitySet="BetFiles" />
+            <End Role="EGamesBetRecords" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_Currency" Association="Self.fk_EBR_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="EGamesBetRecords" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_Member" Association="Self.fk_EBR_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="EGamesBetRecords" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GameType" Association="Self.fk_GameType">
+            <End Role="GameType" EntitySet="GameType" />
+            <End Role="GameList" EntitySet="GameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GR_BetFile" Association="Self.fk_GR_BetFile">
+            <End Role="BetFiles" EntitySet="BetFiles" />
+            <End Role="GameResult" EntitySet="GameResult" />
+          </AssociationSet>
+          <AssociationSet Name="fk_MB_Member" Association="Self.fk_MB_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="MemberBalance" EntitySet="MemberBalance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_OddsType" Association="Self.fk_OddsType">
+            <End Role="OddsType" EntitySet="OddsType" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TC_Member" Association="Self.fk_TC_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_BetFile" Association="Self.fk_TR_BetFile">
+            <End Role="BetFiles" EntitySet="BetFiles" />
+            <End Role="TransferRecords" EntitySet="TransferRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_Currency" Association="Self.fk_TR_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="TransferRecords" EntitySet="TransferRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_Member" Association="Self.fk_TR_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="TransferRecords" EntitySet="TransferRecords" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VendorAGModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="VendorAGDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BetFiles" EntityType="VendorAGModel.BetFile" />
+          <EntitySet Name="BetRecords" EntityType="VendorAGModel.BetRecord" />
+          <EntitySet Name="Currencies" EntityType="VendorAGModel.Currency" />
+          <EntitySet Name="EGamesBetRecords" EntityType="VendorAGModel.EGamesBetRecord" />
+          <EntitySet Name="GameResults" EntityType="VendorAGModel.GameResult" />
+          <EntitySet Name="Languages" EntityType="VendorAGModel.Language" />
+          <EntitySet Name="Members" EntityType="VendorAGModel.Member" />
+          <EntitySet Name="MemberBalances" EntityType="VendorAGModel.MemberBalance" />
+          <EntitySet Name="AGOddsTypes" EntityType="VendorAGModel.AGOddsType" />
+          <EntitySet Name="Transfers" EntityType="VendorAGModel.Transfer" />
+          <EntitySet Name="TransferRecords" EntityType="VendorAGModel.TransferRecord" />
+          <AssociationSet Name="fk_BR_BetFile" Association="VendorAGModel.fk_BR_BetFile">
+            <End Role="BetFile" EntitySet="BetFiles" />
+            <End Role="BetRecord" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_BetFile" Association="VendorAGModel.fk_EBR_BetFile">
+            <End Role="BetFile" EntitySet="BetFiles" />
+            <End Role="EGamesBetRecord" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GR_BetFile" Association="VendorAGModel.fk_GR_BetFile">
+            <End Role="BetFile" EntitySet="BetFiles" />
+            <End Role="GameResult" EntitySet="GameResults" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_BetFile" Association="VendorAGModel.fk_TR_BetFile">
+            <End Role="BetFile" EntitySet="BetFiles" />
+            <End Role="TransferRecord" EntitySet="TransferRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BR_Currency" Association="VendorAGModel.fk_BR_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="BetRecord" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BR_Member" Association="VendorAGModel.fk_BR_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="BetRecord" EntitySet="BetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="VendorAGModel.fk_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_Currency" Association="VendorAGModel.fk_EBR_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="EGamesBetRecord" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_Currency" Association="VendorAGModel.fk_TR_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="TransferRecord" EntitySet="TransferRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_EBR_Member" Association="VendorAGModel.fk_EBR_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="EGamesBetRecord" EntitySet="EGamesBetRecords" />
+          </AssociationSet>
+          <AssociationSet Name="fk_MB_Member" Association="VendorAGModel.fk_MB_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="MemberBalance" EntitySet="MemberBalances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_OddsType" Association="VendorAGModel.fk_OddsType">
+            <End Role="OddsType" EntitySet="AGOddsTypes" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TC_Member" Association="VendorAGModel.fk_TC_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_TR_Member" Association="VendorAGModel.fk_TR_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="TransferRecord" EntitySet="TransferRecords" />
+          </AssociationSet>
+          <EntitySet Name="SiteMappings" EntityType="VendorAGModel.SiteMapping" />
+          <EntitySet Name="Accounts" EntityType="VendorAGModel.Account" />
+          <AssociationSet Name="fk_Account" Association="VendorAGModel.fk_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <EntitySet Name="AGAPIs" EntityType="VendorAGModel.AGAPI" />
+          <EntitySet Name="AGAPILogs" EntityType="VendorAGModel.AGAPILog" />
+          <EntitySet Name="AGCustomGameLists" EntityType="VendorAGModel.AGCustomGameList" />
+          <EntitySet Name="AGCustomGameTypes" EntityType="VendorAGModel.AGCustomGameType" />
+          <EntitySet Name="AGErrors" EntityType="VendorAGModel.AGError" />
+          <EntitySet Name="AGGameLists" EntityType="VendorAGModel.AGGameList" />
+          <EntitySet Name="AGGameTypes" EntityType="VendorAGModel.AGGameType" />
+          <AssociationSet Name="fk_A_Error" Association="VendorAGModel.fk_A_Error">
+            <End Role="Error" EntitySet="AGErrors" />
+            <End Role="APILog" EntitySet="AGAPILogs" />
+          </AssociationSet>
+          <AssociationSet Name="fk_A_Member" Association="VendorAGModel.fk_A_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="APILog" EntitySet="AGAPILogs" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_CGameType" Association="VendorAGModel.fk_CGL_CGameType">
+            <End Role="CustomGameType" EntitySet="AGCustomGameTypes" />
+            <End Role="CustomGameList" EntitySet="AGCustomGameLists" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_GameList" Association="VendorAGModel.fk_CGL_GameList">
+            <End Role="GameList" EntitySet="AGGameLists" />
+            <End Role="CustomGameList" EntitySet="AGCustomGameLists" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GameType" Association="VendorAGModel.fk_GameType">
+            <End Role="GameType" EntitySet="AGGameTypes" />
+            <End Role="GameList" EntitySet="AGGameLists" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BetFile">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FileName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastRowNo" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetRecords" Relationship="VendorAGModel.fk_BR_BetFile" FromRole="BetFile" ToRole="BetRecord" />
+          <NavigationProperty Name="EGamesBetRecords" Relationship="VendorAGModel.fk_EBR_BetFile" FromRole="BetFile" ToRole="EGamesBetRecord" />
+          <NavigationProperty Name="GameResults" Relationship="VendorAGModel.fk_GR_BetFile" FromRole="BetFile" ToRole="GameResult" />
+          <NavigationProperty Name="TransferRecords" Relationship="VendorAGModel.fk_TR_BetFile" FromRole="BetFile" ToRole="TransferRecord" />
+        </EntityType>
+        <EntityType Name="BetRecord">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AgentCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GameCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BetTime" Type="DateTime" Precision="3" />
+          <Property Name="GameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ValidBetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="Flag" Type="Int32" />
+          <Property Name="PlayType" Type="Int32" />
+          <Property Name="TableCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LoginIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RecalcuTime" Type="DateTime" Precision="3" />
+          <Property Name="PlatformID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PlatformType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StringEx" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Round" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Result" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BeforeCredit" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DeviceType" Type="Int32" />
+          <Property Name="MemberID" Type="Int64" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="FileID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Version" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="BetFile" Relationship="VendorAGModel.fk_BR_BetFile" FromRole="BetRecord" ToRole="BetFile" />
+          <NavigationProperty Name="Currency" Relationship="VendorAGModel.fk_BR_Currency" FromRole="BetRecord" ToRole="Currency" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_BR_Member" FromRole="BetRecord" ToRole="Member" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="CurrencyID" />
+          </Key>
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CurrencyCode" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetRecords" Relationship="VendorAGModel.fk_BR_Currency" FromRole="Currency" ToRole="BetRecord" />
+          <NavigationProperty Name="Members" Relationship="VendorAGModel.fk_Currency" FromRole="Currency" ToRole="Member" />
+          <NavigationProperty Name="EGamesBetRecords" Relationship="VendorAGModel.fk_EBR_Currency" FromRole="Currency" ToRole="EGamesBetRecord" />
+          <NavigationProperty Name="TransferRecords" Relationship="VendorAGModel.fk_TR_Currency" FromRole="Currency" ToRole="TransferRecord" />
+        </EntityType>
+        <EntityType Name="EGamesBetRecord">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AgentCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GameCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BetTime" Type="DateTime" Precision="3" />
+          <Property Name="GameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ValidBetAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="Flag" Type="Int32" />
+          <Property Name="PlayType" Type="Int32" />
+          <Property Name="TableCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LoginIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RecalcuTime" Type="DateTime" Precision="3" />
+          <Property Name="PlatformType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Round" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SlotType" Type="Int32" />
+          <Property Name="Result" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MainBillNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BeforeCredit" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DeviceType" Type="Int32" />
+          <Property Name="BetAmountBase" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BetAmountBonus" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="NetAmountBase" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="NetAmountBonus" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="MemberID" Type="Int64" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="FileID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Version" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="BetFile" Relationship="VendorAGModel.fk_EBR_BetFile" FromRole="EGamesBetRecord" ToRole="BetFile" />
+          <NavigationProperty Name="Currency" Relationship="VendorAGModel.fk_EBR_Currency" FromRole="EGamesBetRecord" ToRole="Currency" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_EBR_Member" FromRole="EGamesBetRecord" ToRole="Member" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="GameResult">
+          <Key>
+            <PropertyRef Name="ResultID" />
+          </Key>
+          <Property Name="ResultID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GmCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TableCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BeginTime" Type="DateTime" Precision="3" />
+          <Property Name="CloseTime" Type="DateTime" Precision="3" />
+          <Property Name="Dealer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ShoeCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Flag" Type="Int32" />
+          <Property Name="BankerPoint" Type="Int32" />
+          <Property Name="PlayerPoint" Type="Int32" />
+          <Property Name="CardNum" Type="Int32" />
+          <Property Name="Pair" Type="Int32" />
+          <Property Name="GameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DragonPoint" Type="Int32" />
+          <Property Name="TigerPoint" Type="Int32" />
+          <Property Name="CardList" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PlattformType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FileID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Version" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="BetFile" Relationship="VendorAGModel.fk_GR_BetFile" FromRole="GameResult" ToRole="BetFile" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VendorMemberID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefMemID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AccountType" Type="Int32" Nullable="false" />
+          <Property Name="SiteName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="OddsTypeID" Type="Int64" Nullable="false" />
+          <Property Name="AccountID" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="BetRecords" Relationship="VendorAGModel.fk_BR_Member" FromRole="Member" ToRole="BetRecord" />
+          <NavigationProperty Name="Currency" Relationship="VendorAGModel.fk_Currency" FromRole="Member" ToRole="Currency" />
+          <NavigationProperty Name="EGamesBetRecords" Relationship="VendorAGModel.fk_EBR_Member" FromRole="Member" ToRole="EGamesBetRecord" />
+          <NavigationProperty Name="MemberBalances" Relationship="VendorAGModel.fk_MB_Member" FromRole="Member" ToRole="MemberBalance" />
+          <NavigationProperty Name="OddsType" Relationship="VendorAGModel.fk_OddsType" FromRole="Member" ToRole="OddsType" />
+          <NavigationProperty Name="Transfers" Relationship="VendorAGModel.fk_TC_Member" FromRole="Member" ToRole="Transfer" />
+          <NavigationProperty Name="TransferRecords" Relationship="VendorAGModel.fk_TR_Member" FromRole="Member" ToRole="TransferRecord" />
+          <NavigationProperty Name="Account" Relationship="VendorAGModel.fk_Account" FromRole="Member" ToRole="Account" />
+          <NavigationProperty Name="APILogs" Relationship="VendorAGModel.fk_A_Member" FromRole="Member" ToRole="APILog" />
+        </EntityType>
+        <EntityType Name="MemberBalance">
+          <Key>
+            <PropertyRef Name="BalanceID" />
+          </Key>
+          <Property Name="BalanceID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReferenceID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int64" Nullable="false" />
+          <Property Name="BalanceAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_MB_Member" FromRole="MemberBalance" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="AGOddsType">
+          <Key>
+            <PropertyRef Name="OddsTypeID" />
+          </Key>
+          <Property Name="OddsTypeID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OddsTypeCode" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="Define" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorAGModel.fk_OddsType" FromRole="OddsType" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="TransferID" />
+          </Key>
+          <Property Name="TransferID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ReferenceID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransferCredit" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="Flag" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransferType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_TC_Member" FromRole="Transfer" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="TransferRecord">
+          <Key>
+            <PropertyRef Name="RecordID" />
+          </Key>
+          <Property Name="RecordID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AgentCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransferID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TradeNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PlatformID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PlatformType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TransferType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TransferAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="PreviousAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CurrentAmount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ExchangeRate" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="IP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Flag" Type="Int32" />
+          <Property Name="CreationTime" Type="DateTime" Precision="3" />
+          <Property Name="GameCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int64" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="FileID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Version" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="BetFile" Relationship="VendorAGModel.fk_TR_BetFile" FromRole="TransferRecord" ToRole="BetFile" />
+          <NavigationProperty Name="Currency" Relationship="VendorAGModel.fk_TR_Currency" FromRole="TransferRecord" ToRole="Currency" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_TR_Member" FromRole="TransferRecord" ToRole="Member" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <Association Name="fk_BR_BetFile">
+          <End Type="VendorAGModel.BetFile" Role="BetFile" Multiplicity="1" />
+          <End Type="VendorAGModel.BetRecord" Role="BetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFile">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="BetRecord">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_BetFile">
+          <End Type="VendorAGModel.BetFile" Role="BetFile" Multiplicity="1" />
+          <End Type="VendorAGModel.EGamesBetRecord" Role="EGamesBetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFile">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecord">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GR_BetFile">
+          <End Type="VendorAGModel.BetFile" Role="BetFile" Multiplicity="1" />
+          <End Type="VendorAGModel.GameResult" Role="GameResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFile">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="GameResult">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_BetFile">
+          <End Type="VendorAGModel.BetFile" Role="BetFile" Multiplicity="1" />
+          <End Type="VendorAGModel.TransferRecord" Role="TransferRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetFile">
+              <PropertyRef Name="FileID" />
+            </Principal>
+            <Dependent Role="TransferRecord">
+              <PropertyRef Name="FileID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BR_Currency">
+          <End Type="VendorAGModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="VendorAGModel.BetRecord" Role="BetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="BetRecord">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BR_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorAGModel.BetRecord" Role="BetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Type="VendorAGModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_Currency">
+          <End Type="VendorAGModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="VendorAGModel.EGamesBetRecord" Role="EGamesBetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecord">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_Currency">
+          <End Type="VendorAGModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="VendorAGModel.TransferRecord" Role="TransferRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyID" />
+            </Principal>
+            <Dependent Role="TransferRecord">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_EBR_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorAGModel.EGamesBetRecord" Role="EGamesBetRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="EGamesBetRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_MB_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorAGModel.MemberBalance" Role="MemberBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MemberBalance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_OddsType">
+          <End Type="VendorAGModel.AGOddsType" Role="OddsType" Multiplicity="1" />
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OddsType">
+              <PropertyRef Name="OddsTypeID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="OddsTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TC_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorAGModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_TR_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorAGModel.TransferRecord" Role="TransferRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferRecord">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="SiteMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="AccountID" />
+          </Key>
+          <Property Name="AccountID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CAgent" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Domain" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Port" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="DESKey" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MD5Key" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="LocalFTPDirectoryUrl" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="FTPUrl" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DepositNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WithdrawalNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FTPUserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FTPPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorAGModel.fk_Account" FromRole="Account" ToRole="Member" />
+          <Property Name="Dm" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="fk_Account">
+          <End Type="VendorAGModel.Account" Role="Account" Multiplicity="1" />
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="AccountID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AGAPI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterInput" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AGAPILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Method" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MsgSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MsgReceived" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int64" />
+          <Property Name="ErrorID" Type="Int64" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Error" Relationship="VendorAGModel.fk_A_Error" FromRole="APILog" ToRole="Error" />
+          <NavigationProperty Name="Member" Relationship="VendorAGModel.fk_A_Member" FromRole="APILog" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="AGCustomGameList">
+          <Key>
+            <PropertyRef Name="GameListID" />
+            <PropertyRef Name="CustomGameTypeID" />
+          </Key>
+          <Property Name="GameListID" Type="Int64" Nullable="false" />
+          <Property Name="CustomGameTypeID" Type="Int64" Nullable="false" />
+          <Property Name="Sequence" Type="Int32" />
+          <NavigationProperty Name="CustomGameType" Relationship="VendorAGModel.fk_CGL_CGameType" FromRole="CustomGameList" ToRole="CustomGameType" />
+          <NavigationProperty Name="GameList" Relationship="VendorAGModel.fk_CGL_GameList" FromRole="CustomGameList" ToRole="GameList" />
+        </EntityType>
+        <EntityType Name="AGCustomGameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomGameLists" Relationship="VendorAGModel.fk_CGL_CGameType" FromRole="CustomGameType" ToRole="CustomGameList" />
+        </EntityType>
+        <EntityType Name="AGError">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APILogs" Relationship="VendorAGModel.fk_A_Error" FromRole="Error" ToRole="APILog" />
+        </EntityType>
+        <EntityType Name="AGGameList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IndividualCode" Type="Int32" Nullable="false" />
+          <Property Name="IndependentCode" Type="Int32" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="XMLGameType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Remarks" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GameTypeID" Type="Int64" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="IsReleased" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomGameLists" Relationship="VendorAGModel.fk_CGL_GameList" FromRole="GameList" ToRole="CustomGameList" />
+          <NavigationProperty Name="GameType" Relationship="VendorAGModel.fk_GameType" FromRole="GameList" ToRole="GameType" />
+          <Property Name="InclMobileWeb" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="AGGameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GameLists" Relationship="VendorAGModel.fk_GameType" FromRole="GameType" ToRole="GameList" />
+        </EntityType>
+        <Association Name="fk_A_Error">
+          <End Type="VendorAGModel.AGError" Role="Error" Multiplicity="0..1" />
+          <End Type="VendorAGModel.AGAPILog" Role="APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_A_Member">
+          <End Type="VendorAGModel.Member" Role="Member" Multiplicity="0..1" />
+          <End Type="VendorAGModel.AGAPILog" Role="APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_CGameType">
+          <End Type="VendorAGModel.AGCustomGameType" Role="CustomGameType" Multiplicity="1" />
+          <End Type="VendorAGModel.AGCustomGameList" Role="CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomGameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="CustomGameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_GameList">
+          <End Type="VendorAGModel.AGGameList" Role="GameList" Multiplicity="1" />
+          <End Type="VendorAGModel.AGCustomGameList" Role="CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="GameListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GameType">
+          <End Type="VendorAGModel.AGGameType" Role="GameType" Multiplicity="0..1" />
+          <End Type="VendorAGModel.AGGameList" Role="GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VendorAGModelStoreContainer" CdmEntityContainer="VendorAGDataContext">
+          <EntitySetMapping Name="BetFiles">
+            <EntityTypeMapping TypeName="VendorAGModel.BetFile">
+              <MappingFragment StoreEntitySet="BetFiles">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="LastRowNo" ColumnName="LastRowNo" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetRecords">
+            <EntityTypeMapping TypeName="VendorAGModel.BetRecord">
+              <MappingFragment StoreEntitySet="BetRecords">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="DeviceType" ColumnName="DeviceType" />
+                <ScalarProperty Name="BeforeCredit" ColumnName="BeforeCredit" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="Round" ColumnName="Round" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="StringEx" ColumnName="StringEx" />
+                <ScalarProperty Name="PlatformType" ColumnName="PlatformType" />
+                <ScalarProperty Name="PlatformID" ColumnName="PlatformID" />
+                <ScalarProperty Name="RecalcuTime" ColumnName="RecalcuTime" />
+                <ScalarProperty Name="LoginIP" ColumnName="LoginIP" />
+                <ScalarProperty Name="TableCode" ColumnName="TableCode" />
+                <ScalarProperty Name="PlayType" ColumnName="PlayType" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="ValidBetAmount" ColumnName="ValidBetAmount" />
+                <ScalarProperty Name="BetAmount" ColumnName="BetAmount" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="BetTime" ColumnName="BetTime" />
+                <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+                <ScalarProperty Name="GameCode" ColumnName="GameCode" />
+                <ScalarProperty Name="AgentCode" ColumnName="AgentCode" />
+                <ScalarProperty Name="BillNo" ColumnName="BillNo" />
+                <ScalarProperty Name="RecordID" ColumnName="RecordID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Currencies">
+            <EntityTypeMapping TypeName="VendorAGModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="CurrencyName" ColumnName="CurrencyName" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EGamesBetRecords">
+            <EntityTypeMapping TypeName="VendorAGModel.EGamesBetRecord">
+              <MappingFragment StoreEntitySet="EGamesBetRecords">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="NetAmountBonus" ColumnName="NetAmountBonus" />
+                <ScalarProperty Name="NetAmountBase" ColumnName="NetAmountBase" />
+                <ScalarProperty Name="BetAmountBonus" ColumnName="BetAmountBonus" />
+                <ScalarProperty Name="BetAmountBase" ColumnName="BetAmountBase" />
+                <ScalarProperty Name="DeviceType" ColumnName="DeviceType" />
+                <ScalarProperty Name="BeforeCredit" ColumnName="BeforeCredit" />
+                <ScalarProperty Name="MainBillNo" ColumnName="MainBillNo" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="SlotType" ColumnName="SlotType" />
+                <ScalarProperty Name="Round" ColumnName="Round" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="PlatformType" ColumnName="PlatformType" />
+                <ScalarProperty Name="RecalcuTime" ColumnName="RecalcuTime" />
+                <ScalarProperty Name="LoginIP" ColumnName="LoginIP" />
+                <ScalarProperty Name="TableCode" ColumnName="TableCode" />
+                <ScalarProperty Name="PlayType" ColumnName="PlayType" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="ValidBetAmount" ColumnName="ValidBetAmount" />
+                <ScalarProperty Name="BetAmount" ColumnName="BetAmount" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="BetTime" ColumnName="BetTime" />
+                <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+                <ScalarProperty Name="GameCode" ColumnName="GameCode" />
+                <ScalarProperty Name="AgentCode" ColumnName="AgentCode" />
+                <ScalarProperty Name="BillNo" ColumnName="BillNo" />
+                <ScalarProperty Name="RecordID" ColumnName="RecordID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameResults">
+            <EntityTypeMapping TypeName="VendorAGModel.GameResult">
+              <MappingFragment StoreEntitySet="GameResult">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+                <ScalarProperty Name="PlattformType" ColumnName="PlattformType" />
+                <ScalarProperty Name="VID" ColumnName="VID" />
+                <ScalarProperty Name="CardList" ColumnName="CardList" />
+                <ScalarProperty Name="TigerPoint" ColumnName="TigerPoint" />
+                <ScalarProperty Name="DragonPoint" ColumnName="DragonPoint" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="Pair" ColumnName="Pair" />
+                <ScalarProperty Name="CardNum" ColumnName="CardNum" />
+                <ScalarProperty Name="PlayerPoint" ColumnName="PlayerPoint" />
+                <ScalarProperty Name="BankerPoint" ColumnName="BankerPoint" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="ShoeCode" ColumnName="ShoeCode" />
+                <ScalarProperty Name="Dealer" ColumnName="Dealer" />
+                <ScalarProperty Name="CloseTime" ColumnName="CloseTime" />
+                <ScalarProperty Name="BeginTime" ColumnName="BeginTime" />
+                <ScalarProperty Name="TableCode" ColumnName="TableCode" />
+                <ScalarProperty Name="GmCode" ColumnName="GmCode" />
+                <ScalarProperty Name="ResultID" ColumnName="ResultID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Languages">
+            <EntityTypeMapping TypeName="VendorAGModel.Language">
+              <MappingFragment StoreEntitySet="Language">
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="LanguageName" ColumnName="LanguageName" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Members">
+            <EntityTypeMapping TypeName="VendorAGModel.Member">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+                <ScalarProperty Name="OddsTypeID" ColumnName="OddsTypeID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="RefMemID" ColumnName="RefMemID" />
+                <ScalarProperty Name="VendorMemberID" ColumnName="VendorMemberID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MemberBalances">
+            <EntityTypeMapping TypeName="VendorAGModel.MemberBalance">
+              <MappingFragment StoreEntitySet="MemberBalance">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="BalanceAmount" ColumnName="BalanceAmount" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
+                <ScalarProperty Name="BalanceID" ColumnName="BalanceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGOddsTypes">
+            <EntityTypeMapping TypeName="VendorAGModel.AGOddsType">
+              <MappingFragment StoreEntitySet="OddsType">
+                <ScalarProperty Name="Define" ColumnName="Define" />
+                <ScalarProperty Name="OddsTypeCode" ColumnName="OddsTypeCode" />
+                <ScalarProperty Name="OddsTypeID" ColumnName="OddsTypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Transfers">
+            <EntityTypeMapping TypeName="VendorAGModel.Transfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="TransferType" ColumnName="TransferType" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="TransferCredit" ColumnName="TransferCredit" />
+                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
+                <ScalarProperty Name="TransferID" ColumnName="TransferID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferRecords">
+            <EntityTypeMapping TypeName="VendorAGModel.TransferRecord">
+              <MappingFragment StoreEntitySet="TransferRecords">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="FileID" ColumnName="FileID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="GameCode" ColumnName="GameCode" />
+                <ScalarProperty Name="CreationTime" ColumnName="CreationTime" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="ExchangeRate" ColumnName="ExchangeRate" />
+                <ScalarProperty Name="CurrentAmount" ColumnName="CurrentAmount" />
+                <ScalarProperty Name="PreviousAmount" ColumnName="PreviousAmount" />
+                <ScalarProperty Name="TransferAmount" ColumnName="TransferAmount" />
+                <ScalarProperty Name="TransferType" ColumnName="TransferType" />
+                <ScalarProperty Name="PlatformType" ColumnName="PlatformType" />
+                <ScalarProperty Name="PlatformID" ColumnName="PlatformID" />
+                <ScalarProperty Name="TradeNo" ColumnName="TradeNo" />
+                <ScalarProperty Name="TransferID" ColumnName="TransferID" />
+                <ScalarProperty Name="AgentCode" ColumnName="AgentCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RecordID" ColumnName="RecordID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SiteMappings">
+            <EntityTypeMapping TypeName="VendorAGModel.SiteMapping">
+              <MappingFragment StoreEntitySet="SiteMapping">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="VendorAGModel.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="Dm" ColumnName="Dm" />
+                <ScalarProperty Name="FTPPassword" ColumnName="FTPPassword" />
+                <ScalarProperty Name="FTPUserName" ColumnName="FTPUserName" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="SID" ColumnName="SID" />
+                <ScalarProperty Name="WithdrawalNo" ColumnName="WithdrawalNo" />
+                <ScalarProperty Name="DepositNo" ColumnName="DepositNo" />
+                <ScalarProperty Name="FTPUrl" ColumnName="FTPUrl" />
+                <ScalarProperty Name="LocalFTPDirectoryUrl" ColumnName="LocalFTPDirectoryUrl" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="MD5Key" ColumnName="MD5Key" />
+                <ScalarProperty Name="DESKey" ColumnName="DESKey" />
+                <ScalarProperty Name="Port" ColumnName="Port" />
+                <ScalarProperty Name="Domain" ColumnName="Domain" />
+                <ScalarProperty Name="CAgent" ColumnName="CAgent" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGAPIs">
+            <EntityTypeMapping TypeName="VendorAGModel.AGAPI">
+              <MappingFragment StoreEntitySet="API">
+                <ScalarProperty Name="RegisterInput" ColumnName="RegisterInput" />
+                <ScalarProperty Name="RegisterURL" ColumnName="RegisterURL" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGAPILogs">
+            <EntityTypeMapping TypeName="VendorAGModel.AGAPILog">
+              <MappingFragment StoreEntitySet="APILog">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="MsgReceived" ColumnName="MsgReceived" />
+                <ScalarProperty Name="MsgSent" ColumnName="MsgSent" />
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGCustomGameLists">
+            <EntityTypeMapping TypeName="VendorAGModel.AGCustomGameList">
+              <MappingFragment StoreEntitySet="CustomGameList">
+                <ScalarProperty Name="Sequence" ColumnName="Sequence" />
+                <ScalarProperty Name="CustomGameTypeID" ColumnName="CustomGameTypeID" />
+                <ScalarProperty Name="GameListID" ColumnName="GameListID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGCustomGameTypes">
+            <EntityTypeMapping TypeName="VendorAGModel.AGCustomGameType">
+              <MappingFragment StoreEntitySet="CustomGameType">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGErrors">
+            <EntityTypeMapping TypeName="VendorAGModel.AGError">
+              <MappingFragment StoreEntitySet="Error">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGGameLists">
+            <EntityTypeMapping TypeName="VendorAGModel.AGGameList">
+              <MappingFragment StoreEntitySet="GameList">
+                <ScalarProperty Name="InclMobileWeb" ColumnName="InclMobileWeb" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsReleased" ColumnName="IsReleased" />
+                <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="GameTypeID" ColumnName="GameTypeID" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="XMLGameType" ColumnName="XMLGameType" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="IndependentCode" ColumnName="IndependentCode" />
+                <ScalarProperty Name="IndividualCode" ColumnName="IndividualCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AGGameTypes">
+            <EntityTypeMapping TypeName="VendorAGModel.AGGameType">
+              <MappingFragment StoreEntitySet="GameType">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="DefaultDatabaseSchema" Value="ag" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

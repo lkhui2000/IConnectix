@@ -1,0 +1,82 @@
+﻿
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.ComponentModel.DataAnnotations;
+using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
+
+using IConnectix.CommonLibrary.Extensions;
+using IConnectix.CommonLibrary.DynamicData.DataAnnotations;
+using System.Web;
+using System.Linq;
+
+namespace DataModels.VendorIMKENOModel
+{
+
+    
+    
+    [ExportMetaModel(typeof(DbContext), ModelName = "VendorIMKENO")]
+    public partial class VendorIMKENODataContext : DbContext
+    {
+
+        partial void OnSavingChanges(bool validate)
+        {
+            var changeSets = this.ChangeTracker.Entries();
+
+            if (changeSets == null) return;
+
+            changeSets.ToList().ForEach(x =>
+            {
+                if (validate)
+                    Validate(x);
+                AuditableUpdate(x);
+            });
+        }
+
+        private void Validate(DbEntityEntry entry)
+        {
+            if (entry.State.NotIn(EntityState.Added, EntityState.Modified)) return;
+
+            object entity = entry.Entity;
+
+            this.Configuration.ValidateOnSaveEnabled = false;
+
+            var results = new List<ValidationResult>();
+
+            var context = new ValidationContext(entity, null, null);
+
+            if (!Validator.TryValidateObject(entity, context, results, true))
+                ThrowValidationException(entity, results);
+        }
+
+        protected static void ThrowValidationException(object entity, IEnumerable<ValidationResult> results)
+        {
+            var exceptions = new List<ValidationException>();
+            foreach (ValidationResult result in results)
+                exceptions.Add(new ValidationException(result, null, entity));
+            throw new AggregateException(exceptions);
+        }
+
+        protected void AuditableUpdate(DbEntityEntry e)
+        {
+            var userName = HttpContext.Current.User.Identity.Name;
+            var now = DateTime.UtcNow;
+
+            var a = e.Entity as IAuditable;
+            if (a == null) return;
+
+            if (e.State == System.Data.Entity.EntityState.Added)
+            {
+                a.CreatedDate = now;
+                a.CreatedBy = userName;
+            }
+
+            a.UpdatedBy = userName;
+            a.UpdatedDate = now;
+        }
+
+	}
+}

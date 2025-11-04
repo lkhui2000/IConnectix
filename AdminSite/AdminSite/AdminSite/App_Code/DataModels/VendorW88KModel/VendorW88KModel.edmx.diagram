@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1af42941fff34cd08f0a2fa360b4ed96" Name="Diagram1" ZoomLevel="88">
+        <EntityTypeShape EntityType="VendorW88KModel.W88KAPI" Width="1.5" PointX="9.125" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KAPILog" Width="1.5" PointX="12.25" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KBalance" Width="1.5" PointX="9.125" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KCurrency" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KError" Width="1.5" PointX="9.125" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KLanguage" Width="1.5" PointX="3.375" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KMember" Width="1.5" PointX="6.125" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KTransfer" Width="1.5" PointX="12.25" PointY="4.5" IsExpanded="true" />
+        <AssociationConnector Association="VendorW88KModel.fk_API" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_A_Error" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_A_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_B_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_B_Error" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_B_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_T_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_Error" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_T_Error" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_Language" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorW88KModel.fk_T_Member" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KBetHistory" Width="1.5" PointX="3.375" PointY="3.75" />
+        <AssociationConnector Association="VendorW88KModel.fk_BH_Currency" />
+        <AssociationConnector Association="VendorW88KModel.fk_BH_Member" />
+        <EntityTypeShape EntityType="VendorW88KModel.W88KAccount" Width="1.5" PointX="0.75" PointY="0.5" />
+        <AssociationConnector Association="VendorW88KModel.fk_Account" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

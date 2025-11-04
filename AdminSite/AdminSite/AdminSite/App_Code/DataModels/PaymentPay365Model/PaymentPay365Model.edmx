@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PaymentProvidersDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MerchantCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SecurityCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SubmitURL" Type="nvarchar" MaxLength="300" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="AccountBankCurrency">
+          <Key>
+            <PropertyRef Name="AccountName" />
+            <PropertyRef Name="BankCode" />
+            <PropertyRef Name="CurrencyCode" />
+          </Key>
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="EncryptedSign" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="BackReturnURL" Type="nvarchar" MaxLength="300" />
+          <Property Name="FrontReturnURL" Type="nvarchar" MaxLength="300" />
+          <Property Name="UID" Type="uniqueidentifier" />
+          <Property Name="Languague" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="DetailSubmit" Type="nvarchar(max)" />
+          <Property Name="ResponseParam" Type="nvarchar(max)" />
+          <Property Name="StatusCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="StatusDesc" Type="nvarchar" MaxLength="50" />
+          <Property Name="ClientIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TransferLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransferID" Type="int" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="EncryptedSign" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="BackReturnURL" Type="nvarchar" MaxLength="300" />
+          <Property Name="FrontReturnURL" Type="nvarchar" MaxLength="300" />
+          <Property Name="UID" Type="uniqueidentifier" />
+          <Property Name="Languague" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="DetailSubmit" Type="nvarchar(max)" />
+          <Property Name="ResponseParam" Type="nvarchar(max)" />
+          <Property Name="StatusCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="StatusDesc" Type="nvarchar" MaxLength="50" />
+          <Property Name="ClientIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_AccountBankCurrency_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="AccountBankCurrency" Type="Self.AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transaction_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transaction_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transaction_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="StatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TransferLog_Transfer">
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="0..1" />
+          <End Role="TransferLog" Type="Self.TransferLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transfer">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferLog">
+              <PropertyRef Name="TransferID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PaymentProvidersDBModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="AccountBankCurrency" EntityType="Self.AccountBankCurrency" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="Bank" EntityType="Self.Bank" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="Status" EntityType="Self.Status" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="p365" store:Type="Tables" />
+          <EntitySet Name="TransferLog" EntityType="Self.TransferLog" Schema="p365" store:Type="Tables" />
+          <AssociationSet Name="FK_AccountBankCurrency_Account" Association="Self.FK_AccountBankCurrency_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Bank" Association="Self.FK_AccountBankCurrency_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Currency" Association="Self.FK_AccountBankCurrency_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transaction_Account" Association="Self.FK_Transaction_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transaction_Bank" Association="Self.FK_Transaction_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transaction_Currency" Association="Self.FK_Transaction_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Status" Association="Self.FK_Transfer_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TransferLog_Transfer" Association="Self.FK_TransferLog_Transfer">
+            <End Role="Transfer" EntitySet="Transfer" />
+            <End Role="TransferLog" EntitySet="TransferLog" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PaymentProvidersDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="PaymentPay365DataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Status" EntityType="PaymentProvidersDBModel.Status" />
+          <EntitySet Name="Transfers" EntityType="PaymentProvidersDBModel.Transfer" />
+          <AssociationSet Name="FK_Transfer_Status" Association="PaymentProvidersDBModel.FK_Transfer_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <EntitySet Name="TransferLogs" EntityType="PaymentProvidersDBModel.TransferLog" />
+          <AssociationSet Name="FK_TransferLog_Transfer" Association="PaymentProvidersDBModel.FK_TransferLog_Transfer">
+            <End Role="Transfer" EntitySet="Transfers" />
+            <End Role="TransferLog" EntitySet="TransferLogs" />
+          </AssociationSet>
+          <EntitySet Name="Accounts" EntityType="PaymentProvidersDBModel.Account" />
+          <EntitySet Name="Banks" EntityType="PaymentProvidersDBModel.Bank" />
+          <EntitySet Name="Currencies" EntityType="PaymentProvidersDBModel.Currency" />
+          <AssociationSet Name="FK_Transaction_Account" Association="PaymentProvidersDBModel.FK_Transaction_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transaction_Bank" Association="PaymentProvidersDBModel.FK_Transaction_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transaction_Currency" Association="PaymentProvidersDBModel.FK_Transaction_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <EntitySet Name="AccountBankCurrencies" EntityType="PaymentProvidersDBModel.AccountBankCurrency" />
+          <AssociationSet Name="FK_AccountBankCurrency_Account" Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Bank" Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccountBankCurrency_Currency" Association="PaymentProvidersDBModel.FK_AccountBankCurrency_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="AccountBankCurrency" EntitySet="AccountBankCurrencies" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="PaymentProvidersDBModel.FK_Transfer_Status" FromRole="Status" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EncryptedSign" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="BackReturnURL" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="FrontReturnURL" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="UID" Type="Guid" />
+          <Property Name="Languague" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DetailSubmit" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseParam" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="StatusCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StatusDesc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ClientIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Status" Relationship="PaymentProvidersDBModel.FK_Transfer_Status" FromRole="Transfer" ToRole="Status" />
+          <NavigationProperty Name="TransferLogs" Relationship="PaymentProvidersDBModel.FK_TransferLog_Transfer" FromRole="Transfer" ToRole="TransferLog" />
+          <NavigationProperty Name="Account" Relationship="PaymentProvidersDBModel.FK_Transaction_Account" FromRole="Transfer" ToRole="Account" />
+          <NavigationProperty Name="Bank" Relationship="PaymentProvidersDBModel.FK_Transaction_Bank" FromRole="Transfer" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="PaymentProvidersDBModel.FK_Transaction_Currency" FromRole="Transfer" ToRole="Currency" />
+        </EntityType>
+        <Association Name="FK_Transfer_Status">
+          <End Type="PaymentProvidersDBModel.Status" Role="Status" Multiplicity="0..1" />
+          <End Type="PaymentProvidersDBModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="StatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TransferLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransferID" Type="Int32" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EncryptedSign" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="BackReturnURL" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="FrontReturnURL" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="UID" Type="Guid" />
+          <Property Name="Languague" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DetailSubmit" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseParam" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="StatusCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StatusDesc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ClientIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfer" Relationship="PaymentProvidersDBModel.FK_TransferLog_Transfer" FromRole="TransferLog" ToRole="Transfer" />
+        </EntityType>
+        <Association Name="FK_TransferLog_Transfer">
+          <End Type="PaymentProvidersDBModel.Transfer" Role="Transfer" Multiplicity="0..1" />
+          <End Type="PaymentProvidersDBModel.TransferLog" Role="TransferLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transfer">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferLog">
+              <PropertyRef Name="TransferID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchantCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SubmitURL" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Transfers" Relationship="PaymentProvidersDBModel.FK_Transaction_Account" FromRole="Account" ToRole="Transfer" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Account" FromRole="Account" ToRole="AccountBankCurrency" />
+        </EntityType>
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="PaymentProvidersDBModel.FK_Transaction_Bank" FromRole="Bank" ToRole="Transfer" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Bank" FromRole="Bank" ToRole="AccountBankCurrency" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="PaymentProvidersDBModel.FK_Transaction_Currency" FromRole="Currency" ToRole="Transfer" />
+          <NavigationProperty Name="AccountBankCurrencies" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Currency" FromRole="Currency" ToRole="AccountBankCurrency" />
+        </EntityType>
+        <Association Name="FK_Transaction_Account">
+          <End Type="PaymentProvidersDBModel.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="PaymentProvidersDBModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transaction_Bank">
+          <End Type="PaymentProvidersDBModel.Bank" Role="Bank" Multiplicity="0..1" />
+          <End Type="PaymentProvidersDBModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transaction_Currency">
+          <End Type="PaymentProvidersDBModel.Currency" Role="Currency" Multiplicity="0..1" />
+          <End Type="PaymentProvidersDBModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AccountBankCurrency">
+          <Key>
+            <PropertyRef Name="AccountName" />
+            <PropertyRef Name="BankCode" />
+            <PropertyRef Name="CurrencyCode" />
+          </Key>
+          <Property Name="AccountName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Account" FromRole="AccountBankCurrency" ToRole="Account" />
+          <NavigationProperty Name="Bank" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Bank" FromRole="AccountBankCurrency" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="PaymentProvidersDBModel.FK_AccountBankCurrency_Currency" FromRole="AccountBankCurrency" ToRole="Currency" />
+        </EntityType>
+        <Association Name="FK_AccountBankCurrency_Account">
+          <End Type="PaymentProvidersDBModel.Account" Role="Account" Multiplicity="1" />
+          <End Type="PaymentProvidersDBModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Bank">
+          <End Type="PaymentProvidersDBModel.Bank" Role="Bank" Multiplicity="1" />
+          <End Type="PaymentProvidersDBModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccountBankCurrency_Currency">
+          <End Type="PaymentProvidersDBModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="PaymentProvidersDBModel.AccountBankCurrency" Role="AccountBankCurrency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="AccountBankCurrency">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PaymentProvidersDBModelStoreContainer" CdmEntityContainer="PaymentPay365DataContext">
+          <EntitySetMapping Name="Status">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.Status">
+              <MappingFragment StoreEntitySet="Status">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Transfers">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.Transfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ClientIP" ColumnName="ClientIP" />
+                <ScalarProperty Name="StatusDesc" ColumnName="StatusDesc" />
+                <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+                <ScalarProperty Name="ResponseParam" ColumnName="ResponseParam" />
+                <ScalarProperty Name="DetailSubmit" ColumnName="DetailSubmit" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="Languague" ColumnName="Languague" />
+                <ScalarProperty Name="UID" ColumnName="UID" />
+                <ScalarProperty Name="FrontReturnURL" ColumnName="FrontReturnURL" />
+                <ScalarProperty Name="BackReturnURL" ColumnName="BackReturnURL" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="EncryptedSign" ColumnName="EncryptedSign" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferLogs">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.TransferLog">
+              <MappingFragment StoreEntitySet="TransferLog">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ClientIP" ColumnName="ClientIP" />
+                <ScalarProperty Name="StatusDesc" ColumnName="StatusDesc" />
+                <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+                <ScalarProperty Name="ResponseParam" ColumnName="ResponseParam" />
+                <ScalarProperty Name="DetailSubmit" ColumnName="DetailSubmit" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="Languague" ColumnName="Languague" />
+                <ScalarProperty Name="UID" ColumnName="UID" />
+                <ScalarProperty Name="FrontReturnURL" ColumnName="FrontReturnURL" />
+                <ScalarProperty Name="BackReturnURL" ColumnName="BackReturnURL" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="EncryptedSign" ColumnName="EncryptedSign" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="TransferID" ColumnName="TransferID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="SubmitURL" ColumnName="SubmitURL" />
+                <ScalarProperty Name="SecurityCode" ColumnName="SecurityCode" />
+                <ScalarProperty Name="MerchantCode" ColumnName="MerchantCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Banks">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.Bank">
+              <MappingFragment StoreEntitySet="Bank">
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Currencies">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountBankCurrencies">
+            <EntityTypeMapping TypeName="PaymentProvidersDBModel.AccountBankCurrency">
+              <MappingFragment StoreEntitySet="AccountBankCurrency">
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,170 @@
+﻿@model IConnectix.GameCenter.DataModels.Payment
+
+@{
+    ViewBag.Title = "FrontCallBack";
+}
+
+<h2>FrontCallBack</h2>
+
+<div>
+    <h4>Payment</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.SiteName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SiteName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PaymentAccountID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PaymentAccountID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MemberID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MemberID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Amount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Amount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BankCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BankCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CurrencyCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CurrencyCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PaymentTypeCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PaymentTypeCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PaymentStatusCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PaymentStatusCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Fee)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Fee)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ReturnURLFront)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ReturnURLFront)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ReturnURLBack)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ReturnURLBack)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MemberBankAccountID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MemberBankAccountID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TransactionDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TransactionDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ClientIP)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClientIP)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CreatedBy)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UpdatedDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UpdatedDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UpdatedBy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UpdatedBy)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

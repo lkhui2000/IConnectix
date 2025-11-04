@@ -1,0 +1,44 @@
+﻿@model LoginViewModel
+
+@using LocalResourse = SuperKingdom.Views.Account.Resources.Login_cshtml;
+
+@{
+    ViewBag.Title = "";
+}
+
+<section id="loginForm">
+    @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form", id = "loginform" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <ul class="nav navbar-nav navbar-right">
+            <li>
+                @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", placeholder = LocalResourse.placeholder_UserName })
+            </li>
+            <li>
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = LocalResourse.placeholder_Password })
+            </li>
+            <li>
+                <input id="btnSubmit" type="submit" value='@LocalResourse.lbl_Title_Login' class="btn btn-default btn-block btnLogin"/>
+            </li>
+        </ul>
+    }
+</section>
+
+<script type="text/javascript">
+    $("#btnSubmit").click(function (e) {
+        e.preventDefault();
+        if ($("#loginform").valid()) {
+            $('#loginform')[0].submit();
+        }
+        else {
+            bootStrapSmallModal("@LocalResourse.popUpErrorMessage_Title_LoginFail", "@LocalResourse.popUpErrorMessage_Content_RequiredField", null);
+        }
+    });
+
+    $(document).ready(function () {
+        if ("@TempData["LoginErrorModel"]" != "") {
+            bootStrapSmallModal("@LocalResourse.popUpErrorMessage_Title_LoginFail", "@TempData["LoginErrorModel"]", null);
+        }
+    });
+</script>

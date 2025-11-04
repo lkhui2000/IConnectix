@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b3a382dd42ff4ed5af80802fd9f81921" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="VendorBMModel.BMAccount" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMAPILog" Width="1.5" PointX="5.25" PointY="21.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMBalance" Width="1.5" PointX="5.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMBetHistory_Lottery" Width="1.5" PointX="5.25" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMBetLotteryResult" Width="1.5" PointX="10" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMBetResult" Width="1.5" PointX="3" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMCurrency" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMError_List" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMGameProvider" Width="1.5" PointX="3" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMGameProviderDomainPrefix" Width="1.5" PointX="5.25" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMLogReturnException" Width="1.5" PointX="5.25" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMMember" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMProductLottery" Width="1.5" PointX="7.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMTransfer" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMModel.BMTransferType" Width="1.5" PointX="6" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="VendorBMModel.FK_GameProvider_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Member_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_APILog_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Balance_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Balance_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_BetHistory_Lottery_BetResult" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_BetHistory_Lottery_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_BetHistory_Lottery_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_BetHistory_Lottery_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_BetLotteryResult_ProductLottery" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_ExceptionLog_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Transfer_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_GameProviderDomainPrefix_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Transfer_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMModel.FK_Transfer_TransferType" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

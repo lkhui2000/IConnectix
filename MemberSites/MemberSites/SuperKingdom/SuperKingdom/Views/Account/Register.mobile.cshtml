@@ -1,0 +1,195 @@
+﻿@model SuperKingdom.Models.RegisterViewModel
+
+@using SuperKingdom.Classes
+@using LocalResourse = SuperKingdom.Views.Account.Resources.Register_cshtml;
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_Title_Register;
+}
+
+<div class="pageSubTitle">
+    <div>
+        <img src="../../Image/GeneralImage/brandLogo.png" alt="" />
+    </div>
+    <div>@LocalResourse.lbl_Title_Register</div>
+</div>
+<div id="MRegisterContainer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="registerForm">
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                    {
+                    @Html.AntiForgeryToken()
+                    <div id="registrationForm" class="container-fluid">
+                        <div class="row">
+
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.FullName, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.FullName, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.FullName, null, new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    <div>
+                                        @LocalResourse.lbl_FullnameReminder
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.UserName, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.UserName, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.UserName, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.Email, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.Email, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.Email, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.Password, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.PasswordFor(m => m.Password, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.Password, null, new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    <div>
+                                        @LocalResourse.lbl_PwdRequirement
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.ConfirmPassword, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.ConfirmPassword, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.ContactNumber, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.ContactNumber, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.ContactNumber, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.RequiredLabelFor(m => m.Currencies, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.DropDownListFor(m => m.Currencies, (IEnumerable<SelectListItem>)ViewBag.Currencies, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.Currencies, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.LabelFor(m => m.WechatID, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.WechatID, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.WechatID, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.LabelFor(m => m.AffiliateCode, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @if (string.IsNullOrEmpty(Model.AffiliateCode))
+                                        {
+                                            @Html.TextBoxFor(m => m.AffiliateCode, new { @class = "", id = "AffiliatePromoCode", onchange = "promoCodeDetected(this)" })
+                                            @Html.HiddenFor(m => m.AffiliateCode, new { @Value = Model.AffiliateCode ?? "" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(m => m.AffiliateCode, new { @class = "", @readonly = "readonly", Value = Model.AffiliateCode.ToString() ?? "" })
+                                            @Html.HiddenFor(m => m.AffiliateCode, new { @Value = Model.AffiliateCode.ToString() ?? "" })
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.AffiliateCode, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                @Html.LabelFor(m => m.Promocode, new { @class = "col-md-2" })
+                                <div class="col-md-10">
+                                    <div>
+                                        @Html.TextBoxFor(m => m.Promocode, new { @class = "" })
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-2">
+                                    @Html.ValidationMessageFor(model => model.Promocode, null, new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                <div class="col-md-2">
+                                    &nbsp;
+                                </div>
+                                <div class="col-md-10">
+                                    <input type="submit" class="btn btn-default btn-MSubmit" value="@LocalResourse.btn_Register" data-action="submit"/>
+                                </div>
+                            </div>
+                            <div class="mRegistrationItem">
+                                <div class="col-md-2">
+                                    &nbsp;
+                                </div>
+                                <div class="col-md-10">
+                                    @Html.Raw(LocalResourse.lbl_TAndC)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    }
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ('@Session["AffSiteCode"]' == '') {
+            if (window.localStorage.getItem('affCode') != null) {
+                $("#AffiliatePromoCode").val(window.localStorage.getItem('affCode'));
+                $("#AffiliatePromoCode").attr('disabled', true);
+                $("#AffiliateCode").attr('value', window.localStorage.getItem('affCode'));
+            }
+        }
+        if ('@TempData["UpdateResult"]' != "") {
+            bootStrapSmallModal("申请结果", ("@TempData["UpdateResult"]").replace(/&lt;\/br&gt;/g, '</br>'), null);
+        }
+    });
+    function promoCodeDetected(obj) {
+        $("#AffiliateCode").attr('value', obj.value);
+    }
+</script>

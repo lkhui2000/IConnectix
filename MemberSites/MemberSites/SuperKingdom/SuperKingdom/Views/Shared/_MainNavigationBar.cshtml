@@ -1,0 +1,106 @@
+﻿@using LocalResourse = SuperKingdom.Views.Shared.Resources._MainNavigationBar_cshtml;
+
+<div id="_MainNavigationBarContainer">
+    <div class="naviLeft">
+        <a href="/">
+            <img src="~/Image/GeneralImage/brandLogo.png">
+        </a>
+    </div>
+    @{string StylePaddingLogin = ""; }
+    @if (!Request.IsAuthenticated)
+    {
+        StylePaddingLogin = "padding-top:30px";
+    }
+    <div class="naviMiddleOut" style="@StylePaddingLogin">
+        <table>
+            <tr>
+                <td>
+                    <div class="naviMiddle">
+                        <div>
+                            <a class="subcontentlink" data-subcontent="sportsDataSubContent" href="/Home/Index">主页</a>
+                        </div>
+                        <div>
+                            <a class="subcontentlink" data-subcontent="sportsDataSubContent" href="/Product/SportBookLandingPage">@LocalResourse.nav_title_Sportbook</a>
+                            <ul role="menu">
+                                <li>
+                                    <a href="/Product/Sportbook?sbType=ibc">SB体育</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <a class="subcontentlink" data-subcontent="casinoDataSubContent" href="/Product/Casino">@LocalResourse.nav_title_Casino</a>
+                            @if (Request.IsAuthenticated)
+                            {
+                                <ul role="menu">
+                                    <li>
+                                        <a href="#" onclick="window.open('@AppSettings.Game_AG_URL' + '?type=0&mobileWeb=web', '', 'width=700,height=700,resizable=yes')">AG娱乐场</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onclick="window.open('@AppSettings.Game_W88_URL' + '?gameProvider=CASINO&playMode=real', '', 'width=700,height=700,resizable=yes') ">W88娱乐场</a>
+                                    </li>
+                                </ul>
+                            }
+                            else
+                            {
+                                <ul role="menu">
+                                    <li>
+                                        <a href="#" onclick="popupRequireLogin()">AG娱乐场</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" onclick="popupRequireLogin()">W88娱乐场</a>
+                                    </li>
+                                </ul>
+                            }
+                        </div>
+                        <div>
+                            <a class="subcontentlink" data-subcontent="slotDataSubContent" href="/Game">@LocalResourse.nav_title_Game</a>
+                            <ul role="menu">
+                                <li>
+                                    <a href="/Game/PT">PT老虎机</a>
+                                </li>
+                                <li>
+                                    <a href="/Game/AG">AG老虎机</a>
+                                </li>
+                                <li>
+                                    <a href="/Game/BS">BS老虎机</a>
+                                </li>
+                                <li>
+                                    <a href="/Game/AGS">AGS老虎机</a>
+                                </li>
+                                <li>
+                                    <a href="/Game/PNG">PNG老虎机</a>
+                                </li>
+                                <li>
+                                    <a onclick="popupComingSoon()">GP3D老虎机</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <a href="/Promotion"> @LocalResourse.nav_title_Promotion</a>
+                        </div>
+                        <div>
+                            @if (Request.IsAuthenticated)
+                            {
+                                <a href="javascript:void(0);" onclick="openWin();" class="btn btn-default btnRightNav blink_bg">@LocalResourse.nav_btn_Deposit</a>
+                            }
+                            else
+                            {
+                                <a href="/Account/Register" class="btn btn-default btnRightNav blink_bg">注册送礼</a>
+                            }
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="naviMiddle2">
+                        @if (Request.IsAuthenticated)
+                        {
+                            Html.RenderAction("MemberProgress", "Home");
+                        }
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

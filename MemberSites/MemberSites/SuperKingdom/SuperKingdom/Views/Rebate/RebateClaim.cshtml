@@ -1,0 +1,136 @@
+﻿@using SuperKingdom.Classes;
+
+@using LocalResourse = SuperKingdom.Views.Rebate.Resources;
+
+@{
+    ViewBag.Title = LocalResourse.RebateResource.lbl_Rebate;
+}
+<div id="MemberRebateClaimContainer">
+    <div class="container-fluid">
+        <div class="row">
+            <table class="PageHeaderTitleTable">
+                <tr>
+                    <td>
+                        <h3><i class="fa fa-calculator"></i>&nbsp;@ViewBag.Title</h3>
+                    </td>
+                    <td>
+                        @Html.Partial("_LiveChat")
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="row">
+            <div id="divMemberRebateClaim" class="container-fluid">
+                <div class="row">
+                    <br />
+                    <div class="col-sm-4 col-md-4 col-lg-4">
+                        @{ Html.RenderAction("List", "Balance"); }
+                    </div>
+                    <br />
+                    <div class="col-sm-8 col-md-8 col-lg-8">
+                        <div class="row rebatePartitionTitle">
+                            <h5>领取返水</h5>
+                        </div>
+
+                        <div class="row">
+                            <div id="divMemberRebateReleased" />
+                        </div>
+                        <div class="row rebatePartitionTitle">
+                            <h5>返水记录</h5>
+                        </div>
+                        <div class="row">
+                            <div id="divSearchMemberRebateHistory">
+                                <div class="col-sm-12 col-sm-5 col-md-5 col-lg-5">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                @LocalResourse.RebateResource.lbl_Calendar_DateFrom
+                                            </td>
+                                            <td>
+                                                @Html.TextBox("txtDateFrom", DateTime.Today.AddMonths(-1).ToString("yyyy-MM-dd"), new { @class = "form-control inputDatePicker" })
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-sm-12 col-sm-5 col-md-5 col-lg-5">
+                                    <table>
+                                        <tr>
+                                            <td>@LocalResourse.RebateResource.lbl_Calendar_DateTo</td>
+                                            <td>
+
+                                                @Html.TextBox("txtDateTo", DateTime.Today.ToString("yyyy-MM-dd"), new { @class = "form-control inputDatePicker" })
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-sm-12 col-sm-2 col-md-2 col-lg-2">
+                                    <button id="btnSearchHistory" class="btn btn-default btn-block" onclick=" searchRebateHistory($('#txtDateFrom').val(), $('#txtDateTo').val()) ">@LocalResourse.RebateResource.lbl_Calendar_Search</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="divMemberRebateHistory"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        loadRebateReleased();
+    });
+
+    function searchRebateHistory(dateFrom, dateTo) {
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("RebateHistory", "Rebate")',
+            data: '{"DateFrom":"' + dateFrom + '", "DateTo":"' + dateTo + '"}',
+            contentType: "application/json;charset=utf-8",
+            dataType: "html",
+            success: function (data) {
+                $("#divMemberRebateHistory").html(data);
+            },
+            error: function (data) {
+                bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+            }
+        });
+    }
+
+    function claimRebate(memberRebateID) {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@LocalResourse.RebateResource.eMessage_ConfirmationForClaimBonus", fireClaimRebate, memberRebateID);
+    }
+
+    function fireClaimRebate(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("MemberClaimRebate", "Rebate")',
+                data: "{'memberRebateID':'" + parameter + "'}",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+
+    function loadRebateReleased() {
+        $("#divMemberRebateReleased").load('@Url.Action("RebateReleased", "Rebate")');
+    }
+
+    function refreshThisPage() {
+        location.reload();
+    }
+</script>

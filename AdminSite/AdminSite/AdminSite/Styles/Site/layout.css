@@ -1,0 +1,40 @@
+﻿body {
+  background-image: url('images/crossword.png');
+  margin-top: 50px;
+  padding-bottom: 20px;
+}
+@media (min-width: 768px) {
+  body {
+    margin-top: 50px;
+    padding-bottom: 20px;
+  }
+}
+@media (min-width: 768px) {
+  .site-sideMenu {
+    z-index: 10;
+    padding: 0;
+    position: fixed;
+    width: 200px;
+  }
+  .site-sideMenu.navbar-collapse.collapse {
+    height: 100% !important;
+  }
+}
+.site-sideMenu.navbar-collapse {
+  padding: 0;
+}
+body.anonymous .site-content {
+  padding-left: 0;
+}
+body .site-content {
+  padding-top: 15px;
+}
+@media (min-width: 768px) {
+  body .site-content {
+    padding-left: 200px;
+  }
+  body .site-content.remove-sideMenu-space {
+    padding-left: 0;
+  }
+}
+/*# sourceMappingURL=Layout.css.map */

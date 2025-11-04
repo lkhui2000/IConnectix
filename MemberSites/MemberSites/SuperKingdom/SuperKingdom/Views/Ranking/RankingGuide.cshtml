@@ -1,0 +1,213 @@
+﻿
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="body.RankingContainer" style="background-color: #141517;">
+    <div id="RankingContentContainer">
+        <div class="rkTitle">
+            <img src="~/Image/RankingPageImage/titleRanking.png" />
+        </div>
+        @{Html.RenderPartial("RankingMenuTab", "Ranking");}
+        <br />
+        <br />
+        <div class="rkContent">
+            <div class="imgTitle"><img src="~/Image/RankingPageImage/titleRk1.png" /></div>
+            <div class="textTitle">
+                如何升官？<br />
+            </div>
+            <div class="textSubTitle">
+                豪城会员等级分为10级，升官要求及等级说明请参见下表：
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1">
+                    <tr>
+                        <th width="100">官阶 </th>
+                        <th width="200"> 存款 </th>
+                        <th width="200"> 流水 </th>
+                        <th width="200"> 维持级别天数 </th>
+                        <th width="200"> 30天投注次数 </th>
+                    </tr>
+                    <tr>
+                        <td> 一品官 </td>
+                        <td colspan="4"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 二品官 </td>
+                        <td colspan="4"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 三品官 </td>
+                        <td colspan="4"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 四品官 </td>
+                        <td> RMB100,000 </td>
+                        <td> RMB1,000,000  </td>
+                        <td> 60天 </td>
+                        <td> 120天 </td>
+                    </tr>
+                    <tr>
+                        <td> 五品官 </td>
+                        <td> RMB100,000  </td>
+                        <td> RMB1,000,000  </td>
+                        <td> 30天 </td>
+                        <td> 120天 </td>
+                    </tr>
+                    <tr>
+                        <td> 六品官 </td>
+                        <td> RMB30,000  </td>
+                        <td> RMB120,000 </td>
+                        <td> 14天 </td>
+                        <td> 120天 </td>
+                    </tr>
+                    <tr>
+                        <td> 七品官 </td>
+                        <td> RMB15,000  </td>
+                        <td> RMB60,000 </td>
+                        <td> 7天 </td>
+                        <td> 80天 </td>
+                    </tr>
+                    <tr>
+                        <td> 八品官 </td>
+                        <td> RMB5,000  </td>
+                        <td> RMB20,000 </td>
+                        <td> 3天 </td>
+                        <td> 30天 </td>
+                    </tr>
+                    <tr>
+                        <td> 九品官 </td>
+                        <td> RMB1,000  </td>
+                        <td> RMB4,000  </td>
+                        <td> 1天 </td>
+                        <td> 30天 </td>
+                    </tr>
+
+                    <tr>
+                        <td> 书生 </td>
+                        <td> 不限 </td>
+                        <td> 不限 </td>
+                        <td> - </td>
+                        <td> 不限 </td>
+                    </tr>
+                </table>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">名词注释：</div>
+                <div class="description">
+                    存款：即会员为达到相应官阶，在过去30天内所需的最低存款要求。<br />
+                    流水：即会员为达到相应官阶，在过去30天内所需的最低流水要求。<br />
+                    维持级别天数：即会员为达到相应官阶，需要持续保持在九品官或以上官阶的最低天数。<br />
+                    该天数从会员晋升为九品官开始计算，会员在书生等级所累积的级别天数不被计入。<br />
+                    30天投注次数：即会员为达到相应官阶，在过去30天内所需的最低投注次数要求。<br />
+                </div>
+            </div>
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">注意事项：</div>
+                <div class="description">
+                    &nbsp;&nbsp;1&nbsp;&nbsp; 无论会员升官或贬职，上表中相应的存款，流水，等要求均重新从零开始计算。<br />
+                    &nbsp;&nbsp;2&nbsp;&nbsp; 无论会员升官或贬职，上表中相应的存款，流水，等要求均重新从零开始计算。<br />
+
+                </div>
+            </div>
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">例1：</div>
+                <div class="description">
+                    会员A在10月1日晋升为九品官。会员A在接下来的3天内，累积存款50,000元，<br />
+                    累积流水800,000元，则会员A在3天后晋升为八品官。<br />
+
+                </div>
+            </div>
+            <br />
+            <br />
+            <br />
+            <br />
+        </div>
+        <div class="rkContent">
+            <div class="imgTitle"><img src="~/Image/RankingPageImage/titleRk2.png" /></div>
+            <div class="textTitle">
+                如何维持官阶？<br />
+            </div>
+            <div class="textSubTitle">
+                如何维持官阶：会员要维持所在官阶，需要在升官后60天内满足相应要求。详细请参见下表：
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1">
+                    <tr>
+                        <th width="100">官阶 </th>
+                        <th width="200"> 存款 </th>
+                        <th width="200"> 流水 </th>
+                        <th width="200"> 投注次数 </th>
+                    </tr>
+                    <tr>
+                        <td> 一品官 </td>
+                        <td colspan="3"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 二品官 </td>
+                        <td colspan="3"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 三品官 </td>
+                        <td colspan="3"> 仅供邀请 </td>
+                    </tr>
+                    <tr>
+                        <td> 四品官 </td>
+                        <td> RMB50,000 </td>
+                        <td> RMB1,000,000 </td>
+                        <td> 50次 </td>
+                    </tr>
+                    <tr>
+                        <td> 五品官 </td>
+                        <td> RMB50,000 </td>
+                        <td> RMB500,000 </td>
+                        <td> 50次 </td>
+                    </tr>
+                    <tr>
+                        <td> 六品官 </td>
+                        <td> RMB50,000 </td>
+                        <td> RMB500,000 </td>
+                        <td> 50次 </td>
+                    </tr>
+                    <tr>
+                        <td> 七品官 </td>
+                        <td> RMB15,000 </td>
+                        <td> RMB60,000 </td>
+                        <td> 40次 </td>
+                    </tr>
+                    <tr>
+                        <td> 八品官 </td>
+                        <td> RMB7,500 </td>
+                        <td> RMB30,000 </td>
+                        <td> 30次 </td>
+                    </tr>
+                    <tr>
+                        <td> 九品官 </td>
+                        <td> RMB2,500 </td>
+                        <td> RMB10,000 </td>
+                        <td> 20次 </td>
+                    </tr>
+
+                    <tr>
+                        <td> 书生 </td>
+                        <td> 不限 </td>
+                        <td> 不限 </td>
+                        <td> 不限 </td>
+                    </tr>
+                </table>
+            </div>
+            <br />
+            <br />
+            <br />
+            <br />
+        </div>
+      
+
+    </div>
+    <div id="RankingContentDevider"></div>
+    <script type="text/javascript">   $('.menuListItem.3').addClass('selected');</script>
+</body>

@@ -1,0 +1,95 @@
+﻿
+@import "../../../Styles/Bootstrap/less/mixins.less";
+@import "../../../Styles/Bootstrap/less/variables.less";
+@import (reference)"../../../Styles/Bootstrap/less/buttons.less";
+
+@import "../../../Styles/FontAwesome/less/variables.less";
+@import "../../../Styles/FontAwesome/less/mixins.less";
+@import  "../../../Styles/FontAwesome/less/larger.less";
+
+@import "../../../Styles/DynamicData/variables.less";
+
+/*
+    ColorBox Core Style:
+    The following CSS is consistent between example themes and should not be altered.
+*/
+#colorbox, #cboxOverlay, #cboxWrapper { position: absolute; top: 0; left: 0; z-index: 9999; overflow: hidden; }
+#cboxOverlay { position: fixed; width: 100%; height: 100%; }
+#cboxMiddleLeft, #cboxBottomLeft { clear: left; }
+#cboxContent { position: relative; }
+#cboxLoadedContent { overflow: auto; -webkit-overflow-scrolling: touch; }
+#cboxTitle { margin: 0; }
+#cboxLoadingOverlay, #cboxLoadingGraphic { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#cboxPrevious, #cboxNext, #cboxClose, #cboxSlideshow { cursor: pointer; }
+.cboxPhoto { float: left; margin: auto; border: 0; display: block; max-width: none; }
+.cboxIframe { width: 100%; height: 100%; display: block; border: 0; background: #fff; }
+#colorbox, #cboxContent, #cboxLoadedContent { -moz-box-sizing: content-box; -webkit-box-sizing: content-box; box-sizing: content-box; }
+
+/* 
+    User Style:
+    Change the following styles to modify the appearance of ColorBox.  They are
+    ordered & tabbed in a way that represents the nesting of the generated HTML.
+*/
+
+
+
+@o-spacing:5px;
+@o-fontSize:15px;
+
+
+@o-button-size: 40px;
+@o-button-spacing: @o-spacing;
+@o-button-prev-left: @o-button-spacing;
+@o-button-next-left: @o-bar-label-current-left + @o-bar-label-current-width + @o-button-spacing;
+@o-button-close-left: @o-button-spacing;
+@o-button-bottom: @o-button-spacing;
+@o-button-radius: @o-button-size / 2;
+
+
+@o-bar-height: @o-spacing + @o-button-size + @o-spacing;
+@o-bar-fontSize: @o-fontSize*1.2;
+
+@o-bar-label-height: @o-button-size - 12px;
+@o-bar-label-top: @o-spacing;
+
+@o-bar-label-current-width:80px;
+@o-bar-label-current-left: @o-button-prev-left + @o-button-size + @o-button-spacing ;
+
+
+
+
+#cboxOverlay { background: #000000; }
+#cboxContent { background: #fff; overflow: visible; border: rgba(85, 85, 85, 0.81) solid 0; border-radius: 0; }
+#cboxLoadedContent { margin-bottom: @o-bar-height;  }
+#cboxSlideshow { position: absolute; bottom: 4px; right: 30px; color: #0092ef; }
+
+
+#cboxTitle, #cboxCurrent { 
+    position: absolute; color: #949494; font-size:@o-bar-fontSize; bottom: @o-bar-label-top; height:@o-bar-label-height; 
+}
+
+#cboxCurrent { left: @o-bar-label-current-left; text-align:center; width:@o-bar-label-current-width; }
+#cboxTitle {  left: 0; text-align: center; width: 100%; }
+
+
+#cboxPrevious, #cboxNext, #cboxClose  {
+    .btn; .button-variant(@btn-default-color; @btn-default-bg; @btn-default-border);
+    position: absolute; bottom: @o-button-bottom; 
+    width: @o-button-size; height: @o-button-size; 
+    border-radius:@o-button-radius;  
+}
+
+
+#cboxPrevious { left: @o-button-prev-left; }
+#cboxNext { left: @o-button-next-left;  }
+#cboxClose { right: @o-button-close-left; }
+
+
+
+#cboxLoadingOverlay { background: url(../Images/Overlay/loading_background.png) no-repeat center center; }
+#cboxLoadingGraphic { background: url(../Images/Overlay/loading.gif) no-repeat center center; }
+
+.cboxSlideshow_on #cboxSlideshow { background-position: -125px 0; right: 27px; }
+.cboxSlideshow_on #cboxSlideshow:hover { background-position: -150px 0; }
+.cboxSlideshow_off #cboxSlideshow { background-position: -150px -25px; right: 27px; }
+.cboxSlideshow_off #cboxSlideshow:hover { background-position: -125px 0; }

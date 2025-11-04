@@ -1,0 +1,10 @@
+﻿<%@ Control Language="C#" CodeFile="Text.ascx.cs" Inherits="TextField" %>
+
+<div class="dd-static">
+    <pre runat="server" visible="<%# this.UIHintParam_TextPre() %>">
+        <asp:Literal runat="server" ID="Literal2" Text="<%# FieldValueString %>" />
+    </pre>
+
+    <asp:Literal runat="server" ID="Literal1" Text="<%# FieldValueString %>" Visible="<%# !this.UIHintParam_TextPre() %>" />
+</div>
+

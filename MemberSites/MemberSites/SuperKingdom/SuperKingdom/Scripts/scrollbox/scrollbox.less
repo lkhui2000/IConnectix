@@ -1,0 +1,72 @@
+﻿@import "../less/SK88Variable";
+
+.slotJackpotSlider {
+    tr td {
+        background-color: #000000;
+    }
+
+    #jackpotBottom.scroll-img ul {
+        width: 1000px;
+    }
+
+    .scroll-img {
+        max-width: 1021px;
+        width: 100%;
+        height: 264px;
+        overflow: hidden;
+        font-size: 0;
+
+        > ul {
+            width: 1300px;
+            //height: 600px;
+            margin: 0;
+            padding: 0;
+
+            > li {
+                display: inline-block;
+                margin-left: 1px;
+                margin-right: 1px;
+
+                > a > table {
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    .gameItemDiv {
+        //float: left;
+        display: inline-block;
+        border: 3px solid #000000;
+
+        > table {
+            margin: 0 auto;
+
+            tr td {
+                background-color: #000000;
+                width: 136px;
+                text-align: center;
+
+                .divJackpot {
+                    color: #f0ad4e;
+                    min-height: 20px;
+                    width: 100%;
+                    font-size: 15px;
+                }
+
+                > p {
+                    margin: 0;
+                    text-align: center;
+                    font-size: 15px;
+                    color: #f0ad4e;
+                    min-height: 50px;
+                    word-break: break-word;
+                }
+            }
+        }
+    }
+
+    .gameItemDiv:hover {
+        border: 3px solid #f0ad4e;
+    }
+}

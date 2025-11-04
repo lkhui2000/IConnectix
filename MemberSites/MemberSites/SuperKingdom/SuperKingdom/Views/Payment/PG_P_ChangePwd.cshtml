@@ -1,0 +1,95 @@
+﻿@model SuperKingdom.Models.PG_P_ChangePwdModel
+@using SuperKingdom.Classes;
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "Profile", menuID = (int)EnumValue.MenuID.PG_P_ChangePwd }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgpc">
+            @using (Ajax.BeginForm("PG_P_ChangePwd", "PaymentDA", new AjaxOptions { HttpMethod = "POST", OnSuccess = "ReturnResult" }))
+            {
+                @Html.AntiForgeryToken();
+                <div>
+                    <table>
+                        <tr>
+                            <td>
+                                <span>
+                                    @Html.LabelFor(model => model.Username):
+                                </span>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => model.Username)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>
+                                    @Html.LabelFor(model => model.OldPassword):
+                                </span>
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.OldPassword)
+                                <span>温馨提醒:注意大小写哦!</span>
+                                <div class="Validform_checktip Validform_wrong">
+                                    @Html.ValidationMessageFor(model => model.OldPassword, null, new { @class = "text-danger" })
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>
+                                    @Html.LabelFor(model => model.NewPassword):
+                                </span>
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.NewPassword)
+                                <span>6-30位数字和字母组合。</span>
+                                <div class="Validform_checktip" style="color:red;">@Html.ValidationMessageFor(model => model.NewPassword, null, new { @class = "text-danger" })</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>
+                                    @Html.LabelFor(model => model.ComfirmPassword):
+                                </span>
+                            </td>
+                            <td>
+                                @Html.EditorFor(model => model.ComfirmPassword)
+                                <div class="Validform_checktip">@Html.ValidationMessageFor(model => model.ComfirmPassword, null, new { @class = "text-danger" })</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div class="div_line"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                &nbsp;
+                            </td>
+                            <td>
+                                <input id="pwdupdatebtn" class="submit_button" type="submit" value="确定" name="pwdupdatebtn">
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(function () {
+        //allow the validation framework to re-prase the DOM
+        $.validator.unobtrusive.parse($('form'));
+        $("#form0").submit(function () {
+            if ($(this).valid()) {
+                return true;
+            }
+            else {
+                return false;
+            }
+        });
+    });
+</script>

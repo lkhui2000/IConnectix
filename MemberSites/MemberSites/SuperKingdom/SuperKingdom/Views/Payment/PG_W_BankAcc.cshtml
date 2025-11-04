@@ -1,0 +1,77 @@
+﻿@model SuperKingdom.Models.PG_W_BankAccModel
+@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "Withdrawal", menuID = (int)EnumValue.MenuID.PG_W_BankAcc }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgwba">
+            <a id="j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_W_BankAcc)')" name="j_id3" href="javascript:void(0);" tabindex="0">刷新列表</a>
+            <div>
+                @{　Html.RenderAction("PG_W_BankAcc_List", "Payment"); }
+            </div>
+            <br>
+            <div>
+                @using (Ajax.BeginForm("PG_W_BankAcc", "PaymentDA", new AjaxOptions { HttpMethod = "POST", OnSuccess = "ReturnResult" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <table>
+                        <tr>
+                            <td colspan="2">
+                                <div class="subtitle">添加绑定银行</div>
+                                <div class="subTitleReminder">温馨提醒：每添加一个新银行账号，请点击在线客服进行验证和审核，避免您的提款被拒。谢谢</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>@Html.LabelFor(m => m.BankName)：</span>
+                            </td>
+                            <td>
+                                @Html.DropDownListFor(m => m.BankName, (IEnumerable<SelectListItem>)ViewBag.BankList)
+                                @Html.ValidationMessageFor(model => model.BankName, null)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>@Html.LabelFor(m => m.AccountName)：</span>
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.AccountName, new { @readonly = "readonly" })
+                                @Html.ValidationMessageFor(model => model.AccountName, null)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>@Html.LabelFor(m => m.AccountNumber)：</span>
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.AccountNumber)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span>@Html.LabelFor(m => m.Address)：</span>
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.Address)
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div class="div_line"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>
+                                <input class="submit_button" type="submit" value="确定" tabindex="0">
+                            </td>
+                        </tr>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

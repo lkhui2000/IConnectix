@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="03792b9c520a49f7a8e379c807e22cbe" Name="Diagram1" ZoomLevel="81">
+        <EntityTypeShape EntityType="VendorAGModel.BetFile" Width="1.5" PointX="12.375" PointY="10" />
+        <EntityTypeShape EntityType="VendorAGModel.BetRecord" Width="1.5" PointX="10.125" PointY="1.375" />
+        <EntityTypeShape EntityType="VendorAGModel.Currency" Width="1.5" PointX="7.875" PointY="2.5" />
+        <EntityTypeShape EntityType="VendorAGModel.EGamesBetRecord" Width="1.5" PointX="12.375" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorAGModel.GameResult" Width="1.5" PointX="14.75" PointY="9.5" />
+        <EntityTypeShape EntityType="VendorAGModel.Language" Width="1.5" PointX="3" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorAGModel.Member" Width="1.5" PointX="5.25" PointY="3" />
+        <EntityTypeShape EntityType="VendorAGModel.MemberBalance" Width="1.5" PointX="3" PointY="3" />
+        <EntityTypeShape EntityType="VendorAGModel.AGOddsType" Width="1.5" PointX="0.875" PointY="8.375" />
+        <EntityTypeShape EntityType="VendorAGModel.Transfer" Width="1.5" PointX="3.125" PointY="7" />
+        <EntityTypeShape EntityType="VendorAGModel.TransferRecord" Width="1.5" PointX="10.125" PointY="9.75" />
+        <AssociationConnector Association="VendorAGModel.fk_BR_BetFile" />
+        <AssociationConnector Association="VendorAGModel.fk_EBR_BetFile" />
+        <AssociationConnector Association="VendorAGModel.fk_GR_BetFile" />
+        <AssociationConnector Association="VendorAGModel.fk_TR_BetFile" />
+        <AssociationConnector Association="VendorAGModel.fk_BR_Currency" />
+        <AssociationConnector Association="VendorAGModel.fk_BR_Member" />
+        <AssociationConnector Association="VendorAGModel.fk_Currency" />
+        <AssociationConnector Association="VendorAGModel.fk_EBR_Currency" />
+        <AssociationConnector Association="VendorAGModel.fk_TR_Currency" />
+        <AssociationConnector Association="VendorAGModel.fk_EBR_Member" />
+        <AssociationConnector Association="VendorAGModel.fk_MB_Member" />
+        <AssociationConnector Association="VendorAGModel.fk_OddsType" />
+        <AssociationConnector Association="VendorAGModel.fk_TC_Member" />
+        <AssociationConnector Association="VendorAGModel.fk_TR_Member" />
+        <EntityTypeShape EntityType="VendorAGModel.SiteMapping" Width="1.5" PointX="5.25" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorAGModel.Account" Width="1.5" PointX="0.875" PointY="3" />
+        <AssociationConnector Association="VendorAGModel.fk_Account" />
+        <EntityTypeShape EntityType="VendorAGModel.AGAPI" Width="1.5" PointX="0.875" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorAGModel.AGAPILog" Width="1.5" PointX="7.875" PointY="5.625" />
+        <EntityTypeShape EntityType="VendorAGModel.AGCustomGameList" Width="1.5" PointX="3.125" PointY="11" />
+        <EntityTypeShape EntityType="VendorAGModel.AGCustomGameType" Width="1.5" PointX="0.875" PointY="11" />
+        <EntityTypeShape EntityType="VendorAGModel.AGError" Width="1.5" PointX="7.875" PointY="10.125" />
+        <EntityTypeShape EntityType="VendorAGModel.AGGameList" Width="1.5" PointX="5.25" PointY="10.125" />
+        <EntityTypeShape EntityType="VendorAGModel.AGGameType" Width="1.5" PointX="7.875" PointY="12.625" />
+        <AssociationConnector Association="VendorAGModel.fk_A_Error" />
+        <AssociationConnector Association="VendorAGModel.fk_A_Member" />
+        <AssociationConnector Association="VendorAGModel.fk_CGL_CGameType" />
+        <AssociationConnector Association="VendorAGModel.fk_CGL_GameList" />
+        <AssociationConnector Association="VendorAGModel.fk_GameType" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

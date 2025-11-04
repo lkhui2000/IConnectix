@@ -1,0 +1,80 @@
+﻿
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body id="RebateContainer" style="background-color: #141517;">
+    <div id="RebateContentContainer">
+        <div class="rbTitle">
+            <img src="~/Image/RebatePageImage/rbTitle.png" />
+        </div>
+        @{Html.RenderPartial("RebateMenuTab", "Rebate");}
+        <br />
+        <br />
+        <div class="rbContent">
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle"> 什么是股东分红？</div>
+                <div class="description">
+                    豪城每个月会发放一笔奖金，一品至三品官阶的会员可根据相应的比例获得豪城发放的奖金。具体请参见下表：
+                </div>
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:500px;">
+                    <tr>
+                        <th width="100">官阶 </th>
+                        <th width="200">彩池比例 </th>
+                        <th width="100">官员人数 </th>
+                        <th width="200">人均奖金 </th>
+                    </tr>
+                    <tr>
+                        <td> 一品官 </td>
+                        <td> 50%彩池奖金 </td>
+                        <td> X </td>
+                        <td> 50%彩池奖金/X</td>
+                    </tr>
+                    <tr>
+                        <td> 二品官 </td>
+                        <td> 30%彩池奖金 </td>
+                        <td> Y </td>
+                        <td> 30%彩池奖金/X</td>
+                    </tr>
+                    <tr>
+                        <td>三品官 </td>
+                        <td> 20%彩池奖金 </td>
+                        <td> Z </td>
+                        <td> 20%彩池奖金/X</td>
+                    </tr>
+                </table>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">例：豪城3月发放100万RMB 奖金，一品官阶有官员10名，则每名官员可获得奖金：</div>
+                <div class="description">
+                    50% * 1,000,000 / 10 = 50,000 RMB  <br />
+                    注：本国库年终分红每个月累加，但会员只能在每年大年30日一次取出
+                    会员必须维持在一品至三品的官阶方可在年底取出奖金。若会员在农历12月未能维持三品或以上官阶，则会员此前累积的奖金将被取消。
+
+
+                </div>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">本活动同时遵守豪城一般规则与条款：</div>
+                <div class="description">
+                    本活动每位会员、每一住址、每一电子邮箱、每一电话号码、相同支付方式（相同借记卡、信用卡、银行卡账户姓名）仅可参与一次。
+                    本活动对象仅为娱乐性玩家。参与本活动的会员必须遵循豪城方面相关的规则与决定。如发现职业玩家只为套取红利或者身为代理自行游戏，豪城保留取消红利并冻结账号的权力。
+                    豪城保留对所有优惠的修订、终止和最终解释权。以及没有通知或以邮件的方式通知会员，相关活动变更的权利。
+
+                </div>
+
+                <br /><br /><br />
+            </div>
+        </div>
+
+
+    </div>
+    <div id="RebateContentDevider"></div>
+    <script type="text/javascript">   $('.menuListItem.3').addClass('selected');</script>
+</body>

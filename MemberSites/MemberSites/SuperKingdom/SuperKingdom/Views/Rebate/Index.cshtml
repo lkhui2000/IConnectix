@@ -1,0 +1,110 @@
+﻿
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+
+}
+<body id="RebateContainer" style="background-color: #141517;">
+    <div id="RebateContentContainer">
+        <div class="rbTitle">
+            <img src="~/Image/RebatePageImage/rbTitle.png" />
+        </div>
+        @{Html.RenderPartial("RebateMenuTab", "Rebate");}
+        <br />
+        <br />
+        <div class="rbContent">
+                <div class="imgTitle"><img src="~/Image/RankingPageImage/titleRk3.png" /></div>
+                <div class="textTitle">
+                    各级官员可享有什么专属优惠？<br />
+                </div>
+                <div class="textSubTitle">
+                    每一个级别的官阶拥有不同的优惠，<br />
+                    会员必须维持相应的官阶方可享受对应的优惠。一旦会员被贬职，则相应的优惠及特权将被取消。具体优惠请参见下表：
+                </div>
+                <br />
+                <div class="tblContent">
+                    <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:600px;">
+                        <tr>
+                            <th width="100">官阶 </th>
+                            <th width="200"> 许愿池 </th>
+                            <th width="200"> 救济金 </th>
+                            <th width="200"> 国库年终分红 </th>
+                        </tr>
+                        <tr>
+                            <td> 一品官 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                        </tr>
+                        <tr>
+                            <td> 二品官 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                        </tr>
+                        <tr>
+                            <td> 三品官 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                        </tr>
+                        <tr>
+                            <td> 四品官 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                        </tr>
+                        <tr>
+                            <td> 五品官 </td>
+                            <td> 有 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                        </tr>
+                        <tr>
+                            <td> 六品官 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                            <td> - </td>
+                        </tr>
+                        <tr>
+                            <td> 七品官 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                            <td> - </td>
+                        </tr>
+                        <tr>
+                            <td> 八品官 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                            <td> - </td>
+                        </tr>
+                        <tr>
+                            <td> 九品官 </td>
+                            <td> 有 </td>
+                            <td> - </td>
+                            <td> - </td>
+                        </tr>
+
+                        <tr>
+                            <td> 书生 </td>
+                            <td> - </td>
+                            <td> - </td>
+                            <td> - </td>
+                        </tr>
+                    </table>
+                </div>
+                <br />
+            <br />
+            <br />
+                <br />
+               
+            </div>
+
+       
+
+
+    </div>
+    <div id="RebateContentDevider"></div>
+    <script type="text/javascript">   $('.menuListItem.0').addClass('selected');</script>
+</body>

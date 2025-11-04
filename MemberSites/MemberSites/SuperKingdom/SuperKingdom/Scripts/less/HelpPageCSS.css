@@ -1,0 +1,266 @@
+﻿#HelpContentBG {
+  background: url(/Image/RankingPageImage/bgTop.png) top center no-repeat;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -9999;
+  background-color: #030000;
+  color: #fff;
+}
+.helpContent {
+  min-height: 600px;
+  width: 1024px;
+  margin: 0 auto;
+}
+.helpContent .helpContentInner p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+.helpContent .helpContentInner h1,
+.helpContent .helpContentInner h2,
+.helpContent .helpContentInner h3,
+.helpContent .helpContentInner h4,
+.helpContent .helpContentInner h5,
+.helpContent .helpContentInner h6 {
+  color: #e4a631;
+}
+.helpContent .helpContentInner table tr td {
+  color: #ffffff;
+}
+.helpContent .helpContentInnerBottom {
+  margin-top: 15px;
+}
+.helpContent .helpContentInnerBottom > div > div {
+  display: inline-block;
+}
+#HelpHeaderNavigationOuter {
+  margin: 0 auto;
+}
+#HelpHeaderNavigationOuter .navItem {
+  color: white;
+  font-size: 15px;
+  font-weight: bolder;
+}
+#HelpHeaderNavigationOuter .navItem > div {
+  background-color: #e4a631;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+  display: inline-block;
+}
+#HelpHeaderNavigationOuter .navItem > div > a {
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  padding: 5px 20px;
+}
+#HelpHeaderNavigationOuter .navItem > div > a:hover {
+  background-color: #e4a631;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+}
+#HelpHeaderNavigationOuter .navItem > div.active {
+  background-color: #000000;
+  border-top: 1px;
+  border-left: 1px;
+  border-right: 1px;
+  border-color: #ffffff;
+  border-style: solid;
+  border-bottom: 0;
+}
+#HelpHeaderNavigationOuter .navItemSpark {
+  width: 100%;
+  height: 4px;
+  background-color: #e4a631;
+  margin: 0 auto;
+}
+#HelpBottomContentDevider {
+  background: url(/Image/RankingPageImage/Spotlight.png) top center no-repeat;
+  height: 925px;
+  margin-top: -600px;
+}
+/******* End for all Help/AboutUs/ContactUs Page ********/
+/**** Start for all QA Page *****************/
+.left-linksQA ul {
+  padding: 0;
+  background-color: transparent;
+  max-width: 100px;
+  margin: 0 auto;
+}
+.left-linksQA ul li {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #ffffff;
+  text-align: center;
+  padding: 5px;
+}
+.left-linksQA ul li:hover {
+  background-color: #871f78;
+  color: #ffffff;
+  border: 1px solid #871f78;
+}
+.right-contentQA .panel-default .panel-heading {
+  background-color: #871f78;
+}
+.right-contentQA .panel-default .panel-heading > a {
+  color: #ffffff;
+}
+.right-contentQA .panel-default .panel-body {
+  background-color: #fafafa;
+  color: #000000;
+}
+.right-contentQA .panel-default .panel-body p {
+  color: #000000;
+}
+.right-contentQA .panel-default .panel-body li {
+  color: #000000;
+}
+.right-contentQA .qa-list {
+  color: #b07c17;
+}
+.right-contentQA .table-QA {
+  text-align: center;
+  border: 1px solid #e5e5e5;
+  background-color: #fafafa;
+}
+.right-contentQA .table-QA td {
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  padding: 5px;
+  color: #000000 !important;
+}
+.right-contentQA .table-QA-title {
+  background-color: #545454;
+  border: 1px solid #545454;
+}
+.right-contentQA .table-QA-title > td {
+  color: white;
+}
+.right-contentQA .table-qa-deposit-head {
+  text-align: center;
+  background-color: #e4a630;
+  color: white;
+  font-size: 16px;
+  padding: 5px;
+}
+.right-contentQA .table-qa-deposit {
+  text-align: center;
+  border: 1px solid #e4a630;
+}
+.right-contentQA .table-qa-deposit td {
+  background-color: transparent;
+  border: 1px solid #e4a630;
+  padding: 5px;
+}
+.right-contentQA .table-qa-deposit-title {
+  background-color: #545454 !important;
+  border: 1px solid #e4a630 !important;
+  color: white;
+  font-weight: bold;
+}
+/**** End for all QA Page *****************/
+/**** Start for all Rule Page *****************/
+.rr_content .left-linksRR ul {
+  padding: 0;
+  background-color: transparent;
+  max-width: 100px;
+  margin: 0 auto;
+}
+.rr_content .left-linksRR ul li {
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #ffffff;
+  text-align: center;
+  padding: 5px;
+}
+.rr_content .left-linksRR ul li:hover {
+  background-color: #871f78;
+  color: #ffffff;
+  border: 1px solid #871f78;
+}
+.rr_content .left-linksRR .link2-body ul {
+  border: 1px solid #e5e5e5;
+}
+.rr_content .left-linksRR .link2-body ul li {
+  border: 0;
+}
+.rr_content .left-linksRR .link2b {
+  border-top: 1px solid #f3f3f3 !important;
+  margin-top: -1px;
+}
+.rr_content .left-linksRR .link2b li {
+  border: 0;
+}
+.rr_content .left-linksRR .link2b li:hover {
+  background-color: #f3f3f3;
+  color: #e4a630;
+}
+.rr_content .right-contentRR .panel-default .panel-heading {
+  background-color: #871f78;
+}
+.rr_content .right-contentRR .panel-default .panel-heading > a {
+  color: #ffffff;
+}
+.rr_content .right-contentRR .panel-default .panel-body {
+  background-color: #fafafa;
+}
+.rr_content .right-contentRR .panel-default .panel-body p {
+  color: #000000;
+}
+.rr_content .right-contentRR .panel-default .panel-body li {
+  color: #000000;
+}
+.rr_content .right-contentRR .table-RR,
+.rr_content .right-contentRR .table-AG {
+  border: 1px solid #e5e5e5;
+  margin: 10px 0;
+}
+.rr_content .right-contentRR .table-RR td,
+.rr_content .right-contentRR .table-AG td {
+  color: #000000;
+  background-color: transparent;
+  border: 1px solid #e5e5e5;
+  padding: 3px 3px 3px 10px;
+}
+.rr_content .right-contentRR .table-RR-title,
+.rr_content .right-contentRR .table-AG-title {
+  background-color: #545454;
+  border: 1px solid #545454;
+}
+.rr_content .right-contentRR .table-RR-title > td,
+.rr_content .right-contentRR .table-AG-title > td {
+  color: white;
+  padding: 3px 3px 3px 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.rr_content .right-contentRR .table-AG-img {
+  border: 0;
+  margin: 10px 0;
+}
+.rr_content .right-contentRR .table-AG-img td {
+  background-color: transparent;
+  border: 0;
+  padding: 3px 3px 3px 10px;
+}
+.rr_content ::-webkit-scrollbar {
+  height: 10px;
+}
+.rr_content ::-webkit-scrollbar-button {
+  height: 5px;
+}
+.rr_content ::-webkit-scrollbar-track {
+  background: #eee;
+  border-radius: 10px;
+}
+.rr_content ::-webkit-scrollbar-thumb {
+  background: #545454;
+  border-radius: 10px;
+}
+.rr_content ::-webkit-scrollbar-thumb:hover {
+  background: #b07c17;
+}
+/*# sourceMappingURL=HelpPageCSS.css.map */

@@ -1,0 +1,11 @@
+﻿<ul>
+    @if (ViewData["ListSubMenu"] != null)
+    {
+        foreach (var item in ViewData["ListSubMenu"] as IEnumerable<PaymentSubMenuTabModel>)
+        {
+            <li class="@item.Class" style="cursor:pointer">
+                <a href="javascript:void(0)" onclick="subMenuClick(@item.Value)">@item.Text</a>
+            </li>
+        }
+    }
+</ul>

@@ -1,0 +1,233 @@
+﻿@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        <ul>
+            <li class="on">
+                <a>网银充值</a>
+            </li>
+        </ul>
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgdoffv">
+            <div id="MAropOuter">
+                <div>
+                    <a href="http://www.icbc.com.cn/icbc/" target="_blank">
+                        <p>登录银行：</p>
+                        <img disabled="true" src="~/Image/PaymentPageImage/bank/ICBC.gif" title="@ViewData["DepositReceiverBankCodeName"]">
+                    </a>
+                </div>
+                <div>
+                    <p>请您把交易验证码输入到银行“附言”中,否则您的存款将无法及时到账。</p>
+                    <br/>
+                    <p>存款温馨提示：</p>
+                    <ol>
+
+                        <li>请务必按照系统提示信息进行存款，完成存款之后请点击“我已经成功存款”，否则您的款项将无法及时到账！</li>
+                        <li>如果您的款项在10分钟后未能及时添加，请您联系客服查询！</li>
+                    </ol>
+                </div>
+            </div>
+            @using (Ajax.BeginForm("PG_D_Offline_Verify", "PaymentDA", new AjaxOptions { HttpMethod = "POST", OnSuccess = "ReturnResult" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="d_Method" id="d_Method" value="@ViewData["DepositMethod"]">
+                <table>
+                    <tr>
+                        <td>
+                            <span>存款金额：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositAmount"]">
+                            <input type="hidden" name="d_Amount" id="d_Amount" value="@ViewData["DepositAmount"]">
+                        </td>
+                        <td>
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>收款账户名：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["ReceiverAccountName"]">
+                        </td>
+                        <td>
+                          
+                            <a href="http://www.icbc.com.cn/icbc/" target="_blank">
+                                <span style="font-weight: bolder;color:red;margin-right: 20px;font-size: 18px;">登录银行：</span>
+                                <img disabled="true" src="~/Image/PaymentPageImage/bank/ICBC.gif" title="@ViewData["DepositReceiverBankCodeName"]">
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>交易银行帐户：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["ReceiverAccountNumber"]">
+                            <input type="hidden" name="d_ReceiverAccountNumber" id="d_ReceiverAccountNumber" value="@ViewData["ReceiverAccountNumber"]">
+                        </td>
+                        <td>
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span style="color:red">交易验证码：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["VCode"]">
+                            <input type="hidden" name="d_VCode" id="d_VCode" value="@ViewData["VCode"]">
+                        </td>
+                        <td>
+                           
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>银行名称：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositReceiverBankCodeName"]">
+                        </td>
+                        <td colspan="2" rowspan="4">
+                            <div id="aropOuter">
+                                <div id="arop">
+                                    <font style="color:white;">请您把交易验证码输入到银行“附言”中,否则您的存款将无法及时到账。</font><br><br>&nbsp;
+                                </div>
+                                <br/>
+                                存款温馨提示：<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;1.请务必按照系统提示信息进行存款，完成存款之后请点击“我已经成功存款”，否则您的款项将无法及时到账！ <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;2.如果您的款项在10分钟后未能及时添加，请您联系客服查询！
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>开户地区：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositReceiverBranch"]">
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>开户省：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositReceiverState"]">
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>存款人姓名：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositName"]">
+                            <input type="hidden" name="d_DepositName" id="d_DepositName" value="@ViewData["DepositName"]">
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>存款时间：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositDateTime"]">
+                            <input type="hidden" name="d_DepositDate" id="d_DepositDate" value="@ViewData["DepositDateTime"]">
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>存款地址：</span>
+                        </td>
+                        <td>
+                            <input type="text" readonly="readonly" value="@ViewData["DepositAtLocation"]">
+                            <input type="hidden" name="d_DepositAddress" id="d_DepositAddress" value="@ViewData["DepositAtLocation"]">
+                            <input type="hidden" name="d_DepositBankID" id="d_DepositBankID" value="@ViewData["DepositBankID"]">
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            <div class="div_line"></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="pgdoffvItem1">
+                    <div>
+                        <a onclick="showShadeBox();" id="btn" name="btn" class="submit_button blue">我已成功存款</a>
+                    </div>
+                    <div>
+                        @*<input class="submit_button" onclick="menuClick('3')" value="返回" type="button">*@
+                        <a class="submit_button" type="button" href="javascript:void(0)" onclick="subMenuClick('@((int)EnumValue.MenuID.PG_D_Offline)')">取消</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="shadeBox" style="display:none">
+    <div times="1" id="qBox_shade1" class="qBox_shade" style="z-index:19891015; background-color:#000; opacity:0.5; filter:alpha(opacity=50);"></div>
+    <div times="1" showtime="0" style="z-index: 19891015; width: 320px; height: auto; top: 248px; left: 50%;" id="qBox_layer1" class="qBox_layer" type="dialog">
+        <div style="z-index: 19891015; height: 200px; background-color: rgb(255, 255, 255);" class="qBox_main">
+            <div class="qBox_dialog">
+                <span class="qBox_msg xulayer_png32 qBox_msgico qBox_msgtype4"></span>
+                <span class="qBox_msg qBox_text" style="padding-top: 54px;">
+                    <font color="blue">提示：若您成功转账后未成功添加游戏币，请联系客服查询，避免重复提交该笔存款</font>
+                </span>
+            </div>
+            <div class="qBox_title" style="cursor: move;" move="ok">
+                <em><font color="blue"><b>存款温馨提示</b></font></em>
+            </div>
+            <span class="qBox_setwin"><a class="qBox_close xulayer_png32 qBox_close0" href="javascript:void(0);" onclick="hideShadeBox();"></a></span>
+            <span class="qBox_botton">
+                <a href="javascript:void(0);" onclick="checkSubDeposit();" class="qBox_yes qBox_botton2">已成功</a>
+                <a href="javascript:void(0);" onclick="hideShadeBox();" class="qBox_no qBox_botton3">未成功</a>
+            </span>
+        </div>
+        <div id="qBox_border1" class="qBox_border" style="z-index: 19891014; opacity: 0.3; top: -6px; left: -6px; width: 320px; height: 200px; background-color: rgb(0, 0, 0);"></div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(function () {
+        //allow the validation framework to re-prase the DOM
+        $.validator.unobtrusive.parse($('form'));
+        $("#form0").submit(function () {
+            if ($(this).valid()) {
+                return true;
+            }
+            else {
+                return false;
+            }
+        });
+    });
+    function checkSubDeposit() {
+        var littlenum = $('#d_ReceiverAccountNumber').val();
+        littlenum = parseFloat(littlenum);
+        var famount = $('#d_Amount').val();
+        famount = parseFloat(famount);
+        var fdepositname = $("#d_DepositName").val();
+        var fVCode = $("#d_VCode").val();
+        if (fVCode != "" && fdepositname != "") {
+            $("#form0").submit();
+        } else {
+            hideShadeBox()
+            alert("参数提交错误！");
+        }
+
+    }
+    function showShadeBox() {
+        $("#shadeBox").show();
+    }
+    function hideShadeBox() {
+        $("#shadeBox").hide();
+    }
+    $("#WalletList").load('@Url.Action("PaymentWalletList", "Payment")');
+    $("#bal-head").load('@Url.Action("GetAvailableBalance", "Balance")');
+</script>

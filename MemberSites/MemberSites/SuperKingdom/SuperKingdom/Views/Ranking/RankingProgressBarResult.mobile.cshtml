@@ -1,0 +1,300 @@
+﻿@model SuperKingdom.Models.RankingProgressViewModel
+
+@using SuperKingdom.Classes;
+@using LocalResourse = SuperKingdom.Views.Ranking.Resource.Ranking_cshtml;
+
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<div id="MRankingContentContainer">
+    <div class="pageSubTitle">
+        <div>
+            <img src="../../Image/GeneralImage/brandLogo.png" alt="">
+        </div>
+        <div></div>
+    </div>
+
+    @{Html.RenderPartial("RankingMenuTab", "Ranking");}
+
+    @*<div class="mRPCC1">
+            <p>升官手册进度详情</p>
+        </div>*@
+    <div class="mRPCC2"><p><span>升官日期</span><span>30天内</span></p></div>
+    <div class="mRPCC3">
+        <table>
+            <tr>
+                <td>
+                    <span class="rk_Detail">存款数额 </span>
+                </td>
+                <td>
+                    <div class="rankingProgressBarOuter">
+                        <div class="rankingLoadingProgressBaseBar">
+                            <div id="ranking_Deposit" class="rankingLoadingProgressBar" style="width:0">
+                            </div>
+                            <div id="ranking_Deposit_tooltips" class="rankingBar-tooltip rankingBar-fadein">
+                                <div class="rankingBar-tooltip-arrow"></div>
+                                <div id="ranking_Deposit_tooltips_value" class="rankingBar-tooltip-inner">0%</div>
+                            </div>
+                            <div class="rankingLoadingProgressBarValue">
+                                <span class="ranking-progress-font-end">
+                                    @Html.DisplayFor(model => model.Deposit_TargetAmt)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_DepositedAmt</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Deposit_CurrentAmt)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Owe</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Deposit_LeftAmt)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Progression </span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Deposit_Percentage)%</span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="rk_Detail">总有效投注 </span>
+                </td>
+                <td>
+                    <div class="rankingProgressBarOuter">
+                        <div class="rankingLoadingProgressBaseBar">
+                            <div id="ranking_WL" class="rankingLoadingProgressBar" style="width:0">
+                            </div>
+                            <div id="ranking_WL_tooltips" class="rankingBar-tooltip rankingBar-fadein">
+                                <div class="rankingBar-tooltip-arrow"></div>
+                                <div id="ranking_WL_tooltips_value" class="rankingBar-tooltip-inner">0%</div>
+                            </div>
+                            <div class="rankingLoadingProgressBarValue">
+                                <span class="ranking-progress-font-end">
+                                    @Html.DisplayFor(model => model.Turnover_TargetAmt)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_UpRankCurrentTurnover</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Turnover_CurrentAmt)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Owe</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Turnover_LeftAmt)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Progression</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.Turnover_Percentage)%</span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="rk_Detail">为官天数 </span>
+                </td>
+                <td>
+                    <div class="rankingProgressBarOuter">
+                        <div class="rankingLoadingProgressBaseBar">
+                            <div id="ranking_Live" class="rankingLoadingProgressBar" style="width:0">
+                            </div>
+                            <div id="ranking_Live_tooltips" class="rankingBar-tooltip rankingBar-fadein">
+                                <div class="rankingBar-tooltip-arrow"></div>
+                                <div id="ranking_Live_tooltips_value" class="rankingBar-tooltip-inner">0%</div>
+                            </div>
+                            <div class="rankingLoadingProgressBarValue">
+                                <span class="ranking-progress-font-end">
+                                    @Html.DisplayFor(model => model.LiveRank_TargetValue)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rankingcol-bg3">
+                        <span class="ranking-normal-text">@LocalResourse.lbl_StillLeft</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.LiveRank_LeftValue)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_UpRank</span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="rk_Detail">每月投注数量 </span>
+                </td>
+                <td>
+                    <div class="rankingProgressBarOuter">
+                        <div class="rankingLoadingProgressBaseBar">
+                            <div id="ranking_BetCountMonth" class="rankingLoadingProgressBar" style="width:0">
+                            </div>
+                            <div id="ranking_BetCountMonth_tooltips" class="rankingBar-tooltip rankingBar-fadein">
+                                <div class="rankingBar-tooltip-arrow"></div>
+                                <div id="ranking_BetCountMonth_tooltips_value" class="rankingBar-tooltip-inner">0%</div>
+                            </div>
+                            <div class="rankingLoadingProgressBarValue">
+                                <span class="ranking-progress-font-end">
+                                    @Html.DisplayFor(model => model.MonthBetCount_TargetValue)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_UpRankCurrentCount</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.MonthBetCount_CurrentValue)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Owe</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.MonthBetCount_LeftValue)</span>
+                        <span class="ranking-normal-text">@LocalResourse.lbl_Progression</span>
+                        <span class="ranking-value-text">@Html.DisplayFor(model => model.MonthBetCount_Percentage)%</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="mRPCC4">
+        <a href="/Payment/PaymentGateway">
+            <img src="~/Image/RankingPageImage/rkDeposit.png" />
+        </a>
+    </div>
+    <div class="mRPCC5">
+        <p>注：以上的图表只是限于参考，数据不完全是即时更新，部分可能有延时数小时。</p>
+    </div>
+    <div class="mRPCC6">
+        @*<img src="~/Image/RankingPageImage/bottomTitle.png"/>*@
+    </div>
+</div>
+
+<script type="text/javascript">
+    $('.menuListItem.1').addClass('selected');
+    $(document).ready(function () {
+        var ranking_deposit_percentage=@Model.Deposit_Percentage;
+        var ranking_WL_percentage=@Model.Turnover_Percentage;
+        var ranking_live_percentage=@Model.LiveRank_Percentage;
+        var ranking_BetCountWeek_percentage=@Model.WeekBetCount_Percentage;
+        var ranking_BetCountMonth_percentage=@Model.MonthBetCount_Percentage;
+
+        var ranking_deposit_CurrentValue=@Model.Deposit_CurrentAmt;
+        var ranking_WL_CurrentValue=@Model.Turnover_CurrentAmt;
+        var ranking_live_CurrentValue=@Model.LiveRank_CurrentValue;
+        var ranking_BetCountWeek_CurrentValue=@Model.WeekBetCount_CurrentValue;
+        var ranking_BetCountMonth_CurrentValue=@Model.MonthBetCount_CurrentValue;
+        var percentage_width = 1.8;
+        //GetDateByid("RankingDateTime");
+
+        ////////////////////Start Deposit
+        $("#ranking_Deposit").animate({
+            width: "+=" + ranking_deposit_percentage + "%"
+        }, 5000, function () {
+            // Animation complete.
+        });
+        //Tooltips
+        $("#ranking_Deposit_tooltips").animate({
+            left: "+=" + (ranking_deposit_percentage * percentage_width) + "px"
+        }, 5000, function () {
+            // Animation complete.
+        });
+        $({ Value: 0 }).animate({ Value: ranking_deposit_CurrentValue }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#ranking_Deposit_tooltips_value').text(commaSeparateNumber(Math.round(this.Value)));
+            }
+        });
+        ////////////////////End Deposit
+
+        ////////////////////Start WL
+
+        $("#ranking_WL").animate({
+            width: "+=" + ranking_WL_percentage + "%"
+        }, 5000, function () {
+            // Animation complete.
+        });
+
+        $("#ranking_WL_tooltips").animate({
+            left: "+=" + (ranking_WL_percentage * percentage_width) + "px"
+        }, 5000, function () {
+            // Animation complete.
+        });
+
+        $({ Value: 0 }).animate({ Value: ranking_WL_CurrentValue }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#ranking_WL_tooltips_value').text(commaSeparateNumber(Math.round(this.Value)));
+            }
+        });
+
+        ////////////////////End WL
+
+        ////////////////////Start Live Date
+
+        $("#ranking_Live").animate({
+            width: "+=" + ranking_live_percentage + "%"
+        }, 5000, function () {
+            // Animation complete.
+        });
+        $("#ranking_Live_tooltips").animate({
+            left: "+=" + (ranking_live_percentage * percentage_width) + "px"
+        }, 5000, function () {
+            // Animation complete.
+        });
+        $({ Value: 0 }).animate({ Value:  ranking_live_CurrentValue }, {
+            duration: 10000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#ranking_Live_tooltips_value').text(commaSeparateNumber(Math.round(this.Value)));
+            }
+        });
+
+        ////////////////////END Live Date
+
+        ////////////////////START BetCount Week
+        //$("#ranking_BetCountWeek").animate({
+        //    width: "+=" + ranking_BetCountWeek_percentage + "%"
+        //}, 5000, function () {
+        //    // Animation complete.
+        //});
+        //$("#ranking_BetCountWeek_tooltips").animate({
+        //    left: "+=" + (ranking_BetCountWeek_percentage * percentage_width) + "px"
+        //}, 5000, function () {
+        //    // Animation complete.
+        //});
+        //$({ Value: 0 }).animate({ Value:  ranking_BetCountWeek_CurrentValue }, {
+        //    duration: 3000,
+        //    easing: 'swing', // can be anything
+        //    step: function () { // called on every step
+        //        // Update the element's text with rounded-up value:
+        //        $('#ranking_BetCountWeek_tooltips_value').text(commaSeparateNumber(Math.round(this.Value)));
+        //    }
+        //});
+        ////////////////////END BetCount Week
+
+        ////////////////////Start BetCount Month
+        $("#ranking_BetCountMonth").animate({
+            width: "+=" + ranking_BetCountMonth_percentage + "%"
+        }, 5000, function () {
+            // Animation complete.
+        });
+
+        $("#ranking_BetCountMonth_tooltips").animate({
+            left: "+=" + (ranking_BetCountMonth_percentage * percentage_width) + "px"
+        }, 5000, function () {
+            // Animation complete.
+        });
+
+        $({ Value: 0 }).animate({ Value:  ranking_BetCountMonth_CurrentValue }, {
+            duration: 10000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#ranking_BetCountMonth_tooltips_value').text(commaSeparateNumber(Math.round(this.Value)));
+            }
+        });
+
+        ////////////////////END BetCount Month
+
+        ////////////////////Start Share Function
+        function commaSeparateNumber(val) {
+            while (/(\d+)(\d{3})/.test(val.toString())) {
+                val = val.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            }
+            return val;
+        }
+    });
+</script>

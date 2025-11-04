@@ -1,0 +1,45 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="Bonus.master.cs" Inherits="Pages_Bonus_Bonus" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="Server">
+    <%: Styles.Render("~/bundles/dynamicdata/styles") %>
+    <%: Styles.Render("~/bundles/dynamicdata/scripts/styles") %>
+    <link href="Styles/BonusCSS.css" rel="stylesheet" />
+    <link href="DatePicker/css/datepicker.css" rel="stylesheet" />
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="ScriptsContent" runat="Server">
+    <%: Scripts.Render("~/bundles/dynamicdata/scripts") %>
+    <script src="DatePicker/js/jquery-1.7.1.min.js"></script>
+    <script src="DatePicker/js/jquery-ui-1.8.18.custom.min.js"></script>
+    <script type="text/javascript">
+        function ClosePage() {
+            document.iconnectix.Overlay.close();
+        }
+
+        $(function () {
+            $('.datepicker').datepicker({
+                inline: true,
+                showOtherMonths: true,
+                dateFormat: 'yy-mm-dd',
+                dayNamesMin: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            });
+        });
+
+        //$(document).ready(function() {
+        //    $('input=[type=text]').addClass('form-control dd-control');
+        //    $('select').addClass('form-control dd-control');
+        //});
+
+        function AlertMessage(message) {
+            alert(message);
+        }
+        $('.menu .item').tab();
+
+    </script>
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="Server">
+    <asp:ContentPlaceHolder ID="BonusContent" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+

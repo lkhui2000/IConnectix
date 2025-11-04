@@ -1,0 +1,800 @@
+﻿#RankingContentDevider {
+  background: url(/Image/RankingPageImage/Spotlight.png) top center no-repeat;
+  height: 925px;
+  margin-top: -600px;
+}
+body.RankingContainer {
+  background: url(/Image/RankingPageImage/bgTop.png) top center no-repeat;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -999999;
+  background-color: #030000;
+  word-wrap: break-word;
+  color: #fff;
+}
+#RankingContentContainer {
+  margin: 0 auto;
+  min-height: 250px;
+}
+#RankingContentContainer .menuList {
+  color: white;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+}
+#RankingContentContainer .menuList .menuListItem {
+  background-color: #e4a631;
+  padding: 5px 15px;
+  border-radius: 2px;
+  display: inline;
+  margin-left: 8px;
+}
+#RankingContentContainer .menuList .menuListItem > a {
+  color: #fff;
+  text-decoration: none;
+}
+#RankingContentContainer .menuList .selected {
+  background-color: #1b1b1b;
+  border-top: #757575 2px solid;
+  border-left: #757575 2px solid;
+  border-right: #757575 2px solid;
+}
+#RankingContentContainer .menuList_divider {
+  height: 4px;
+  background-color: #e4a631;
+  width: 1024px;
+  margin: auto;
+  position: relative;
+}
+#RankingContentContainer .rkShadow {
+  text-align: center;
+}
+#RankingContentContainer .rkTitle {
+  text-align: center;
+}
+#RankingContentContainer .rkContent {
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#250b2d+0,15051b+97,15051b+100,2989d8+100,15051b+100 */
+  background: #250b2d;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #250b2d), color-stop(97%, #15051b), color-stop(100%, #15051b), color-stop(100%, #2989d8), color-stop(100%, #15051b));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #250b2d 0%, #15051b 97%, #15051b 100%, #2989d8 100%, #15051b 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#250b2d', endColorstr='#15051b', GradientType=0);
+  /* IE6-9 */
+  text-align: center;
+  min-height: 250px;
+  margin: 0 auto;
+  position: relative;
+  border-top: solid 1px #59455f;
+  width: 1240px;
+}
+#RankingContentContainer .rkContent .imgTitle {
+  float: left;
+  padding-left: 105px;
+  padding-top: 10px;
+}
+#RankingContentContainer .rkContent .textTitle {
+  color: #fce400;
+  text-align: left;
+  padding-top: 20px;
+  font-size: 25px;
+  font-weight: bolder;
+  line-height: 28px;
+}
+#RankingContentContainer .rkContent .textSubTitle {
+  color: #fce400;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bolder;
+  line-height: 20px;
+}
+#RankingContentContainer .rkContent .tblContent {
+  width: 100%;
+}
+#RankingContentContainer .rkContent .tblContent > table.rankChartTbl {
+  width: 1000px;
+  margin: auto;
+  background-color: #fafafa;
+  color: #17061d;
+  font-size: 15px;
+}
+#RankingContentContainer .rkContent .tblContent > table.rankChartTbl > tbody > tr > th {
+  height: 30px;
+  background-color: #871f78;
+  color: #fff;
+  text-align: center;
+  font-weight: bolder;
+  font-size: 18px;
+}
+#RankingContentContainer .rkContent .tblContent > table.rankChartTbl > tbody > tr > td {
+  height: 30px !important;
+  text-align: center;
+  font-weight: bolder;
+  font-size: 14px;
+}
+#RankingContentContainer .rkContent .subTitle {
+  color: #f4db00;
+  font-weight: bolder;
+  font-size: 18px;
+  text-align: left;
+  line-height: 35px;
+}
+#RankingContentContainer .rkContent .description {
+  color: #fff;
+  font-size: 13px;
+  text-align: left;
+  line-height: 20px;
+}
+#RankingContentContainer .rkContent .RankingCurrent {
+  /* float: left; */
+  text-align: left;
+  padding: 20px;
+  padding-left: 20px;
+  min-width: 300px;
+  display: table-cell;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkBG {
+  width: 634px;
+  height: 202px;
+  margin-left: -35px;
+  background: url(/Image/RankingPageImage/bgRankNow.png) no-repeat;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkBG > table {
+  margin: auto;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkBG > table > tbody > tr > th {
+  font-size: 30px;
+  width: 300px;
+  color: #dadada;
+  text-align: center;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkBG > table > tbody > tr > td {
+  background: url(/Image/RankingPageImage/bgFlip.png) center no-repeat;
+  width: 200px;
+  height: 49px;
+  text-align: center;
+  color: #e4a631;
+  font-size: 18px;
+  font-weight: bolder;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkBG > table > tbody > tr > td > span {
+  color: #f5f5f5;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rkTitle_Detail {
+  color: #983261;
+  font-size: 25px;
+  font-weight: bolder;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rk_Detail {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bolder;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter {
+  height: 40px;
+  position: relative;
+  display: block;
+  margin-top: 15px;
+  width: 200px;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar {
+  background: url('../../Image/RankingPageImage/BarBase.png') no-repeat center center;
+  height: 10px;
+  width: 100%;
+  position: absolute;
+  top: 20px;
+  max-width: 200px;
+  padding-left: 5px;
+  padding-right: 5px;
+  background-size: cover;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBar {
+  height: 4px;
+  position: absolute;
+  top: 3px;
+  /* width: 100%; */
+  max-width: 180px;
+  background-color: #8b2d58;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip {
+  position: absolute;
+  z-index: 1030;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0;
+  filter: alpha(opacity=0);
+  visibility: visible;
+  top: -25px;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip.rankingBar-fadein {
+  opacity: 1;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip .rankingBar-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  bottom: -3px;
+  border-width: 5px 5px 0;
+  border-top-color: #8b2d58;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip .rankingBar-tooltip-inner {
+  max-width: 200px;
+  padding: 2px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  background-color: #8b2d58;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue {
+  top: 10px;
+  position: absolute;
+  width: 100%;
+  max-width: 180px;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue .ranking-progress-font-front {
+  display: block;
+  width: 100%;
+  color: #e4a630;
+  font-size: 12px;
+  text-align: right;
+}
+#RankingContentContainer .rkContent .RankingCurrent .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue .ranking-progress-font-end {
+  display: block;
+  width: 100%;
+  color: #e4a630;
+  font-size: 12px;
+  text-align: right;
+}
+#RankingContentContainer .rkContent .RankingCurrent .ranking-normal-text {
+  color: #fff;
+  font-size: 12pt;
+}
+#RankingContentContainer .rkContent .RankingCurrent .ranking-value-text {
+  color: #8b2d58;
+  font-size: 12pt;
+}
+#RankingContentContainer #tblRankingView {
+  position: relative;
+}
+#RankingContentContainer #tblRankingView > table {
+  margin: auto;
+  width: 1024px;
+}
+#RankingContentContainer #tblRankingView > table tr {
+  height: 52px;
+}
+#RankingContentContainer #tblRankingView > table tr th {
+  background: #434343;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(54%, #434343), color-stop(100%, #161616), color-stop(100%, #7db9e8));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#434343', endColorstr='#7db9e8', GradientType=0);
+  /* IE6-9 */
+  color: #fff;
+  text-align: center;
+  font-size: 12pt;
+  border-right: solid #FFFFFF 1px;
+  border-bottom: solid #FFFFFF 1px;
+}
+#RankingContentContainer #tblRankingView > table tr td {
+  background: #434343;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(54%, #434343), color-stop(100%, #161616), color-stop(100%, #7db9e8));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #434343 54%, #161616 100%, #7db9e8 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#434343', endColorstr='#7db9e8', GradientType=0);
+  /* IE6-9 */
+  color: #fff;
+  text-align: center;
+  font-size: 12pt;
+  border-right: solid #FFFFFF 1px;
+  border-bottom: solid #FFFFFF 1px;
+}
+#RankingContentContainer #tblRankingView > table tr th.categoryColumn {
+  color: #fff;
+  background-color: #17061d;
+  font-weight: bolder;
+  font-size: 16pt;
+}
+#RankingContentContainer #tblRankingView > table tr td.categoryColumn {
+  color: #fff;
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+  background: #7d3890;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #17061d 54%, #17061d 100%, #17061d 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(54%, #17061d), color-stop(100%, #17061d), color-stop(100%, #17061d));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #17061d 54%, #17061d 100%, #17061d 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #17061d 54%, #17061d 100%, #17061d 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #17061d 54%, #17061d 100%, #17061d 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #17061d 54%, #17061d 100%, #17061d 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#17061d', endColorstr='#17061d', GradientType=0);
+  /* IE6-9 */
+  font-size: 16pt;
+  font-weight: bolder;
+}
+#RankingContentContainer #tblRankingView > table tr th.highlightColumn {
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+  background: #7d3890;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(54%, #7d3890), color-stop(100%, #161616), color-stop(100%, #7db9e8));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#7d3890', endColorstr='#7db9e8', GradientType=0);
+  /* IE6-9 */
+}
+#RankingContentContainer #tblRankingView > table tr td.highlightColumn {
+  /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#7d3890+54,161616+100,7db9e8+100 */
+  background: #7d3890;
+  /* Old browsers */
+  background: -moz-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(54%, #7d3890), color-stop(100%, #161616), color-stop(100%, #7db9e8));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* Opera 11.10+ */
+  background: -ms-linear-gradient(top, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* IE10+ */
+  background: linear-gradient(to bottom, #7d3890 54%, #161616 100%, #7db9e8 100%);
+  /* W3C */
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#7d3890', endColorstr='#7db9e8', GradientType=0);
+  /* IE6-9 */
+}
+#RankingProgressBarResult .rankingheader-bg1 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #A58C66;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  height: 40px;
+  border: 1px solid #ffffff;
+}
+#RankingProgressBarResult .rankingheader-bg2 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #956213;
+  background: url('../../Image/RankingPageImage/bgChosen.png') repeat-x;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  /*border-right: 1px;
+        border-right-color: #fff;
+        border-right-width: 1px;
+        border-right-style: double;*/
+  border: 1px solid #ffffff;
+  height: 40px;
+}
+#RankingProgressBarResult .rankingheader-bg3 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #D08C0D;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  border: 1px solid #ffffff;
+  height: 40px;
+}
+#RankingProgressBarResult .rankingcol-bg1 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #A58C66;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border: 1px solid #ffffff;
+  height: 115px;
+  line-height: 90px;
+}
+#RankingProgressBarResult .rankingcol-bg2 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background: url('../../Image/RankingPageImage/bgBar.png') repeat;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  height: 115px;
+  padding: 10px 40px;
+}
+#RankingProgressBarResult .rankingcol-bg3 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background: url('../../Image/RankingPageImage/bgBar.png') repeat;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
+  height: 115px;
+  padding: 20px 0;
+}
+#RankingProgressBarResult .ranking-normal-text {
+  color: #fff;
+  font-size: 12pt;
+}
+#RankingProgressBarResult .ranking-current-text {
+  color: #D08C0C;
+  font-size: 12pt;
+}
+#RankingProgressBarResult2 .rankingheader-bg1 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #A58C66;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  height: 40px;
+  border: 1px solid #ffffff;
+}
+#RankingProgressBarResult2 .rankingheader-bg2 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #956213;
+  background: url('../../Image/RankingPageImage/bgChosen.png') repeat-x;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  /*border-right: 1px;
+        border-right-color: #fff;
+        border-right-width: 1px;
+        border-right-style: double;*/
+  border: 1px solid #ffffff;
+  height: 40px;
+}
+#RankingProgressBarResult2 .rankingheader-bg3 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #D08C0D;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  padding-top: 6px;
+  text-align: center;
+  border: 1px solid #ffffff;
+  height: 40px;
+}
+#RankingProgressBarResult2 .rankingcol-bg1 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background-color: #A58C66;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border: 1px solid #ffffff;
+  height: 150px;
+  line-height: 120px;
+}
+#RankingProgressBarResult2 .rankingcol-bg2 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background: url('../../Image/RankingPageImage/bgBar.png') repeat;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  height: 150px;
+  padding: 20px 40px;
+}
+#RankingProgressBarResult2 .rankingcol-bg3 {
+  width: 33.33%;
+  display: block;
+  float: left;
+  background: url('../../Image/RankingPageImage/bgBar.png') repeat;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: bolder;
+  text-align: center;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
+  height: 150px;
+  padding: 40px 0;
+}
+#RankingProgressBarResult2 .ranking-normal-text {
+  color: #fff;
+  font-size: 12pt;
+}
+#RankingProgressBarResult2 .ranking-current-text {
+  color: #D08C0C;
+  font-size: 12pt;
+}
+#MRankingContentContainer {
+  color: #ffffff;
+  padding: 10px;
+}
+#MRankingContentContainer > .menuList > div {
+  display: inline-block;
+}
+#MRankingContentContainer > .menuList > div > a {
+  font-size: 15px;
+  text-align: center;
+  background-color: #511b64;
+  color: #fff;
+  display: block;
+  padding: 5px;
+  min-width: 80px;
+  margin: 1px;
+}
+#MRankingContentContainer > .menuList > div > a:hover {
+  color: #D99008;
+}
+#MRankingContentContainer .rankContent1 > div:nth-child(1) p {
+  color: #ce89d5;
+  text-align: right;
+  font-size: 30px;
+  font-weight: bold;
+}
+#MRankingContentContainer .rankContent1 > div:nth-child(2) p {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: right;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse {
+  margin: 2px;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse > a.btn.btn-default {
+  background-color: #17081f;
+  color: #f7ad3f;
+  border-color: #471a62;
+  padding: 5px 10px;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse > a > i {
+  float: right;
+  color: #ffffff;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse > div table {
+  width: 100%;
+  margin: 0 auto;
+  background-color: #471a62;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse > div table th {
+  text-align: center;
+  color: #f7ad3f;
+  border: 1px solid #7835a0;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+#MRankingContentContainer .rankContent2 > .itemCollapse > div table td {
+  text-align: center;
+  color: #ffffff;
+  border: 1px solid #7835a0;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+#MRankingContentContainer .rankContent3 p {
+  color: #ffffff;
+}
+#MRankingContentContainer .rankContent3 > div > div:nth-child(2) {
+  padding: 10px;
+}
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr > th:nth-child(1),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr td:nth-child(1),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr > th:nth-child(2),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr td:nth-child(2) {
+  width: 30%;
+}
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr > th:nth-child(3),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr td:nth-child(3),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr > th:nth-child(4),
+#MRankingContentContainer .rankOuter1 > .rankContent2 > .itemCollapse > div > table tr td:nth-child(4) {
+  width: 20%;
+}
+#MRankingContentContainer .rankOuter2 > .rankContent2 > .itemCollapse > div > table th,
+#MRankingContentContainer .rankOuter2 > .rankContent2 > .itemCollapse > div > table td {
+  width: 33%;
+}
+#MRankingContentContainer .mRPCC1 > p {
+  font-weight: bold;
+  color: #D99008;
+  font-size: 30px;
+}
+#MRankingContentContainer .mRPCC2 > p {
+  text-align: right;
+}
+#MRankingContentContainer .mRPCC2 > p > span {
+  font-size: 30px;
+  font-weight: bold;
+}
+#MRankingContentContainer .mRPCC2 > p > span:nth-child(1) {
+  color: #f7a6fd;
+}
+#MRankingContentContainer .mRPCC2 > p > span:nth-child(2) {
+  color: #D99008;
+}
+#MRankingContentContainer .mRPCC3 > table {
+  margin: 0 auto;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(1) {
+  min-width: 100px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(1) > span {
+  font-size: 14px;
+  font-weight: bold;
+  color: #D99008;
+  margin-top: -33px;
+  display: block;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) > div {
+  width: 200px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter {
+  height: 70px;
+  position: relative;
+  display: block;
+  width: 200px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar {
+  background: url('../../Image/RankingPageImage/BarBase.png') no-repeat center center;
+  height: 10px;
+  width: 100%;
+  position: absolute;
+  top: 30px;
+  max-width: 200px;
+  padding-left: 5px;
+  padding-right: 5px;
+  background-size: cover;
+  border-radius: 10px;
+  border: 1px solid #8b2d58;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBar {
+  height: 4px;
+  position: absolute;
+  top: 2px;
+  /* width: 100%; */
+  max-width: 190px;
+  background-color: #8b2d58;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0;
+  filter: alpha(opacity=0);
+  visibility: visible;
+  top: -25px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip.rankingBar-fadein {
+  opacity: 1;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip .rankingBar-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  bottom: -3px;
+  border-width: 5px 5px 0;
+  border-top-color: #8b2d58;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingBar-tooltip .rankingBar-tooltip-inner {
+  max-width: 200px;
+  padding: 1px 5px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  background-color: #8b2d58;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue {
+  top: 10px;
+  position: absolute;
+  width: 100%;
+  max-width: 190px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue .ranking-progress-font-front {
+  display: block;
+  width: 100%;
+  color: #e4a630;
+  font-size: 12px;
+  text-align: right;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .rankingProgressBarOuter .rankingLoadingProgressBaseBar .rankingLoadingProgressBarValue .ranking-progress-font-end {
+  display: block;
+  width: 100%;
+  color: #e4a630;
+  font-size: 12px;
+  text-align: right;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .ranking-normal-text {
+  color: #fff;
+  font-size: 12px;
+  display: inline-block;
+  padding: 1px;
+}
+#MRankingContentContainer .mRPCC3 > table > tbody > tr > td:nth-child(2) .ranking-value-text {
+  color: #8b2d58;
+  font-size: 14px;
+  display: inline-block;
+  padding: 1px;
+}
+#MRankingContentContainer .mRPCC4 > a {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+#MRankingContentContainer .mRPCC5 > p {
+  color: #ffffff;
+  text-align: center;
+}
+/*# sourceMappingURL=RankingPageCSS.css.map */

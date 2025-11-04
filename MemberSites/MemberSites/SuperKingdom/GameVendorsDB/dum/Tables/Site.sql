@@ -1,0 +1,5 @@
+﻿CREATE TABLE [dum].[Site] (
+    [Name] NVARCHAR (50) NOT NULL,
+    CONSTRAINT [PK_Site] PRIMARY KEY CLUSTERED ([Name] ASC)
+);
+

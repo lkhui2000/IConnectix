@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e8d94ded51ea49b78a17107eeb7de901" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Language" Width="1.5" PointX="8.25" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Merchant" Width="1.5" PointX="8.25" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Nation" Width="1.5" PointX="6" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Timezone" Width="1.5" PointX="6" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.TransferImage" Width="1.5" PointX="12.75" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.TransferStatus" Width="1.5" PointX="8.25" PointY="13.5" IsExpanded="true" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Merchant_Offline_Nation" ManuallyRouted="false" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Merchant_Offline_Timezone" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.BankAccount" Width="1.5" PointX="6" PointY="8.25" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.MerchantBankAccount" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Transfer" Width="1.5" PointX="10.5" PointY="6.125" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_BankAccount" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Language" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Merchant" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_TransferStatus" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_TransferImage_Offline_Transfer" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Bank" Width="1.5" PointX="3.75" PointY="8.5" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Currency" Width="1.5" PointX="3.75" PointY="11.625" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_BankAccount_Offline_Bank" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Bank" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_BankAccount_Currency" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Transfer_Currency" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.Deposit" Width="2.125" PointX="13.5" PointY="12" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_Bank" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_Currency" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_Merchant" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_TransferStatus" />
+        <EntityTypeShape EntityType="OfflinePaymentGatewayModel.TransferMethod" Width="1.5" PointX="0.75" PointY="0.875" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_TransferMethod" />
+        <AssociationConnector Association="OfflinePaymentGatewayModel.FK_Deposit_BankAccount" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

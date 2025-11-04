@@ -1,0 +1,1867 @@
+﻿@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+@import "SK88Variable.less";
+
+@-webkit-keyframes blink_bg {
+    from {
+        background-color: #ff0;
+    }
+
+    to {
+        background-color: #E4A630;
+    }
+}
+
+@-moz-keyframes blink_bg {
+    from {
+        background-color: #ff0;
+    }
+
+    to {
+        background-color: #E4A630;
+    }
+}
+
+@-ms-keyframes blink_bg {
+    from {
+        background-color: #ff0;
+    }
+
+    to {
+        background-color: #E4A630;
+    }
+}
+
+@-o-keyframes blink_bg {
+    from {
+        background-color: #ff0;
+    }
+
+    to {
+        background-color: #E4A630;
+    }
+}
+
+@keyframes blink_bg {
+    from {
+        background-color: #ff0;
+    }
+
+    to {
+        background-color: #E4A630;
+    }
+}
+
+@-webkit-keyframes blink {
+    from {
+        color: #ff0;
+    }
+
+    to {
+        color: white;
+    }
+}
+
+@-moz-keyframes blink {
+    from {
+        color: #ff0;
+    }
+
+    to {
+        color: white;
+    }
+}
+
+@-ms-keyframes blink {
+    from {
+        color: #ff0;
+    }
+
+    to {
+        color: white;
+    }
+}
+
+@-o-keyframes blink {
+    from {
+        color: #ff0;
+    }
+
+    to {
+        color: white;
+    }
+}
+
+@keyframes blink {
+    from {
+        color: #ff0;
+    }
+
+    to {
+        color: white;
+    }
+}
+
+.blink_me {
+    color: #ff0;
+    -webkit-animation: blink 0.5s infinite;
+    -moz-animation: blink 0.5s infinite;
+    -ms-animation: blink 0.5s infinite;
+    -o-animation: blink 0.5s infinite;
+    animation: blink 0.5s infinite;
+}
+
+.blink_bg {
+    color: #ff0;
+    -webkit-animation: blink_bg 0.5s infinite;
+    -moz-animation: blink_bg 0.5s infinite;
+    -ms-animation: blink_bg 0.5s infinite;
+    -o-animation: blink_bg 0.5s infinite;
+    animation: blink_bg 0.5s infinite;
+}
+
+///Overwrite Default all put inside BODY tag apply to all
+body {
+    background-color: #030000;
+    font-family: @defaultFontFamily;
+    font-size: 12px;
+    color: #000000; //CHANGETHIS
+    min-width: 320px; //at least IPHONE5 size
+    padding-top: 28px;
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: @defaultFontFamily;
+        color: #000000;
+    }
+
+    p {
+        font-family: @defaultFontFamily;
+        color: #000000; //CHANGETHIS
+        margin: 0;
+    }
+
+    .form-control {
+        font-family: @defaultFontFamily;
+        color: #000000; //CHANGETHIS
+        font-size: 12px;
+    }
+
+    .form-group {
+        margin-top: 7px;
+        margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+        max-width: none;
+    }
+
+    a {
+        cursor: pointer;
+        font-family: @defaultFontFamily;
+    }
+
+    hr {
+        border-top: 1px solid #e4a631;
+    }
+
+    .row {
+        padding: 0;
+        margin: 0;
+    }
+    //Default Navigation Bar Style
+    //Overwrite Default nav > li hover color
+    .nav .open {
+        > a, > a:hover, > a:focus {
+            background-color: @defaultOrangeColor;
+        }
+    }
+
+    .nav > li {
+        > a:hover {
+            background-color: @defaultOrangeColor;
+        }
+
+        > a:focus {
+            background-color: transparent;
+        }
+    }
+    //Overwrite when small size collapes border line color
+    .navbar-toggle {
+        border: 1px solid #ffffff;
+
+        .icon-bar {
+            border: 1px solid #ffffff;
+        }
+    }
+    //Info Page Content Navigation Tab
+    .nav-pills {
+        > li {
+            &.active {
+                > a,
+                > a:hover,
+                > a.focus {
+                    background-color: @defaultOrangeColor;
+                }
+            }
+
+            > a {
+                border-radius: 0;
+                border: 1px solid #e5e5e5;
+                color: #000000;
+            }
+        }
+    }
+}
+
+.bodyFixed1024 {
+    min-width: 1024px;
+    margin: 0 auto;
+}
+//Ovewrite General Custome apply for whole page
+.btn-default {
+    font-family: @defaultFontFamily;
+    background-color: @defaultOrangeColor;
+    color: #ffffff;
+    border-radius: 0px;
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    min-width: 100px;
+
+    &:hover {
+        background-color: #e2a021;
+    }
+
+    &.btn-green {
+        background-color: #8FBC23;
+
+        &:hover {
+            background-color: #8FBC23;
+        }
+    }
+}
+
+//Customize for Member Info Page
+.customize-form-label {
+    color: #828282; //CHANGETHIS
+}
+
+.customize-form-control {
+    display: block;
+    width: 100%;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.428571429;
+    color: #555;
+    vertical-align: middle;
+    background-color: #fff;
+    border: 1px solid #E4A630;
+    border-radius: 0px;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+}
+
+/*HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS HEADER CSS */
+
+/*_LoginPartial*/
+#navFixedTop {
+    .navbar {
+        border: 0;
+        margin: 0;
+        min-height: 28px;
+        z-index: 1041;
+
+        .top_header_bg {
+            background: url('../../Image/HomePageImage/top_bar_bg.png') repeat-x;
+            background-size: contain;
+        }
+
+        .navbar-right {
+            margin: 0;
+        }
+    }
+
+    #_LoginPartialContainer {
+        max-width: 1024px;
+        margin: auto;
+
+        .navbar-collapse.collapse {
+            padding: 0;
+        }
+
+        .collapseInner {
+            margin-bottom: 20px;
+        }
+
+        .nav {
+            &.navbar-nav {
+                > li > a {
+                    padding: 2px 10px;
+                    min-height: 28px;
+                    color: #ffffff;
+                }
+
+                &.navbar, &.navbar-right {
+                    .innerReloadIcon {
+                        padding: 4px 10px;
+                        cursor: pointer;
+                        min-height: 28px;
+                    }
+
+                    .innerRankingIcon {
+                        height: 24px;
+                        text-align: center;
+                        color: #000;
+
+                        #RankingName {
+                            height: 24px;
+
+                            span {
+                                float: left;
+                                display: block;
+                                min-height: 24px;
+                                margin-right: 5px;
+
+                                &.innerRankingImage {
+                                    width: 24px;
+                                    height: 24px;
+                                    display: block;
+                                    line-height: 25px;
+                                    position: relative;
+                                    top: -2px;
+                                }
+                            }
+                        }
+                    }
+
+                    .imgBreakBar {
+                        height: 28px;
+                    }
+
+                    .hdr_Balance, {
+                        background-color: #E4A630;
+                    }
+                }
+            }
+        }
+
+        #loginForm {
+            li {
+                margin: 1px 2px;
+
+                .form-control {
+                    font-size: @defaultFontSize;
+                    height: auto;
+                    min-height: 26px;
+                    padding-top: 0;
+                    padding-bottom: 0;
+                }
+
+                .btn.btn-default.btn-block.btnLogin {
+                    font-size: @defaultFontSize;
+                    height: auto;
+                    min-height: 26px;
+                    padding-top: 0;
+                    padding-bottom: 0;
+                    min-width: 50px;
+                    width: 100%;
+                    border: 0;
+                }
+            }
+        }
+
+        .dropdown-menu {
+            font-size: @defaultFontSize;
+            min-width: 0;
+            background: #555;
+
+            > li {
+                > a {
+                    color: #ffffff;
+
+                    &:hover, &:focus, &:active {
+                        background-color: @defaultOrangeColor;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@MainNavigationHeight: 110px;
+
+#_MainNavigationBarContainer {
+    max-width: 1024px;
+    margin: 0 auto;
+    height: @MainNavigationHeight;
+    z-index: 1;
+    position: relative;
+    margin-top: 10px;
+
+    .naviLeft {
+        @media (min-width: @screen-sm-min) and (max-width: @screen-sm-max) {
+            display: none !important;
+        }
+
+        @media (min-width: @screen-md-min) and (max-width: @screen-md-max) {
+            display: none !important;
+        }
+
+        display: inline-block;
+        height: @MainNavigationHeight;
+
+        > a {
+            display: block;
+            padding: 0;
+            height: 135px;
+
+            > img {
+                height: 100%;
+            }
+        }
+    }
+
+    .naviMiddleOut {
+        @media (max-width: @screen-xs-max) {
+            display: none !important;
+        }
+
+        padding: 10px;
+        display: inline-block;
+        height: @MainNavigationHeight;
+        z-index: 1;
+        position: relative;
+        vertical-align: top;
+        max-width: 700px;
+
+        > table > tbody > tr > td {
+            text-align: center;
+        }
+
+        .naviMiddle {
+            display: inline-block;
+
+            > div {
+                display: inline-block;
+                position: relative;
+
+                > a {
+                    display: block;
+                    min-width: 100px;
+                    padding: 2px;
+                    color: #c69f4b;
+                    font-weight: bolder;
+                    font-size: 15px;
+                    border: 1px solid #5d5d5d;
+                    background-color: #000000;
+                    text-align: center;
+                    text-decoration: none;
+
+                    &.btnRightNav {
+                        background-color: #e4a630;
+                        border: 1px solid #e4a630;
+                        width: 150px;
+                        color: #ffffff;
+                    }
+                }
+
+                > ul {
+                    min-width: 110px;
+                    border: 1px solid rgba(221, 133, 10, 0.85);
+                    color: #fff;
+                    background-color: rgba(221, 133, 10, 0.85);
+                    display: none;
+                    margin: 0;
+                    padding: 0;
+                    position: absolute;
+                    left: 0;
+                    z-index: 2;
+
+                    > li {
+                        float: none;
+                        margin: 0;
+                        padding: 0;
+                        list-style: none;
+                        line-height: 15px;
+                        border-bottom: 1px solid #E4A630;
+
+                        > a {
+                            display: block;
+                            color: #fff !important;
+                            font-size: 15px;
+                            font-style: normal;
+                            font-family: arial;
+                            font-weight: bold;
+                            text-decoration: none;
+                            padding: 5px;
+                        }
+
+                        > a:hover {
+                            color: #FFFFFF !important;
+                            text-decoration: none;
+                            background-color: rgba(0, 0, 0, 0.8);
+                        }
+                    }
+                }
+
+                &:hover {
+                    > ul {
+                        display: block;
+                    }
+                }
+            }
+        }
+
+        .naviMiddle2 {
+            .naviProgress {
+                > a {
+                    > ul {
+                        width: 100%;
+
+                        > li {
+                            float: none;
+                            display: inline-block;
+                            padding: 0 1px;
+                            min-width: 150px;
+                            background: url('../../Image/HomePageImage/progressbar_base.png') no-repeat;
+
+                            > a {
+                                line-height: 30px;
+                                color: #c69f4b;
+                                font-weight: bolder;
+                                font-size: 20px;
+                                padding: 0px 10px;
+                                border: 1px solid #c7c1c1;
+                                background-color: #000000;
+
+                                &:hover {
+                                    color: #fff;
+                                    background-color: #dd850a;
+                                }
+
+                                > i {
+                                    vertical-align: middle;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .naviProgressTitle {
+                > a {
+                    > ul {
+                        width: 100%;
+
+                        > li {
+                            float: none;
+                            display: inline-block;
+                            padding: 0 1px;
+                            min-width: 145px;
+                            color: #fff;
+                            margin: auto;
+                            text-align: center;
+                            margin-right: 5px;
+                            background-color: #232631;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .meterBar {
+        height: 5px;
+        position: relative;
+        margin: 11px 35px 15px 10px;
+        background: #8E8E8B;
+        -moz-border-radius: 25px;
+        -webkit-border-radius: 25px;
+        border-radius: 25px;
+        /* padding: 10px; */
+        -webkit-box-shadow: inset 0 -1px 1px rgba(255,255,255,0.3);
+        -moz-box-shadow: inset 0 -1px 1px rgba(255,255,255,0.3);
+        box-shadow: inset 0 -1px 1px rgba(255,255,255,0.3);
+        width: 100px;
+    }
+
+    .meterBar > span {
+        display: block;
+        height: 100%;
+        -webkit-border-top-right-radius: 8px;
+        -webkit-border-bottom-right-radius: 8px;
+        -moz-border-radius-topright: 8px;
+        -moz-border-radius-bottomright: 8px;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        -webkit-border-top-left-radius: 20px;
+        -webkit-border-bottom-left-radius: 20px;
+        -moz-border-radius-topleft: 20px;
+        -moz-border-radius-bottomleft: 20px;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+        background-color: rgb(43,194,83);
+        background-image: -webkit-gradient( linear, left bottom, left top, color-stop(0, rgb(43,194,83)), color-stop(1, rgb(84,240,84)) );
+        background-image: -moz-linear-gradient( center bottom, rgb(43,194,83) 37%, rgb(84,240,84) 69% );
+        -webkit-box-shadow: inset 0 2px 9px rgba(255,255,255,0.3), inset 0 -2px 6px rgba(0,0,0,0.4);
+        -moz-box-shadow: inset 0 2px 9px rgba(255,255,255,0.3), inset 0 -2px 6px rgba(0,0,0,0.4);
+        box-shadow: inset 0 2px 9px rgba(255,255,255,0.3), inset 0 -2px 6px rgba(0,0,0,0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .meterBar > span:after, .animate > span > span {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background-image: -webkit-gradient(linear, 0 0, 100% 100%, color-stop(.25, rgba(255, 255, 255, .2)), color-stop(.25, transparent), color-stop(.5, transparent), color-stop(.5, rgba(255, 255, 255, .2)), color-stop(.75, rgba(255, 255, 255, .2)), color-stop(.75, transparent), to(transparent) );
+        background-image: -moz-linear-gradient( -45deg, rgba(255, 255, 255, .2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .2) 50%, rgba(255, 255, 255, .2) 75%, transparent 75%, transparent );
+        z-index: 1;
+        -webkit-background-size: 50px 50px;
+        -moz-background-size: 50px 50px;
+        background-size: 50px 50px;
+        -webkit-animation: move 2s linear infinite;
+        -moz-animation: move 2s linear infinite;
+        -webkit-border-top-right-radius: 8px;
+        -webkit-border-bottom-right-radius: 8px;
+        -moz-border-radius-topright: 8px;
+        -moz-border-radius-bottomright: 8px;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        -webkit-border-top-left-radius: 20px;
+        -webkit-border-bottom-left-radius: 20px;
+        -moz-border-radius-topleft: 20px;
+        -moz-border-radius-bottomleft: 20px;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+        overflow: hidden;
+    }
+
+    .animate > span:after {
+        display: none;
+    }
+
+    @-webkit-keyframes move {
+        0% {
+            background-position: 0 0;
+        }
+
+        100% {
+            background-position: 50px 50px;
+        }
+    }
+
+    @-moz-keyframes move {
+        0% {
+            background-position: 0 0;
+        }
+
+        100% {
+            background-position: 50px 50px;
+        }
+    }
+
+    .red > span {
+        background-color: #f0a3a3;
+        background-image: -moz-linear-gradient(top, #ff0000, #ff0000);
+        background-image: -webkit-gradient(linear,left top,left bottom,color-stop(0, #f0a3a3),color-stop(1, #f42323));
+        background-image: -webkit-linear-gradient(#ff0000, #ff0000);
+    }
+
+    .nostripes > span > span, .nostripes > span:after {
+        -webkit-animation: none;
+        -moz-animation: none;
+        background-image: none;
+    }
+
+    .barMeterText {
+        width: 25px;
+        float: right;
+        margin-top: -8px;
+        margin-right: -25px;
+        font-size: 6pt;
+        font-weight: bolder;
+        color: #000;
+    }
+}
+
+#_ddlMainNavigationBar {
+    //Collapse Main Navigation Bar
+    @media (max-width: @screen-xs-max) {
+        display: normal;
+    }
+
+    @media (min-width: @screen-sm-min) and (max-width: @screen-sm-max) {
+        display: none;
+    }
+
+    @media (min-width: @screen-md-min) and (max-width: @screen-md-max) {
+        display: none;
+    }
+
+    @media (min-width: @screen-lg-min) {
+        display: none;
+    }
+}
+/*BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS BODY CSS */
+@import "HomePageCSS.less";
+@import "SportbookPageCSS.less";
+@import "CasinoPageCSS.less";
+@import "SlotPageCSS.less";
+/*@import "KenoPageCSS.less";*/
+@import "PromotionPageCSS.less";
+@import "RankingPageCSS.less";
+@import "PaymentPageCSS.less";
+@import "RebatePageCSS.less";
+
+//TEMP OBSOLETE//
+#MemberRebateClaimContainer {
+    max-width: 1024px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    min-height: 600px;
+
+    #divMemberRebateClaim {
+        .rebatePartitionTitle {
+            background-color: @defaultOrangeColor;
+            padding-left: 10px;
+            margin-bottom: 10px;
+
+            h5 {
+                color: #ffffff;
+            }
+        }
+
+        #divMemberRebateReleased {
+            th, td {
+                text-align: center;
+            }
+        }
+
+        #divSearchMemberRebateHistory {
+            div {
+                padding: 0;
+            }
+
+            table {
+                width: 100%;
+
+                th, td {
+                    text-align: center;
+                }
+            }
+        }
+
+        #divMemberRebateHistory {
+            #tableMemberRebateHistory {
+                th {
+                    background-color: #A1A1A1;
+                }
+            }
+        }
+    }
+}
+
+//STILL USING
+#ResetPasswordContainer {
+    max-width: 1024px;
+    margin: 0 auto;
+
+    .rtpTitle {
+        color: #aa7b00;
+        font-size: 30px;
+        margin: 5px 0;
+    }
+
+    .rtpSubTitle {
+        color: #ffffff;
+        font-size: 18px;
+        margin: 5px 0;
+    }
+
+    .customize-form-control {
+        max-width: 200px;
+    }
+}
+
+#ResetPasswordConfirmationContainer {
+    max-width: 1024px;
+    margin: 0 auto;
+
+    .rtpTitle {
+        color: #aa7b00;
+        font-size: 30px;
+        margin: 5px 0;
+    }
+
+    .rtpSubTitle {
+        color: #ffffff;
+        font-size: 18px;
+        margin: 5px 0;
+    }
+}
+//PageHeaderTitleTable//REMOVE IT AFTER FRONTCALL DEPOSIT MAIL AND REBATECLAIM
+table.PageHeaderTitleTable {
+    width: 100%;
+    margin: 0 auto;
+
+    td {
+        background-color: #E0E0E0; //#fef1c7;
+        padding: 0;
+
+        &:nth-child(1) {
+            padding-left: 20px;
+
+            h3 {
+                margin: 0;
+                color: #9B9B9B;
+            }
+        }
+
+        &:nth-child(2) {
+            #_LiveChatContainer {
+                float: right;
+
+                a {
+                    font-size: 12px;
+                    //border: 0;
+                    width: 120px;
+                }
+            }
+        }
+    }
+}
+//REGISTER PAGE FORM LABEL
+.RequiredStarPosition {
+    color: #ff0000;
+    line-height: 30px;
+    font-family: cursive;
+}
+//FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS FOOTER CSS
+//_ModalDialog//POP UP MODAL DIALOG CSS
+#smallModal, #confirmModal {
+    > .modal-dialog {
+        > .modal-content {
+            padding: 0;
+
+            .modal-body {
+                padding: 5px 10px;
+            }
+
+            .modal-footer {
+                margin-top: 0;
+                padding: 15px 10px;
+            }
+        }
+    }
+}
+//_PartialFooter
+#_PartialFooterContainer {
+    margin-top: 66px;
+    z-index: 1;
+    position: relative;
+
+    #FootPartialTop {
+        a {
+            color: #fff;
+            font-size: 15px;
+        }
+    }
+
+    #FootPartialMiddle {
+        max-width: 1024px;
+        margin: auto;
+        font-size: 17px;
+
+        td {
+            background-color: transparent;
+            color: #fff;
+        }
+    }
+
+    #FootPartialBottom {
+        > div {
+            display: table;
+            width: 100%;
+            height: 80px;
+
+            > div {
+                display: table-cell;
+                vertical-align: middle;
+            }
+        }
+    }
+
+    img {
+        width: 141px;
+        height: 28px;
+    }
+
+    a.eightyage {
+        background: url('../../Image/FooterImage/18.jpg') no-repeat;
+        width: 23px;
+        height: 23px;
+        display: -webkit-box;
+        display: block;
+    }
+
+    a.CG {
+        background: url('../../Image/FooterImage/CG.jpg') no-repeat;
+        width: 19px;
+        height: 24px;
+        display: -webkit-box;
+        display: block;
+
+        :hover {
+            background: url('../../Image/FooterImage/chinapay.jpg') no-repeat;
+        }
+    }
+
+    a.chinapay {
+        background: url('../../Image/FooterImage/chinapay.jpg') no-repeat;
+        width: 37px;
+        height: 24px;
+        display: -webkit-box;
+        display: block;
+        margin-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    a.icra {
+        background: url('../../Image/FooterImage/ICRA.png') no-repeat;
+        width: 68px;
+        height: 35px;
+        display: -webkit-box;
+        display: block;
+    }
+
+    a.L2 {
+        background: url('../../Image/FooterImage/L2.jpg') no-repeat;
+        width: 27px;
+        height: 34px;
+        display: -webkit-box;
+        display: block;
+        margin-left: 10px;
+    }
+
+    a.playtech {
+        background: url('../../Image/FooterImage/playtech.png') no-repeat;
+        width: 62px;
+        height: 14px;
+        display: -webkit-box;
+        display: block;
+    }
+
+    a.GC {
+        background: url('../../Image/FooterImage/CG.jpg') no-repeat;
+        width: 31px;
+        height: 21px;
+        display: -webkit-box;
+        display: block;
+    }
+
+    a.GP {
+        background: url('../../Image/FooterImage/Gameplay.png') no-repeat;
+        width: 62px;
+        height: 13px;
+        display: -webkit-box;
+        display: block;
+    }
+}
+
+#_FooterPartialSimpleContainer {
+    min-height: 50px;
+}
+// ERROR PAGE FOR DEKSTOP
+body.bodyError {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.errorPage {
+    color: #ffffff;
+    max-width: 600px;
+    min-width: 320px;
+    min-height: 736px;
+    margin: 0 auto;
+    padding: 10px;
+
+    h3 {
+        color: #e4a630;
+    }
+
+    .tableIcon {
+        margin: 0 auto;
+
+        .titleImg {
+            max-width: 320px;
+            width: 100%;
+        }
+
+        p {
+            color: #ffffff;
+        }
+    }
+
+    .outerIcon {
+        margin: 0 auto;
+    }
+
+    .innerIcon {
+        margin: 0 auto;
+        min-width: 100px;
+        width: 100%;
+        text-align: center;
+
+        tr td > div {
+            font-size: 13px;
+        }
+    }
+}
+
+//Revamp
+@import "HelpPageCSS.less";
+
+//WISH LIST EVENT FOR DEKSTOP VERSION
+#WishListOuterContainer {
+    min-width: 1024px;
+    min-height: 700px;
+    background-color: #000000;
+    background: url('../../Image/EventPageImage/landingBg01.jpg') no-repeat center center;
+    //border: 1px solid yellow;
+    &.landingBgWish_01 {
+        background: url('../../Image/EventPageImage/landingBgWish_01.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_02 {
+        background: url('../../Image/EventPageImage/landingBgWish_02.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_03 {
+        background: url('../../Image/EventPageImage/landingBgWish_03.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_04 {
+        background: url('../../Image/EventPageImage/landingBgWish_04.jpg') no-repeat center center;
+    }
+
+    #WishListInnerContainer {
+        width: 1024px;
+        margin: 0 auto;
+        //border: 1px solid red;
+        .imgBrandLogo {
+            width: 250px;
+            margin-bottom: -30px;
+        }
+
+        .imgSlogan {
+            width: 400px;
+            margin-bottom: 30px;
+        }
+        ///WISH LIST CSS
+        .wlList {
+            display: inline-flex;
+
+            input[type=radio].css-checkbox {
+                display: none;
+            }
+
+            input[type=radio].css-checkbox + label.css-label {
+                height: 80px;
+                display: inline-block;
+                vertical-align: middle;
+                cursor: pointer;
+                width: 80px;
+                background-position: -2px 2px;
+            }
+
+            input[type=radio].css-checkbox:checked + label.css-label {
+                background-position: -87px 2px;
+            }
+
+            p.css-p {
+                color: #ffffff;
+                font-size: 25px;
+                font-weight: bold;
+            }
+
+            label.css-label {
+                background-image: url('../../Image/EventPageImage/wishList_CheckBox.png');
+                background-repeat: no-repeat;
+                -webkit-touch-callout: none;
+                -webkit-user-select: none;
+                -khtml-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+
+            > div {
+                margin: 0 10px;
+            }
+        }
+        //WISH LIST ITEM
+        .imgWishListItem {
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: block;
+            width: 150px;
+            height: 150px;
+            background-image: url('../../Image/EventPageImage/wishList_Item.png');
+            margin-bottom: -20px;
+
+            &.item1 {
+                background-position: -8px -8px;
+            }
+
+            &.item2 {
+                background-position: -190px -8px;
+            }
+
+            &.item3 {
+                background-position: -380px -8px;
+            }
+
+            &.item4 {
+                background-position: -570px -8px;
+            }
+        }
+
+        .divSkipPage {
+            > a {
+                background-color: #0E222D;
+                padding: 5px;
+                margin: 0 auto;
+                margin-top: 30px;
+                color: #ffffff;
+                font-weight: bold;
+                font-size: 40px;
+                width: 500px;
+                cursor: pointer;
+                text-decoration: none;
+                display: block;
+            }
+        }
+    }
+}
+
+#WishListFormOuterContainer {
+    min-width: 1024px;
+    min-height: 700px;
+
+    &.landingBgWish_01 {
+        background: url('../../Image/EventPageImage/landingBgWish_01.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_02 {
+        background: url('../../Image/EventPageImage/landingBgWish_02.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_03 {
+        background: url('../../Image/EventPageImage/landingBgWish_03.jpg') no-repeat center center;
+    }
+
+    &.landingBgWish_04 {
+        background: url('../../Image/EventPageImage/landingBgWish_04.jpg') no-repeat center center;
+    }
+
+    #WishListFormInnerContainer {
+        width: 1024px;
+        margin: 0 auto;
+        padding-top: 50px;
+
+        .imgSlogan2 {
+            width: 500px;
+        }
+
+        .formOuterContainer {
+            width: 500px;
+            height: 300px;
+            margin: 0 auto;
+            margin-top: 50px;
+
+            .formContainer {
+                background: rgba(255,255,255,0.2);
+                margin: 0 auto;
+                padding: 10px;
+
+                input {
+                    width: 100%;
+                    font-size: 18px;
+
+                    &.wishListTxtBox {
+                        padding: 10px 10px;
+                        margin: 10px 0;
+                    }
+                }
+
+                .text-danger.wishListTxtBox {
+                    background-color: @defaultOrangeColor;
+                    width: 100%;
+                    display: block;
+                    font-size: 14px;
+                }
+            }
+
+            input.wishListButton {
+                background-color: @defaultOrangeColor;
+                width: 100%;
+                border: 0;
+                color: #ffffff;
+                font-size: 40px;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+#WishListResult {
+    min-width: 1024px;
+    background-color: #E4A630;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+    border: 1px solid #a97616;
+
+    span {
+        padding: 30px;
+        display: block;
+    }
+}
+
+//DEKSTOP LAYOUT CSS
+#_desktopLayout {
+    //METHOD CSS WHICH EXIST AT _mobileLayout
+    #RegisterContainer {
+        max-width: 1024px;
+        margin: 0 auto;
+
+        .registerForm {
+            .registerTitle_1 {
+                color: @defaultOrangeColor;
+                font-size: 24px;
+            }
+
+            .registerTitle_2 {
+                //color: orange;
+                color: #C5C2C2;
+            }
+
+            .register_dashLine {
+                border-bottom: 2px;
+                border-bottom-style: dashed;
+                margin: 15px 0;
+                border-bottom-color: #fff;
+            }
+
+            .btn-custom-register-submit {
+                min-width: 100px;
+                background-color: @defaultOrangeColor;
+                color: #ffffff;
+
+                &:hover {
+                    background-color: #a97616;
+                }
+            }
+        }
+    }
+
+    #ForgotPasswordContainer {
+        max-width: 1024px;
+        margin: 0 auto;
+        min-height: 500px;
+
+        .fgpTitle {
+            color: #e4a630;
+            font-size: 24px;
+            margin: 5px 0;
+        }
+
+        .fgpSubTitle {
+            font-size: 12px;
+            margin: 5px 0;
+            color: #c5c2c2;
+        }
+
+        .fpLabel {
+            text-align: right;
+            color: #828282;
+            //width: 200px;
+        }
+
+        .fpTextBox {
+            max-width: 200px;
+            display: block;
+            width: 100%;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.428571429;
+            color: #555;
+            vertical-align: middle;
+            background-color: #fff;
+            border: 1px solid #e4a630;
+            border-radius: 0;
+        }
+
+        .fpbtn {
+            max-width: 100px;
+        }
+    }
+
+    #ForgotPasswordConfirmContainer {
+        max-width: 1024px;
+        margin: 0 auto;
+
+        .fpcTitle {
+            font-size: 40px;
+            color: #E4A630;
+        }
+
+        .fpcResult {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #E4A630;
+        }
+    }
+}
+//MOBILE LAYOUT CSS
+#_mobileLayoutBody {
+    min-width: 320px;
+    min-height: 480px;
+    margin: 0;
+    padding: 0;
+
+    &.mobileBg {
+        background: url('../../Image/MViewPageImage/mview_Background.jpg');
+        background-attachment: fixed;
+        background-repeat: repeat-x;
+        background-position-x: center;
+    }
+
+    a {
+        text-decoration: none;
+    }
+    //MOBILE VIEW ICON AND IMAGE
+    .mIcon {
+        background-image: url('../../Image/MViewPageImage/mview_IconList.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: block;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0);
+        width: 67px;
+        height: 67px;
+
+        &.mSport {
+            background-position: -8px 0;
+        }
+
+        &.mSport2 {
+            background-position: -77px 0;
+        }
+
+        &.mCasino {
+            background-position: -147px 0;
+        }
+
+        &.mAG {
+            background-position: -282px 0;
+        }
+
+        &.mSlot {
+            background-position: -211px 0;
+        }
+
+        &.mSlot2 {
+            background-position: -350px 0;
+        }
+
+        &.mPromotion {
+            background-position: -421px 0;
+        }
+
+        &.mFavourite {
+            background-position: -493px 0;
+        }
+
+        &.mLiveChat {
+            background-position: -559px 0;
+        }
+
+        &.mLoginKey {
+            display: block;
+            margin: 0 auto;
+            width: 70px;
+            height: 70px;
+            background-position: -647px 0;
+        }
+
+        &.mRanking {
+            display: block;
+            margin: 0 auto;
+            background-position: -688px 0;
+        }
+    }
+
+    .mTIcon {
+        background-image: url('../../Image/MViewPageImage/mview_TinyNavigationIcon.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto;
+        //border: 1px solid #ffffff;
+        &.ftHome {
+            background-position: 0 0;
+        }
+
+        &.ftSearch {
+            background-position: -33px 0;
+        }
+
+        &.ftDeposit {
+            background-position: -63px 0;
+        }
+    }
+
+    #_mobileLayout {
+        min-width: 320px;
+        //min-height: 480px;
+        //COMMON CODE OF MOBILE VIEW
+        #MiddleContainer {
+            min-height: 480px;
+
+            .mGHeader {
+                text-align: center;
+                height: 130px;
+
+                > img {
+                    width: 200px;
+                    margin-left: -50px;
+                }
+            }
+
+            .pageSubTitle {
+                width: 90%;
+                margin: 0 auto;
+                position: relative;
+
+                > div {
+                    text-align: left;
+
+                    &:nth-child(1) {
+                        > img {
+                            width: 150px;
+                        }
+                    }
+
+                    &:nth-child(2) {
+                        font-weight: bold;
+                        color: #f7a6fd;
+                        font-size: 30px;
+                        position: absolute;
+                        right: 0;
+                        top: 50px;
+                    }
+                }
+            }
+            //HEADER
+            #MGameContainer {
+                text-align: center;
+                //overflow: hidden;
+                > div {
+                    display: inline-block;
+                    vertical-align: middle;
+                    text-align: center;
+                    width: 110px;
+                    height: 110px;
+                    margin-top: 10px;
+                    margin-bottom: 20px;
+                    margin-left: 5px;
+                    margin-right: 5px;
+
+                    > a {
+                        //width: 100px;
+                        //height: 100px;
+                        //height: 200px;
+                        display: block;
+                        //position: relative;
+
+                        @leftAndRight: 30px;
+
+                        > span {
+                            //background-color: yellow;
+                            //position: absolute;
+                            //top: 40px;
+                            //left: @leftAndRight;
+                            //right: @leftAndRight;
+                            text-align: center;
+                            font-size: 15px;
+                            color: rgb( 187, 104, 193);
+
+                            > span {
+                                //background-color: red;
+                                //width: 67px;
+                                display: block;
+                                margin: 0 auto;
+                                word-break: break-all;
+                                word-wrap: break-word;
+                            }
+                        }
+                    }
+                }
+            }
+            //METHOD CSS WHICH EXIST AT _dekstopLayout
+            #MLoginContainer {
+                width: 80%;
+                margin: 0 auto;
+                text-align: center;
+
+                .mMOuter {
+                    padding: 10px;
+                    background-color: #141026;
+                    border-width: 1px;
+                    border-color: rgb( 0, 0, 0 );
+                    border-style: solid;
+                    border-radius: 10px;
+
+                    > div {
+                        margin-top: 10px;
+
+                        .text-danger {
+                            font-size: 12px;
+                        }
+                    }
+
+                    .mMOuterTextBox {
+                        padding: 0 10px;
+                        color: #ffffff;
+                        font-size: 12px;
+                        border-width: 1px;
+                        border-style: solid;
+                        border-color: rgb( 81, 27, 100 );
+                        border-radius: 10px;
+                        background-color: rgb( 23, 8, 31 );
+                        /*box-shadow: 0px 2px 0px 0px rgb( 126, 13, 161 );*/
+                        //width: 403px;
+                        height: 40px;
+                    }
+                }
+
+                .mFOuter {
+                    padding: 0 20px;
+                    display: block;
+                    height: 60px;
+
+                    > div {
+                        float: left;
+                        width: 50%;
+                        padding: 0 5px;
+                    }
+                }
+
+                input {
+                    width: 100%;
+                }
+
+                .mBtnLogin {
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: #ffffff;
+                    display: block;
+                    height: 50px;
+                    //width: 200px;
+                    border-width: 1px;
+                    border-color: rgb( 0, 0, 0 );
+                    border-style: solid;
+                    border-radius: 10px;
+                    background: -moz-linear-gradient( 90deg, rgb( 58, 13, 69 ) 0%, rgb( 102, 15, 120 ) 99.487%);
+                    background: -webkit-linear-gradient( 90deg, rgb( 58, 13, 69 ) 0%, rgb( 102, 15, 120 ) 99.487%);
+                }
+
+                .mBtnRegister {
+                    line-height: 50px;
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: #000000;
+                    display: block;
+                    height: 50px;
+                    //width: 100px;
+                    border-width: 1px;
+                    border-color: rgb( 0, 0, 0 );
+                    border-style: solid;
+                    border-radius: 10px;
+                    background: -moz-linear-gradient( 90deg, rgb( 247, 170, 55 ) 0%, rgb( 247, 194, 115 ) 99.487%);
+                    background: -webkit-linear-gradient( 90deg, rgb( 247, 170, 55 ) 0%, rgb( 247, 194, 115 ) 99.487%);
+                }
+
+                .mBtnForgetPassword {
+                    line-height: 50px;
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: #ffffff;
+                    display: block;
+                    height: 50px;
+                    //width: 100px;
+                    border-width: 1px;
+                    border-color: rgb( 0, 0, 0 );
+                    border-style: solid;
+                    border-radius: 10px;
+                    background: -moz-linear-gradient( 90deg, rgb( 150, 2, 2 ) 0%, rgb( 240, 0, 0 ) 100%);
+                    background: -webkit-linear-gradient( 90deg, rgb( 150, 2, 2 ) 0%, rgb( 240, 0, 0 ) 100%);
+                }
+            }
+
+            #MRegisterContainer {
+                color: #ffffff;
+                width: 80%;
+                margin: 0 auto;
+
+                label {
+                    //color:#ffffff;
+                    text-align: right;
+                    height: 40px;
+                    margin: 0;
+                    line-height: 40px;
+                }
+
+                input, select {
+                    padding: 10px;
+                    color: #ffffff;
+                    width: 100%;
+                    border: 1px solid rgb( 81, 27, 100 );
+                    border-radius: 5px;
+                    background-color: rgb( 23, 8, 31 );
+                    //box-shadow: 0 0.07px 0 0 rgb( 126, 13, 161 );
+                    height: 40px;
+                }
+
+                .mRegistrationItem {
+                    padding-bottom: 5px;
+                    min-height: 80px;
+                }
+
+                .btn-MSubmit {
+                    background-color: #660f78;
+                }
+            }
+
+            #ForgotPasswordContainer {
+                max-width: 1024px;
+                margin: 0 auto;
+                //min-height: 500px;
+                padding: 20px;
+
+                .fgpTitle {
+                    color: #ffffff;
+                    font-size: 20px;
+                    margin: 5px 0;
+                }
+
+                .fgpSubTitle {
+                    color: #ffffff;
+                    font-size: 12px;
+                    margin: 5px 0;
+                }
+
+                .fpLabel {
+                    text-align: right;
+                    color: #ffffff;
+                    //width: 200px;
+                }
+
+                .fpTextBox {
+                    padding: 10px;
+                    color: #fff;
+                    width: 100%;
+                    border: 1px solid #511b64;
+                    border-radius: 5px;
+                    background-color: #17081f;
+                    //box-shadow: 0 .07px 0 0 #7e0da1;
+                }
+
+                .fpbtn {
+                    margin-top: 10px;
+                    background-color: #660f78;
+                    color: #ffffff;
+                    border: 1px solid rgb( 81, 27, 100 );
+                    border-radius: 5px;
+                    //box-shadow: 0 0.07px 0 0 rgb( 126, 13, 161 );
+                }
+            }
+
+            #ForgotPasswordConfirmContainer {
+                max-width: 1024px;
+                margin: 0 auto;
+                padding: 20px;
+
+                .fpcTitle {
+                    color: #ffffff;
+                    font-size: 40px;
+                }
+
+                .fpcResult {
+                    margin-top: 20px;
+                    color: #ffffff;
+                    font-size: 18px;
+                }
+            }
+
+            > .slotContainer {
+                .s-products {
+                    margin: 0 auto;
+
+                    .sIcon {
+                        width: 100px;
+                        height: 100px;
+
+                        &.BS {
+                            background-position: -255px 0;
+
+                            &:hover {
+                                background-position: -255px 0;
+                            }
+                        }
+
+                        &.PNG {
+                            background-position: -735px 0;
+
+                            &:hover {
+                                background-position: -735px 0;
+                            }
+                        }
+
+                        &.GP3D {
+                            background-position: -1445px 0;
+
+                            &:hover {
+                                background-position: -1445px 0;
+                            }
+                        }
+
+                        &.AG {
+                            background-position: -970px 0;
+
+                            &:hover {
+                                background-position: -970px 0;
+                            }
+                        }
+                    }
+
+                    > div {
+                        > a:nth-child(1) {
+                            //width: 80px;
+                            font-size: 16px;
+                        }
+
+                        > p:nth-child(2) {
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+        }
+
+        #UpperBottomContainer {
+            margin-top: 20px;
+            margin-bottom: 120px;
+
+            > p {
+                width: 100%;
+                text-align: center;
+                color: #ffffff;
+                font-size: 12px;
+            }
+        }
+
+        #BottomNavigationContainer {
+            min-width: 320px;
+            z-index: 2;
+            position: fixed;
+            bottom: 0;
+            display: inline-block;
+            width: 100%;
+            background-color: #000000;
+            border-top: 1px solid #ffffff;
+
+            table {
+                width: 100%;
+
+                tr td {
+                    width: 50%;
+                    text-align: center;
+
+                    .btmItemL {
+                        margin: 0 auto;
+                        text-align: center;
+
+                        > div {
+                            //width: 30%;
+                            display: inline-block;
+
+                            > a > span {
+                                padding: 10px;
+                                text-align: center;
+                                margin: 0 auto;
+                                display: block;
+                                color: rgb( 187, 104, 193 );
+                            }
+                        }
+                    }
+
+                    .btmItemR {
+                        > div {
+                            width: 50%;
+                            display: inline-block;
+                            float: left;
+
+                            &.bgPurpleL {
+                                background: -moz-linear-gradient( 90deg, rgb( 58, 13, 69 ) 0%, rgb( 102, 15, 120 ) 99.487%);
+                                background: -webkit-linear-gradient( 90deg, rgb( 58, 13, 69 ) 0%, rgb( 102, 15, 120 ) 99.487%);
+
+                                > a {
+                                    color: rgb( 187, 104, 193);
+                                }
+                            }
+
+                            &.bgPurpleR {
+                                background: -moz-linear-gradient( 90deg, rgb( 156, 38, 185 ) 0%, rgb( 192, 78, 215 ) 99.487%);
+                                background: -webkit-linear-gradient( 90deg, rgb( 156, 38, 185 ) 0%, rgb( 192, 78, 215 ) 99.487%);
+
+                                > a {
+                                    color: #000000;
+                                }
+                            }
+
+                            &.bgRedL {
+                                > a {
+                                    color: #ffffff;
+                                }
+
+                                background: -moz-linear-gradient( 90deg, rgb( 150, 2, 2 ) 0%, rgb( 240, 0, 0 ) 100%);
+                                background: -webkit-linear-gradient( 90deg, rgb( 150, 2, 2 ) 0%, rgb( 240, 0, 0 ) 100%);
+                            }
+
+                            > a {
+                                margin: 0 auto;
+                                display: block;
+                                //color: #ffffff;
+                                font-size: 16px;
+                                font-weight: bold;
+                                height: 69px;
+                                line-height: 70px;
+                                text-decoration: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        //COMMON CODE OF MOBILE VIEW
+    }
+}

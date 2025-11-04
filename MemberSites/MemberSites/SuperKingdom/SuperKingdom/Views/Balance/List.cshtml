@@ -1,0 +1,59 @@
+﻿@model IEnumerable<IConnectix.GameCenter.DataModels.MemberBalance>
+
+@using LocalResourse = SuperKingdom.Views.Balance.Resources.List_cshtml;
+
+@{
+    ViewBag.Title = "BalanceList";
+}
+<div id="thisBalanceList">
+    <div class="container-fluid">
+        <div class="row">
+            <table>
+                <tr>
+                    <td colspan="2">
+                        <p>@LocalResourse.lbl_BalanceList</p>
+                    </td>
+                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @(String.IsNullOrEmpty(SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountName)) ? item.VendorAccountName : SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountName))
+                            @if (!item.VendorAccount.Active ?? false)
+                            {
+                                <span>@LocalResourse.lbl_Maintainance</span>
+                            }
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.Amount)
+                        </td>
+                    </tr>
+                }
+
+                <tr>
+                    <td>
+                        @LocalResourse.lbl_TotalBalance
+                    </td>
+                    <td>
+                        <span>@ViewBag.totalBalance</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="row">
+            <input type="button" onclick="reloadWalletList()" value="@LocalResourse.lbl_Refresh" class="btn btn-default btn-block">
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function reloadWalletList() {
+        $.ajax({
+            url: '@Url.Action("List", "Balance")',
+            dataType: "html",
+            success: function (result) {
+                $("#thisBalanceList").html(result);
+            }
+        });
+    }
+</script>

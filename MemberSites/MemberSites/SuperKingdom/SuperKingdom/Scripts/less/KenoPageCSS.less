@@ -1,0 +1,91 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+.kIcon {
+    background-image: url('../../Image/KenoPageImage/kenoIconList.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+
+    &.W88 {
+        background-position: -40px 0;
+
+        &:hover {
+            background-position: -1034px 0;
+        }
+    }
+
+    &.IM {
+        background-position: -2275px 0;
+    }
+
+    &.BM1 {
+        background-position: -2025px 0;
+    }
+
+    &.BM2 {
+        background-position: -2525px 0;
+    }
+}
+
+body.bodyKeno {
+    background: url('../../Image/KenoPageImage/kenoBg1920.jpg') no-repeat top center fixed;
+    background-color: #000000;
+}
+
+#KenoContainerOuter {
+    max-width: 1024px;
+    margin: 0 auto;
+
+    #KenoContainer {
+        max-width: 950px;
+        min-height: 500px;
+        margin: 0 auto;
+
+        .k-products-title {
+            text-align: center;
+
+            img {
+                max-width: 384px;
+                width: 100%;
+            }
+        }
+
+        .k-products {
+            text-align: center;
+
+            > div {
+                > a:nth-child(1) {
+                    background-color: #B13E73;
+                    color: #ffffff;
+                    font-size: 18px;
+                    font-weight: bolder;
+                    width: 120px;
+                    -webkit-border-radius: 5px;
+                    -moz-border-radius: 5px;
+                    border-radius: 5px;
+                    border: 0;
+
+                    &:hover {
+                        background-color: #72284a;
+                    }
+                }
+
+                > p:nth-child(2) {
+                    font-size: 16px;
+                    color: #FFC603;
+                    font-weight: bolder;
+                }
+
+                > p:nth-child(3) {
+                    font-size: 14px;
+                    color: white;
+                    font-weight: bolder;
+                }
+            }
+        }
+    }
+}

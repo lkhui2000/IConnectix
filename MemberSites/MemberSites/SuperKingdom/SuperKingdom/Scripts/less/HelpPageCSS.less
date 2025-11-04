@@ -1,0 +1,335 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+#HelpContentBG {
+    background: url(/Image/RankingPageImage/bgTop.png) top center no-repeat;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -9999;
+    background-color: #030000;
+    //word-wrap: break-word;
+    color: #fff;
+}
+
+.helpContent {
+    min-height: 600px;
+    width: 1024px;
+    margin: 0 auto;
+
+    .helpContentInner {
+        p {
+            margin-top: 5px;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #e4a631;
+        }
+
+        table tr td {
+            color: #ffffff;
+        }
+    }
+
+    .helpContentInnerBottom {
+        margin-top: 15px;
+
+        > div > div {
+            display: inline-block;
+        }
+    }
+}
+
+#HelpHeaderNavigationOuter {
+    //border: 1px solid #ffffff;
+    margin: 0 auto;
+
+    .navItem {
+        color: white;
+        font-size: 15px;
+        font-weight: bolder;
+        //text-align: center;
+        > div {
+            background-color: #e4a631;
+            border-radius: 5px 5px 0px 0px;
+            -moz-border-radius: 5px 5px 0px 0px;
+            -webkit-border-radius: 5px 5px 0px 0px;
+            display: inline-block;
+
+            > a {
+                text-decoration: none;
+                color: #ffffff;
+                display: block;
+                padding: 5px 20px;
+
+                &:hover {
+                    background-color: #e4a631;
+                    border-radius: 5px 5px 0px 0px;
+                    -moz-border-radius: 5px 5px 0px 0px;
+                    -webkit-border-radius: 5px 5px 0px 0px;
+                }
+            }
+
+            &.active {
+                background-color: #000000;
+                border-top: 1px;
+                border-left: 1px;
+                border-right: 1px;
+                border-color: #ffffff;
+                border-style: solid;
+                border-bottom: 0;
+            }
+        }
+    }
+
+    .navItemSpark {
+        width: 100%;
+        height: 4px;
+        background-color: #e4a631;
+        margin: 0 auto;
+    }
+}
+
+#HelpBottomContentDevider {
+    background: url(/Image/RankingPageImage/Spotlight.png) top center no-repeat;
+    height: 925px;
+    margin-top: -600px;
+}
+
+/******* End for all Help/AboutUs/ContactUs Page ********/
+/**** Start for all QA Page *****************/
+
+.left-linksQA {
+    ul {
+        padding: 0;
+        background-color: transparent;
+        max-width: 100px;
+        margin: 0 auto;
+
+        li {
+            list-style: none;
+            cursor: pointer;
+            border: 1px solid #ffffff;
+            text-align: center;
+            padding: 5px;
+
+            &:hover {
+                background-color: #871f78;
+                color: #ffffff;
+                border: 1px solid #871f78;
+            }
+        }
+    }
+}
+
+.right-contentQA {
+    .panel-default {
+        .panel-heading {
+            background-color: #871f78;
+
+            > a {
+                color: #ffffff;
+            }
+        }
+
+        .panel-body {
+            background-color: #fafafa;
+            color: #000000;
+
+            p {
+                color: #000000;
+            }
+
+            li {
+                color: #000000;
+            }
+        }
+    }
+
+    .qa-list {
+        color: darken(@defaultOrangeColor,15%);
+    }
+
+    .table-QA {
+        text-align: center;
+        border: 1px solid #e5e5e5;
+        background-color: #fafafa;
+
+        td {
+            background-color: transparent;
+            border: 1px solid #e5e5e5;
+            padding: 5px;
+            color: #000000 !important;
+        }
+    }
+
+    .table-QA-title {
+        background-color: #545454;
+        border: 1px solid #545454;
+
+        > td {
+            color: white;
+        }
+    }
+
+    .table-qa-deposit-head {
+        text-align: center;
+        background-color: @defaultOrangeColor;
+        color: white;
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    .table-qa-deposit {
+        text-align: center;
+        border: 1px solid @defaultOrangeColor;
+
+        td {
+            background-color: transparent;
+            border: 1px solid @defaultOrangeColor;
+            padding: 5px;
+        }
+    }
+
+    .table-qa-deposit-title {
+        background-color: #545454 !important;
+        border: 1px solid @defaultOrangeColor !important;
+        color: white;
+        font-weight: bold;
+    }
+}
+
+/**** End for all QA Page *****************/
+/**** Start for all Rule Page *****************/
+.rr_content {
+    .left-linksRR {
+        ul {
+            padding: 0;
+            background-color: transparent;
+            max-width: 100px;
+            margin: 0 auto;
+
+            li {
+                list-style: none;
+                cursor: pointer;
+                border: 1px solid #ffffff;
+                text-align: center;
+                padding: 5px;
+
+                &:hover {
+                    background-color: #871f78;
+                    color: #ffffff;
+                    border: 1px solid #871f78;
+                }
+            }
+        }
+
+        .link2-body ul {
+            border: 1px solid @defaultGreyColor_Border;
+
+            li {
+                border: 0;
+            }
+        }
+
+        .link2b {
+            border-top: 1px solid @defaultGreyColor_Background !important;
+            margin-top: -1px;
+
+            li {
+                border: 0;
+
+                &:hover {
+                    background-color: @defaultGreyColor_Background;
+                    color: @defaultOrangeColor;
+                }
+            }
+        }
+    }
+
+    .right-contentRR {
+        .panel-default {
+            .panel-heading {
+                background-color: #871f78;
+
+                > a {
+                    color: #ffffff;
+                }
+            }
+
+            .panel-body {
+                background-color: #fafafa;
+
+                p {
+                    color: #000000;
+                }
+
+                li {
+                    color: #000000;
+                }
+            }
+        }
+
+        .table-RR, .table-AG {
+            border: 1px solid #e5e5e5;
+            margin: 10px 0;
+
+            td {
+                color: #000000;
+                background-color: transparent;
+                border: 1px solid #e5e5e5;
+                padding: 3px 3px 3px 10px;
+            }
+        }
+
+        .table-RR-title, .table-AG-title {
+            background-color: #545454;
+            border: 1px solid #545454;
+
+            > td {
+                color: white;
+                padding: 3px 3px 3px 10px;
+                font-size: 14px;
+                font-weight: bold;
+            }
+        }
+
+        .table-AG-img {
+            border: 0;
+            margin: 10px 0;
+
+            td {
+                background-color: transparent;
+                border: 0;
+                padding: 3px 3px 3px 10px;
+            }
+        }
+    }
+
+    ::-webkit-scrollbar {
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-button {
+        height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #eee;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #545454;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: darken(@defaultOrangeColor,15%);
+    }
+}
+/**** End for all Rule Page *****************/

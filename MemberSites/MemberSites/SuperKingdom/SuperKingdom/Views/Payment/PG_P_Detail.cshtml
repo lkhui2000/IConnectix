@@ -1,0 +1,104 @@
+﻿@model SuperKingdom.Models.PG_P_DetailModel
+@using SuperKingdom.Classes;
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "Profile", menuID = (int)EnumValue.MenuID.PG_P_Detail }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgpd">
+            <div>
+                <table>
+                    <tr>
+                        <td>
+                            <span>
+                                @Html.LabelFor(model => model.Username)：
+                            </span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Username)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>
+                                @Html.LabelFor(model => model.Fullname)：
+                            </span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Fullname)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>@Html.LabelFor(model => model.Email)：</span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Email)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>
+                                @Html.LabelFor(model => model.WechatID)：
+                            </span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.WechatID)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>
+                                @Html.LabelFor(model => model.PhoneNo)：
+                            </span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.PhoneNo)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>
+                                @Html.LabelFor(model => model.RegisteredDate)：
+                            </span>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.RegisteredDate)
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+            <div class="pgpdItem2">如果您需要编辑个人资料，请您联系我们的客服。</div>
+            @if (!Convert.ToBoolean(ViewData["IsVerifiedEmail"]))
+            {
+                <div class="pgpdItem2"><a class="submit_button" type="button" href="javascript:void(0)" onclick="sendActiveEmail()">验证邮箱</a></div>
+            }
+           
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function sendActiveEmail() {
+        $.ajax({
+            type: "GET",
+            url: "/Member/EmailVerification",
+            data: [],
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            cache: false,
+            success: function (r) {
+                if (r.Success) {
+                    bootStrapSmallModal("", "已经发送邮件，请确认绑定邮箱。", null);
+                }
+                else {
+                    bootStrapSmallModal("", "发送失败。", null);
+                }
+            }
+        });
+
+    }
+</script>

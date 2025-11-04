@@ -1,0 +1,365 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+.sIcon {
+    background-image: url('../../Image/SlotPageImage/slotIconList.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    /*background-color: rgba(255,255,255,0.5);*/
+    &.PT {
+        background-position: -22px 5px;
+
+        &:hover {
+            background-position: -201px 5px;
+        }
+    }
+
+    &.PNG {
+        background-position: -1096px -3px;
+
+        &:hover {
+            background-position: -1274px -3px;
+        }
+    }
+
+    &.BS {
+        background-position: -381px 0;
+
+        &:hover {
+            background-position: -560px 0;
+        }
+    }
+
+    &.AGS {
+        background-position: -738px 0;
+
+        &:hover {
+            background-position: -917px 0;
+        }
+    }
+
+    &.IM {
+        background-position: -1808px 0;
+
+        &:hover {
+            background-position: -1986px 0;
+        }
+    }
+
+    &.IMTemp {
+        background-position: -2530px 0;
+    }
+
+    &.AG {
+        background-position: -1452px 2px;
+
+        &:hover {
+            background-position: -1632px 0;
+        }
+    }
+
+    &.GP3D {
+        background-position: -2165px 0;
+
+        &:hover {
+            background-position: -2343px 0;
+        }
+    }
+
+    &.GP3DTemp {
+        background-position: -2705px 0;
+    }
+}
+
+body.bodyGameShareTab {
+    background: url('../../Image/SlotPageImage/slotBg1920.jpg') no-repeat top center fixed;
+    background-color: #000000;
+    /*-webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;*/
+}
+
+.slotContainer {
+    #GameShareTab {
+        margin: 0 auto;
+        text-align: center;
+
+        @media (max-width: @screen-xs-max) {
+            max-width: 1024px;
+        }
+
+        @media (min-width: @screen-sm-min) and (max-width: @screen-sm-max) {
+            max-width: 1024px;
+        }
+
+        @media (min-width: @screen-md-min) and (max-width: @screen-md-max) {
+            max-width: 1024px;
+        }
+
+        @media (min-width: @screen-lg-min) and (max-width: 1366px) {
+            max-width: 1024px;
+        }
+    }
+
+    .s-products-title {
+        text-align: center;
+
+        img {
+            width: 100%;
+            max-width: 384px;
+        }
+    }
+
+    .s-products {
+        margin-top: 20px;
+        text-align: center;
+        display: inline-block;
+
+        > div {
+            text-align: center;
+            display: inline-block;
+            margin-top: 10px;
+
+            > a:nth-child(1) {
+                background-color: #B13E73;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bolder;
+                width: 120px;
+                -webkit-border-radius: 5px;
+                -moz-border-radius: 5px;
+                border-radius: 5px;
+                border: 0;
+
+                &:hover {
+                    background-color: #72284a;
+                }
+            }
+
+            > p:nth-child(2) {
+                color: #e4a630;
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            > p:nth-child(3) {
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .slotJackpotHeader {
+        margin: auto;
+        max-width: 1024px;
+        text-align: center;
+    }
+
+    .slotNavigationOuter, .slotNavigationOuterJP {
+        margin: auto;
+        max-width: 1024px;
+
+        .nav {
+            > li {
+                margin-left: 0;
+                border-top: 1px solid #CBC0A7;
+                border-bottom: 1px solid #CBC0A7;
+                border-right: 1px solid #CBC0A7;
+
+                > a:hover {
+                    background-color: @defaultOrangeColor;
+                }
+            }
+        }
+
+        .slotNavigationInner {
+            background-color: #CBC0A7;
+
+            > ul {
+                border: 1px solid #000000;
+                padding: 2px;
+
+                > li {
+                    background-color: #545A5A;
+
+                    > a {
+                        color: #ffffff;
+
+                        &.slotLinkActive {
+                            background-color: @defaultOrangeColor;
+                        }
+
+                        &.slotLinkActiveJP {
+                            background-color: @defaultOrangeColor;
+                        }
+                    }
+                }
+            }
+        }
+
+        #divGameListing {
+            background-color: transparent;
+
+            .gameItemTable {
+                margin: 0 auto;
+
+                tr td {
+                    background-color: transparent;
+                }
+            }
+
+            .gameItemDiv {
+                //float: left;
+                display: inline-block;
+                border: 3px solid #000000;
+
+                > table {
+                    margin: 0 auto;
+
+                    tr td {
+                        padding: 0;
+                        background-color: #000000;
+                        width: 136px;
+                        text-align: center;
+
+                        .divJackpot {
+                            color: #f0ad4e;
+                            //min-height: 20px;
+                            width: 100%;
+                            font-size: 15px;
+                        }
+
+                        .gameImage {
+                            margin: 0 auto;
+                            width: 134px;
+                            height: 180px;
+                        }
+
+                        > p {
+                            margin: 0;
+                            text-align: center;
+                            font-size: 15px;
+                            color: #f0ad4e;
+                            min-height: 50px;
+                            word-break: break-word;
+                        }
+                    }
+                }
+            }
+
+            .gameItemDiv.PT {
+                > table {
+                    tr td {
+                        .divJackpot {
+                            min-height: 20px;
+                        }
+                    }
+                }
+            }
+
+            .gameItemDiv.IM {
+                > table {
+                    tr td {
+                        .divJackpot {
+                            min-height: 0;
+                        }
+
+                        width: 160px;
+
+                        .gameImage {
+                            width: 148px;
+                            height: 98px;
+                        }
+                    }
+                }
+            }
+
+            .gameItemDiv.AG {
+                > table {
+                    tr td {
+                        .divJackpot {
+                            min-height: 0;
+                        }
+
+                        width: 150px;
+
+                        .gameImage {
+                            width: 150px;
+                            height: 132px;
+                        }
+                    }
+                }
+            }
+
+            .gameItemDiv:hover {
+                border: 3px solid #f0ad4e;
+            }
+        }
+    }
+
+    .slotJackpotSlider {
+        margin: 0 auto;
+        max-width: 1024px;
+
+        #scrollBoxTable {
+            margin: 0 auto;
+        }
+    }
+}
+
+#_GameSlotContainer {
+    #gameJpPool {
+        text-align: center;
+
+        table.JpPoolOuterTable {
+            margin: 0 auto;
+            width: 100%;
+
+            tr td {
+                background-color: #000000;
+                padding: 0;
+
+                > div {
+                    display: inline-block;
+                    min-width: 250px;
+                    margin: 0 auto;
+                }
+            }
+
+            table.JpPoolInnerTable {
+                width: 100%;
+
+                tr td {
+                    background-color: #000000;
+                }
+
+                .subTitle {
+                    color: @defaultOrangeColor;
+                    font-size: 18px;
+                }
+
+                .subName {
+                    color: @defaultOrangeColor;
+                    font-size: 15px;
+                }
+
+                .subAmount {
+                    color: @defaultOrangeColor;
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+
+    p.noItem {
+        text-align: center;
+        color: red;
+        font-size: 16px;
+    }
+}

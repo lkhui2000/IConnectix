@@ -1,0 +1,18 @@
+﻿@using Microsoft.AspNet.Identity
+
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using LocalResourse = SuperKingdom.Views.Home.Resources.Index_cshtml;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<div>
+    @{ Html.RenderAction("MGame", "Game"); }
+</div>
+<script>
+        $(document).ready(function () {
+            if ('@Session["AffSiteCode"]' != '') {
+                window.localStorage.setItem('affCode','@Session["AffSiteCode"]');
+            }
+        });
+</script>

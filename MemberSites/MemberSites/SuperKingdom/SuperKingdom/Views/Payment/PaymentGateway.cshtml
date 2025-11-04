@@ -1,0 +1,81 @@
+﻿@using SuperKingdom.Classes;
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    Layout = "~/Views/Shared/_LayoutEmpty.cshtml";
+}
+<script type="text/javascript">
+    //Default When Window Load
+    window.onload = function () {
+        var str = window.location.href;
+        var arr1 = str.split("?");
+        if (arr1.length == 2) {
+            var arr2 = arr1[1].split("=");
+            if (arr2.length == 2) {
+                switch (arr2[1]) {
+                    case "Deposit":
+                        menuClick("@((int)EnumValue.MenuID.PG_D_Online)");
+                        break;
+                    case "Withdrawal":
+                        menuClick("@((int)EnumValue.MenuID.PG_W_Withdrawal)");
+                        break;
+                    case "Transfer":
+                        menuClick("@((int)EnumValue.MenuID.PG_T_Transfer)");
+                        break;
+                    case "History":
+                        menuClick("@((int)EnumValue.MenuID.PG_H_Deposit)");
+                        break;
+                    case "Profile":
+                        menuClick("@((int)EnumValue.MenuID.PG_P_Detail)");
+                        break;
+                    case "RoyaltyPayout":
+                        menuClick("@((int)EnumValue.MenuID.PG_RP_Main)");
+                        break;
+                }
+                var tab = document.getElementsByName("#tab" + arr2[1])[0];
+                tab.setAttribute("id", "current");
+            }
+        }
+        else {
+            var tab = document.getElementsByName("#tabDeposit")[0];
+            tab.setAttribute("id", "current");
+            menuClick("@((int)EnumValue.MenuID.PG_D_Online)");
+        }
+    }
+    //LoaderContent
+    function menuClick(sid, prop) {
+        if (prop != undefined) {
+            document.getElementById("current").removeAttribute("id");
+            prop.id = "current";
+        }
+        $("#LoaderContent").load('@Url.Action("PaymentRedirect", "Payment")?menuID=' + sid);
+    }
+    function subMenuClick(sid) {
+        $("#LoaderContent").load('@Url.Action("PaymentRedirect", "Payment")?menuID=' + sid);
+    }
+    function ReturnResult(responseObject) {
+
+        hideLoadingOverlay();
+
+        if (responseObject.message != "")
+            alert(responseObject.message);
+        if (responseObject.redirectUI != "") {
+            $(".divOverlay").show();
+            $("#LoaderContent").load('/Payment/' + responseObject.redirectUI, null, hideLoadingOverlay);
+        }
+    }
+    function hideLoadingOverlay() {
+        $(".divOverlay").hide();
+        $("#paymentOverlay").hide();
+    }
+</script>
+<div id="DPaymentGatewayContainer">
+    <div id="PaymentGatewayContainer">
+        <div class="Header">
+            @RenderPage("~/Views/Payment/PaymentMenuTab.cshtml")
+        </div>
+        <div id="LoaderContent" class="Content">
+        </div>
+        <div id="paymentOverlay" class="fadeLoading" style="display:none;"></div>
+    </div>
+</div>

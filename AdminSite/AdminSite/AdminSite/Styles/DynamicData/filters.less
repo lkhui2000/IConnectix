@@ -1,0 +1,61 @@
+﻿
+
+@import "../Bootstrap/less/variables.less";
+@import "../Bootstrap/less/mixins.less";
+
+
+@import "Variables";
+@import "mixins.less";
+
+
+.dd-filters { 
+
+    padding-bottom: 0; 
+    > ul { list-style-position: outside; list-style-type: none; 
+        > li { padding: 3px 0; margin:0 0 15px 0; max-width: 500px; min-height: 30px; display: inline-block; text-align: left; vertical-align:top; 
+            > span, > label { text-align: left; padding-right: 10px; display: block; width: 200px; height: 16px; margin-bottom: 10px;  }
+             select,  input[type=text] { width: 85%; display:block; margin-bottom:5px; width:180px;   }
+        }
+    }
+    .search { text-align: left;  margin: 30px 0 30px 0; }
+
+    @media (max-width:@screen-sm-min)  {
+        > ul{ 
+            > li{width:100%; max-width:none; 
+                > label {width:100%; }
+                 select{max-width: none; display: block; width: 80%; }
+                 input[type=text] { width: 80%; }
+            }
+        }
+        .search { text-align: right; }
+    }
+
+}
+
+
+.dd-fieldfilters { 
+    padding-bottom: 0; 
+    > ul { list-style-position: outside; list-style-type: none; 
+           
+        > li { padding: 3px 0; margin:0 0 15px 0; max-width: 350px; min-height: 30px; display: inline-block; text-align: left; vertical-align:top;
+            > span, > label { text-align: left; padding-right: 10px; display: block; width: 200px; height: 16px; margin-bottom: 10px;  }
+             select,  input[type=text] { width: 85%; display:block; margin-bottom:5px; width:180px;  }
+        }
+
+    }
+    .search { text-align: left;  margin: 30px 0 30px 0; }
+
+    @media (max-width:@screen-sm-min)  {
+        > ul{ 
+            > li{width:100%; max-width:none; 
+                > label {width:100%; }
+                select{max-width: none; display: block; width: 80%; }
+                input[type=text] { width: 80%; }
+            }
+        }
+        .search { text-align: right; }
+    }
+
+}
+
+

@@ -1,0 +1,44 @@
+﻿@using LocalResourse = SuperKingdom.Views.Help.Resources.HelpResources;
+
+@{
+    ViewBag.Title = "";
+}
+
+<div id="HelpHeaderNavigationOuter">
+    <div class="row">
+        <div class="col-md-10 col-md-offset-2 col-lg-10 col-lg-offset-2">
+            <div class="navItem">
+                <div id="targetAboutUs">
+                    <a id="linkaboutus" href="~/Help/AboutUs">@LocalResourse.headerNavTitle_AboutUs</a>
+                </div>
+                <div id="targetContactUs">
+                    <a id="linkcontactus" href="~/Help/ContactUs">@LocalResourse.headerNavTitle_ContactUs</a>
+                </div>
+                <div id="targetPrivacyPolicy">
+                    <a id="linkprivacypolicy" href="~/Help/PrivacyPolicy">@LocalResourse.headerNavTitle_PrivacyPolicy</a>
+                </div>
+                <div id="targetRuleAndRegulation">
+                    <a id="linkruleandregulation" href="~/Help/RuleAndRegulation">@LocalResourse.headerNavTitle_RuleAndRegulation</a>
+                </div>
+                <div id="targetResponsibleGambling">
+                    <a id="linkresponsiblegambling" href="~/Help/ResponsibleGambling">@LocalResourse.headerNavTitle_ResponsibleGambling</a>
+                </div>
+                <div id="targetQA">
+                    <a id="linkqa" href="~/Help/QA">@LocalResourse.headerNavTitle_QA</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="navItemSpark">
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var $element = $('.helpContent').attr('id');
+        $("#target" + $element).addClass("active");
+    });
+</script>

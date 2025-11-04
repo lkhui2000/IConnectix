@@ -1,0 +1,14 @@
+﻿.dd-page-header .title h3 {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 0;
+}
+.dd-page-header .actions {
+  padding-top: 5px;
+  padding-bottom: 0;
+}
+hr.dd-page-hr {
+  margin: 0 0 5px 0;
+  border-width: 3px;
+}
+/*# sourceMappingURL=page.css.map */

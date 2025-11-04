@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a6ac10a14f0743238f944f79341754ca" Name="Diagram1" ZoomLevel="94">
+        <EntityTypeShape EntityType="VendorIBCModel.Account" Width="1.5" PointX="0.75" PointY="12.875" />
+        <EntityTypeShape EntityType="VendorIBCModel.APICall" Width="1.5" PointX="14.25" PointY="19" />
+        <EntityTypeShape EntityType="VendorIBCModel.APIUrl" Width="1.5" PointX="3" PointY="0.875" />
+        <EntityTypeShape EntityType="VendorIBCModel.APIUrlCallType" Width="1.5" PointX="0.75" PointY="1.125" />
+        <EntityTypeShape EntityType="VendorIBCModel.CheckBalance" Width="1.5" PointX="3" PointY="18.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.Currency" Width="1.5" PointX="0.75" PointY="19" />
+        <EntityTypeShape EntityType="VendorIBCModel.ErrorCode" Width="1.5" PointX="0.75" PointY="23.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.ErrorLog" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.ExceptionLog" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.Member" Width="1.5" PointX="9" PointY="16.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.OddsType" Width="1.5" PointX="6.75" PointY="10.625" />
+        <EntityTypeShape EntityType="VendorIBCModel.TraceLog" Width="1.5" PointX="4.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.Transfer" Width="1.5" PointX="11.25" PointY="18.625" />
+        <EntityTypeShape EntityType="VendorIBCModel.TransferDirection" Width="1.5" PointX="9" PointY="24.875" />
+        <EntityTypeShape EntityType="VendorIBCModel.TransferStatu" Width="1.5" PointX="9" PointY="13.375" />
+        <AssociationConnector Association="VendorIBCModel.FK_Member_Account1" />
+        <AssociationConnector Association="VendorIBCModel.FK_APICall_ErrorCode" />
+        <AssociationConnector Association="VendorIBCModel.FK_APICall_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_APIUrl_APIUrlCallType" />
+        <AssociationConnector Association="VendorIBCModel.FK_CheckBalance_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_CheckBalance_ErrorCode" />
+        <AssociationConnector Association="VendorIBCModel.FK_CheckBalance_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_Member_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_Transfer_ErrorCode" />
+        <AssociationConnector Association="VendorIBCModel.FK_Member_OddsType" />
+        <AssociationConnector Association="VendorIBCModel.FK_Transfer_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_Transfer_TransferDirection" />
+        <AssociationConnector Association="VendorIBCModel.FK_Transfer_TransferStatus" />
+        <EntityTypeShape EntityType="VendorIBCModel.Language" Width="1.5" PointX="5.375" PointY="0.75" />
+        <AssociationConnector Association="VendorIBCModel.FK_APIUrl_Account" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetCasinoDetail" Width="1.5" PointX="11.25" PointY="23.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetDetail" Width="1.5" PointX="17.25" PointY="22.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetHorseDetail" Width="1.5" PointX="14.25" PointY="13.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetLiveCasinoDetail" Width="1.5" PointX="17.25" PointY="10.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetNumberDetail" Width="1.5" PointX="17.25" PointY="16.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryBetVirtualSportDetail" Width="1.5" PointX="11.25" PointY="13.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetHistoryDelete" Width="1.5" PointX="7.375" PointY="0.75" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetCasinoDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetCasinoDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetCasinoDetails_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_Member" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_Currency" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_Member" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetLimit" Width="1.5" PointX="3" PointY="15.25" />
+        <EntityTypeShape EntityType="VendorIBCModel.BetType" Width="1.5" PointX="15" PointY="9.375" />
+        <EntityTypeShape EntityType="VendorIBCModel.LeagueName" Width="1.5" PointX="12" PointY="9.75" />
+        <EntityTypeShape EntityType="VendorIBCModel.SportType" Width="1.5" PointX="7.375" PointY="4" />
+        <EntityTypeShape EntityType="VendorIBCModel.TeamName" Width="1.5" PointX="9" PointY="9.125" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetLimit_Account" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetCasinoDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetCasinoDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_LeagueName" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_OddsType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_TeamName" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetDetails_TeamName1" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_LeagueName" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetHorseDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_OddsType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetLiveCasinoDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_OddsType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetNumberDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_BetType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_LeagueName" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_OddsType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_SportType" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_TeamName" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetHistoryBetVirtualSportDetails_TeamName1" />
+        <AssociationConnector Association="VendorIBCModel.FK_BetLimit_Currency" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

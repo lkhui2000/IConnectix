@@ -1,0 +1,110 @@
+﻿@using System.Globalization
+@model IEnumerable<GameViewModel>
+
+@{
+    Layout = null;
+}
+
+<div id="_GameSlotContainer">
+    @if (ViewBag.uiGP3D != null)
+    {
+        <div id="gameJpPool" class="container-fluid">
+            <div class="row">
+                <table class="JpPoolOuterTable">
+                    <tr>
+                        <td>
+                            @foreach (var x in ViewBag.uiGP3D)
+                            {
+
+                                <div>
+                                    <table class="JpPoolInnerTable">
+                                        <tr>
+                                            <td class="subTitle">
+                                                累积奖池
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="subName">@x.SubGroupName</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="subAmount" rowspan="2">$ @x.Amount</td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+    <div class="container-fluid">
+        @if (Model != null)
+        {
+            if (Model.Any())
+            {
+                <table class="gameItemTable">
+                    <tr>
+                        <td>
+                            <div class="container-fluid">
+                                <div class="row text-center">
+                                    @foreach (var item in Model)
+                                    {
+                                        <div class="gameItemDiv @item.VendorCode">
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <p>@item.GameName</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        @if (Request.IsAuthenticated)
+                                                        {
+                                                            <a href="#" onclick="window.open('@item.GameUrl','','fullscreen=yes,width=1000,height=700,resizable=yes')">
+                                                                <img src="@item.GameImagePath" class="gameImage"/>
+                                                            </a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="#" onclick="popupRequireLogin()">
+                                                                <img src="@item.GameImagePath" class="gameImage"/>
+                                                            </a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="divJackpot">@(String.IsNullOrEmpty(@item.JackpotValue) ? "" : "$ " + @item.JackpotValue)</div>
+                                                    </td>
+                                                </tr>
+                                                @*<tr>
+                                                        <td>
+                                                            <div style="color: #ffffff">@item.GameCode</div>
+                                                        </td>
+                                                    </tr>*@
+                                            </table>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            }
+            else
+            {
+                <div>
+                    <p class="noItem">无游戏记录</p>
+                </div>
+            }
+        }
+        else
+        {
+            <div>
+                <p class="noItem">无记录</p>
+            </div>
+        }
+    </div>
+</div>

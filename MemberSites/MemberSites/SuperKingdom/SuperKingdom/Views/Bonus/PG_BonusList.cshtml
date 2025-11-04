@@ -1,0 +1,81 @@
+﻿@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource
+@model SuperKingdom.Models.BonusViewModel
+
+@if (Model.BonusList != null)
+{
+    if (Model.BonusList.Count > 0)
+    {
+        foreach (var item in Model.BonusList)
+        {
+            <label>
+                @*@Html.RadioButtonFor(model => model.SelectedRadioButton, item.ID)*@
+                @Html.RadioButton("bonusGroup", item.ID, isChecked: item.ID == 0 ? true : false, htmlAttributes: new Dictionary<string, object>
+                {
+                     { "onchange", "isAppliedBonus()" },
+                     { "data-maxGiving", item.MaxGiving },
+                     { "data-givingRate", item.GivingRate }
+                })
+                <span>@item.Title</span>
+            </label><br />
+
+        }
+        <div id="TandCContainer" style="display:none">
+            @Html.CheckBox("TandC", isChecked: false)
+            <span>同意优惠规则</span>
+            <br />
+            <div style="color:red"> 所得红利：<span id="divBonusGiven"></span></div>
+        </div>
+    }
+
+}
+<script type="text/javascript">
+
+    function isAppliedBonus() {
+        if ($('input[name="bonusGroup"]:checked').val() != "0") {
+            showTanCBox($('input[name="bonusGroup"]:checked').attr('data-maxGiving'), $('input[name="bonusGroup"]:checked').attr('data-givingRate'));
+        }
+        else {
+            hideTanCBox();
+        }
+
+    }
+    function hideTanCBox() {
+        $("#TandCContainer").hide();
+        $("#divBonusGiven").text("0");
+    }
+    function showTanCBox(maxGiven, givingRate) {
+        $("#TandCContainer").show();
+
+        if (parseInt($("#txtAmount").val()).toString() == 'NaN') {
+            $('input[name="bonusGroup"][value="0"]').prop('checked', true);
+            bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "请填入金额。再选择红利。", null);
+            hideTanCBox();
+
+        }
+        else {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GivingAmount", "Bonus")',
+                data: {
+                    "amount": $("#txtAmount").val(),
+                    "maxGiving": maxGiven,
+                    "givingRate": givingRate
+                },
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        $("#divBonusGiven").text(data.returnMessage);
+                    }
+                    else {
+                        $("#divBonusGiven").text("0");
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "错误", null);
+                }
+            });
+
+        }
+    }
+</script>

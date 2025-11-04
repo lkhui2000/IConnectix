@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcceptedTermsAndCondition" xml:space="preserve">
+    <value>I understand and accept policies relating to terms, conditions, rules and privacy statement.</value>
+  </data>
+  <data name="AcknowledgedAgeConsent" xml:space="preserve">
+    <value>I acknowledge I am at least 18 years of age</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="ChatAcc" xml:space="preserve">
+    <value>Messenger Account</value>
+  </data>
+  <data name="ChatList" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="ComfirmEmail" xml:space="preserve">
+    <value>Comfirm Email</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Currencies" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="DOB" xml:space="preserve">
+    <value>Date Of Birth</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Nations" xml:space="preserve">
+    <value>Nation</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="PhoneNo" xml:space="preserve">
+    <value>Phone No</value>
+  </data>
+  <data name="Postcode" xml:space="preserve">
+    <value>Postcode</value>
+  </data>
+  <data name="Promocode" xml:space="preserve">
+    <value>Promocode</value>
+  </data>
+  <data name="RemoteValidation_DefaultMessage_AcceptedTermsAndCondition" xml:space="preserve">
+    <value>You can only sign up if you agree with the Terms and Conditions</value>
+  </data>
+  <data name="RemoteValidation_DefaultMessage_AcknowledgedAgeConsent" xml:space="preserve">
+    <value>You have to acknowledge that you are at least 18 years old before you can signup</value>
+  </data>
+  <data name="RemoteValidation_DefaultMessage_Email" xml:space="preserve">
+    <value>Invalid Email</value>
+  </data>
+  <data name="SecurityAnswer" xml:space="preserve">
+    <value>Security Answer</value>
+  </data>
+  <data name="SecurityQuestion" xml:space="preserve">
+    <value>Security Question</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>User Name</value>
+  </data>
+  <data name="Validation_StringLength_Password" xml:space="preserve">
+    <value>The {0} must be at least {2} characters long</value>
+  </data>
+  <data name="Validation_Compare_ConfirmPassword" xml:space="preserve">
+    <value>The password and confirmation password do not match</value>
+  </data>
+  <data name="Validation_RegularExpression_Email" xml:space="preserve">
+    <value>Wrong Email Format</value>
+  </data>
+  <data name="Validation_RequiredField_Address" xml:space="preserve">
+    <value>Please fill in address</value>
+  </data>
+  <data name="Validation_RequiredField_ChatAcc" xml:space="preserve">
+    <value>Please fill in Messenger Acc</value>
+  </data>
+  <data name="Validation_RequiredField_City" xml:space="preserve">
+    <value>Please fill in city</value>
+  </data>
+  <data name="Validation_RequiredField_ConfirmPassword" xml:space="preserve">
+    <value>Please fill in confirm password</value>
+  </data>
+  <data name="Validation_RequiredField_Country" xml:space="preserve">
+    <value>Please fill in country</value>
+  </data>
+  <data name="Validation_RequiredField_DOB" xml:space="preserve">
+    <value>Please fill in DOB</value>
+  </data>
+  <data name="Validation_RequiredField_Email" xml:space="preserve">
+    <value>Please fill in email</value>
+  </data>
+  <data name="Validation_RequiredField_Gender" xml:space="preserve">
+    <value>Please fill in gender</value>
+  </data>
+  <data name="Validation_RequiredField_Password" xml:space="preserve">
+    <value>Please fill in password</value>
+  </data>
+  <data name="Validation_RequiredField_ContactNumber" xml:space="preserve">
+    <value>Please fill in contact number</value>
+  </data>
+  <data name="Validation_RequiredField_Postcode" xml:space="preserve">
+    <value>Please fill in postcode</value>
+  </data>
+  <data name="Validation_RequiredField_Promocode" xml:space="preserve">
+    <value>Please fill in promocode</value>
+  </data>
+  <data name="Validation_RequiredField_RealName" xml:space="preserve">
+    <value>Please fill in real name</value>
+  </data>
+  <data name="Validation_RequiredField_SecurityAnswer" xml:space="preserve">
+    <value>Please fill in security answer</value>
+  </data>
+  <data name="Validation_RequiredField_SecurityQuestion" xml:space="preserve">
+    <value>Please fill in security question</value>
+  </data>
+  <data name="Validation_RequiredField_UserName" xml:space="preserve">
+    <value>Please fill in user name</value>
+  </data>
+  <data name="Validation_RequiredField_VCode" xml:space="preserve">
+    <value>Please fill in verfication code</value>
+  </data>
+  <data name="VCode" xml:space="preserve">
+    <value>Verification Code</value>
+  </data>
+  <data name="Validation_RegularExpression_Username" xml:space="preserve">
+    <value>Wrong Username Format</value>
+  </data>
+  <data name="Validation_RegularExpression_Password" xml:space="preserve">
+    <value>Wrong Password Format</value>
+  </data>
+  <data name="Validation_ExistsUsername" xml:space="preserve">
+    <value>Username already exists</value>
+  </data>
+  <data name="WechatID" xml:space="preserve">
+    <value>WechatID</value>
+  </data>
+  <data name="ContactNumber" xml:space="preserve">
+    <value>Contact Number</value>
+  </data>
+  <data name="Validation_RegularExpression_NumericOnly" xml:space="preserve">
+    <value>Please fill in number only</value>
+  </data>
+  <data name="Validation_StringLength_ContactNumber" xml:space="preserve">
+    <value>{0} must be at least within {2] and {1} characters long</value>
+  </data>
+  <data name="Validation_RegularExpression_WeChat" xml:space="preserve">
+    <value>Invalid WeChatID Format</value>
+  </data>
+  <data name="AffiliateCode" xml:space="preserve">
+    <value>AffiliateID</value>
+  </data>
+  <data name="Validation_RegularExpression_AffiliateCode" xml:space="preserve">
+    <value>Invalid Affiliate ID Format</value>
+  </data>
+  <data name="Validation_DOBover18age" xml:space="preserve">
+    <value>must be above 18 age </value>
+  </data>
+  <data name="QQID" xml:space="preserve">
+    <value>QQ</value>
+  </data>
+</root>

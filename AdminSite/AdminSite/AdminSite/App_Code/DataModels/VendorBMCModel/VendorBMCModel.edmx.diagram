@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e2dacea2efbf45e1a686798bf15450fd" Name="Diagram1" ZoomLevel="73">
+        <EntityTypeShape EntityType="VendorBMCModel.BMCAccount" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCAPILog" Width="1.5" PointX="13" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCBalance" Width="1.5" PointX="10.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCBetResult" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCBetStatu" Width="1.5" PointX="3" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCCasino_BetHistory" Width="1.5" PointX="5.25" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCCasino_GameMatchDetail" Width="1.5" PointX="10" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCChipClass" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCCurrency" Width="1.5" PointX="5.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCError_List" Width="1.5" PointX="10.75" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCGameProvider" Width="1.5" PointX="3" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCGameProviderDomainPrefix" Width="1.5" PointX="5.25" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCGameStatu" Width="1.5" PointX="7.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCGameTable" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCGameType" Width="1.5" PointX="12.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCLogReturnException" Width="1.5" PointX="13" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCMember" Width="1.5" PointX="8" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCTransfer" Width="1.5" PointX="13.25" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBMCModel.BMCTransferType" Width="1.5" PointX="11" PointY="6.375" IsExpanded="true" />
+        <AssociationConnector Association="VendorBMCModel.FK_GameProvider_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Member_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_APILog_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Balance_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_BetHistory_BetResult" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_BetHistory_BetStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_BetHistory_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_BetHistory_GameTable1" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_BetHistory_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Casino_GameMatchDetail_GameStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_LogReturnException_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_GameProviderDomainPrefix_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Transfer_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBMCModel.FK_Transfer_TransferType" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

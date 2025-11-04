@@ -1,0 +1,51 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using LocalResource = SuperKingdom.Views.Game.Resources.GameResources_cshtml;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<div class="slotContainer container-fluid">
+    <div>
+        @{Html.RenderAction("GameShareTab", "Game");}
+    </div>
+    <div class="slotJackpotHeader container-fluid">
+        <div class="row">
+            <img src="~/Image/SlotPageImage/jackpots.png"/>
+        </div>
+    </div>
+    <div>
+        @{Html.RenderAction("JackpotSlider", "Game", new { vendor = "PT", provider = "PT", gameType = "" });}
+    </div>
+    <div class="slotNavigationOuter">
+        <div class="slotNavigationInner">
+            @if (ViewBag.gameTypeList != null)
+            {
+                if (ViewBag.gameTypeList.Count > 0)
+                {
+                    <ul class="nav nav-pills nav-justified">
+                        @foreach (var item in ViewBag.gameTypeList)
+                        {
+                            <li>
+                                @AjaxExtensions.ActionLink(Ajax, LocalResource.ResourceManager.GetString(item.Code) ?? item.Code, "GameCategory", new { vendor = "PT", provider = "PT", gameType = item.Code.ToString() }, new AjaxOptions
+                                {
+                                    UpdateTargetId = "divGameListing",
+                                    InsertionMode = InsertionMode.Replace,
+                                    HttpMethod = "GET"
+                                }, new { @id = "PT_" + item.Code.ToString() })
+                            </li>
+                        }
+                    </ul>
+                }
+            }
+        </div>
+        <div>
+            <div id="divGameListing"></div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#PT_arc').trigger('click');
+    });
+</script>

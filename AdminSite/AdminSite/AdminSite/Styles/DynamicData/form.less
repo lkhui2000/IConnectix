@@ -1,0 +1,60 @@
+﻿@import "variables.less";
+@import "mixins.less";
+
+
+@import "../Bootstrap/less/variables.less";
+@import "../Bootstrap/less/mixins.less";
+
+@import (reference)"../Bootstrap/less/mixins/forms.less";
+@import (reference)"../Bootstrap/less/forms.less";
+
+.dd-form {
+
+    .dd-form-Group { margin-bottom:5px; background-color:#f8f7f7; margin-left:0; margin-right:0; padding:5px; 
+
+        .dd-form-label {
+            font-weight: bold;
+            &:after { content: ""; }
+        }
+
+        .dd-form-detail {
+            //.form-control-static;
+            //padding-top: 7px;
+            .dd-static{
+                .form-control-static;
+            }
+
+            .dd-control{
+              //margin-top: -7px; 
+              width:100%; display:inline-block;
+            }
+
+            table.dd-form-innerTable { 
+                td { padding:8px 5px ; margin:0; padding-top:0;    
+                     &.innerTable-label { 
+                           &:after{ content:""}
+                     }
+                }
+            }
+
+            table.dd-form-checkboxlist { 
+                td{padding-left:5px;  padding-right:10px;  }
+                label{ padding-left:5px;   }
+            }
+        }
+
+    }
+
+    .dd-form-action { 
+        background-color:transparent;  margin-left:0; margin-right:0; padding:5px; 
+    }
+
+
+
+
+}
+
+    .dd-NoItem {
+        color: @dd-color-info; padding:10px; 
+    }
+

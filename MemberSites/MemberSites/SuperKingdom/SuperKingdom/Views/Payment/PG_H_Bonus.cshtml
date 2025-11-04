@@ -1,0 +1,145 @@
+﻿@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource;
+@using BonusResources = SuperKingdom.Views.Bonus.Resources.BonusResource;
+@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = (int)EnumValue.MenuID.PG_H_Bonus }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_Bonus)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        @if ((IEnumerable<MemberBonusHistoryModel>)ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+
+                        <tr class="tr_title">
+                            <th>
+                                <span class="table_title">  @BonusResources.lbl_Title_BonusHistory_BonusRuleID</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> @BonusResources.lbl_Title_BonusHistory_AppliedDate</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> @BonusResources.lbl_Title_BonusHistory_ExpiredDate</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> @BonusResources.lbl_Title_BonusHistory_BonusGiven</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> @BonusResources.lbl_Title_BonusHistory_Status</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> @BonusResources.lbl_Title_BonusHistory_ReleaseTypeValue</span>
+                            </th>
+                            <th>
+                                <span class="table_title"> 领取 </span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data">
+                                <td>@item.BonusName</td>
+                                <td>@item.AppliedDate</td>
+                                <td>@item.ExpiredDate</td>
+                                <td>@item.BonusGiven</td>
+                                <td>@item.Status</td>
+                                <td>@item.ReleaseTypeValue</td>
+                                <td>
+                                    @*@if (item.IsCancelable == true)
+                                    {
+                                        <button class="btn btn-default btn-block" onclick="cancelBonus(@item.PlayerBonusID)">@BonusResources.btn_cancelBonus</button>
+                                    }*@
+                                    @if (item.IsClaimable == true)
+                                    {
+                                        <button class="btn btn-default btn-block" onclick="claimBonus(@item.PlayerBonusID)">@BonusResources.btn_claimBonus</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+
+    </div>
+</div>
+<script type="text/javascript">
+    function claimBonus(memberBonusID) {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@BonusResources.eMessage_ConfirmationForClaimBonus", fireClaimBonus, memberBonusID);
+    }
+
+    function cancelBonus(memberBonusID) {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@BonusResources.eMessage_ConfirmationForCancelBonus", fireCancelBonus, memberBonusID);
+    }
+
+    function fireClaimBonus(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("ClaimMemberBonus", "Bonus")',
+                data: "{'memberBonusID':'" + parameter + "'}",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+
+    function fireCancelBonus(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("CancelMemberBonus", "Bonus")',
+                data: "{'memberBonusID':'" + parameter + "'}",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+    function refreshThisPage() {
+        menuClick('@((int)EnumValue.MenuID.PG_H_Bonus)');
+    }
+</script>

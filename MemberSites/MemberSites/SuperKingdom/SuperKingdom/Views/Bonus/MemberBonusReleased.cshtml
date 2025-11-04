@@ -1,0 +1,83 @@
+﻿@model IEnumerable<MemberBonusReleased>
+
+@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource;
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <tr>
+            <th>
+                @*@Html.DisplayNameFor(model => model.BonusName)*@
+                @LocalResourse.lbl_Title_BonusHistory_BonusRuleID
+            </th>
+            <th>
+                @*@Html.DisplayNameFor(model => model.Account)*@
+                @LocalResourse.lbl_Title_BonusHistory_Account
+            </th>
+            <th>
+                @*@Html.DisplayNameFor(model => model.BonusGiven)*@
+                @LocalResourse.lbl_Title_BonusHistory_BonusGiven
+            </th>
+            <th>
+                @*@Html.DisplayNameFor(model => model.AppliedDate)*@
+                @LocalResourse.lbl_Title_BonusHistory_AppliedDate
+            </th>
+            <th>
+                @*@Html.DisplayNameFor(model => model.Status)*@
+                @LocalResourse.lbl_Title_BonusHistory_Status
+            </th>
+            <th>
+                @LocalResourse.lbl_Title_Claim
+            </th>
+        </tr>
+        @if (Model != null)
+        {
+            if (Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @item.BonusName
+                        </td>
+                        <td>
+                            @item.Account
+                        </td>
+                        <td>
+                            @item.BonusGiven
+                        </td>
+                        <td>
+                            @item.AppliedDate
+                        </td>
+
+                        <td>
+                            @item.Status
+                        </td>
+                        <td>
+                            <button class="btn btn-default btn-block" onclick="claimBonus(@item.MemberBonusID)">@LocalResourse.btn_claimBonus</button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6">
+                        <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6">
+                    <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

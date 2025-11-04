@@ -1,0 +1,1092 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VendorW88KModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="OperatorID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SecretKey" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SiteCode" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="WalletAPI" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="HistoryAPI" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="APIRegisterInput" Type="nvarchar(max)" />
+          <Property Name="LoaderDomain" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="FunLoaderURL" Type="nvarchar(max)" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="GameCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Value" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+          <Property Name="HttpMethod" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="RegisterInput" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="APILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Method" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MsgSent" Type="nvarchar(max)" />
+          <Property Name="MsgReceived" Type="nvarchar(max)" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Balance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BetHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BetID" Type="nvarchar" MaxLength="200" />
+          <Property Name="BetNo" Type="nvarchar" MaxLength="200" />
+          <Property Name="DrawID" Type="nvarchar" MaxLength="200" />
+          <Property Name="DrawNo" Type="nvarchar" MaxLength="200" />
+          <Property Name="BetTime" Type="datetime" />
+          <Property Name="ActionTime" Type="datetime" />
+          <Property Name="BetType" Type="nvarchar" MaxLength="20" />
+          <Property Name="MemberType" Type="nvarchar" MaxLength="50" />
+          <Property Name="AreaName" Type="nvarchar" MaxLength="200" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="200" />
+          <Property Name="BetContent" Type="nvarchar(max)" />
+          <Property Name="BetAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Odds" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsWin" Type="int" />
+          <Property Name="WinAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsDeleted" Type="int" Nullable="false" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="CurrencyID" Type="bigint" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+          <Property Name="OS" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="16" Nullable="false" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Error">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+          <Property Name="APIID" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MemberUID" Type="nvarchar" MaxLength="100" />
+          <Property Name="RefMemID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gender" Type="int" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsTester" Type="int" Nullable="false" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LastLoginIP" Type="nvarchar" MaxLength="16" />
+          <Property Name="AuthenticationToken" Type="nvarchar" MaxLength="50" />
+          <Property Name="AuthenticationDate" Type="datetime" />
+          <Property Name="AccountID" Type="bigint" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="LanguageID" Type="bigint" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TrxID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="BeforeAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AfterAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="IsForced" Type="int" Nullable="false" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="fk_A_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_A_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_API">
+          <End Role="API" Type="Self.API" Multiplicity="1" />
+          <End Role="Error" Type="Self.Error" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="API">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Error">
+              <PropertyRef Name="APIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BH_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BH_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistory" Type="Self.BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Language">
+          <End Role="Language" Type="Self.Language" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorW88KModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="API" EntityType="Self.API" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="APILog" EntityType="Self.APILog" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Balance" EntityType="Self.Balance" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="BetHistory" EntityType="Self.BetHistory" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Error" EntityType="Self.Error" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Language" EntityType="Self.Language" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="gpk" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="gpk" store:Type="Tables" />
+          <AssociationSet Name="fk_A_Error" Association="Self.fk_A_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_A_Member" Association="Self.fk_A_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Account" Association="Self.fk_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_API" Association="Self.fk_API">
+            <End Role="API" EntitySet="API" />
+            <End Role="Error" EntitySet="Error" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Currency" Association="Self.fk_B_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Error" Association="Self.fk_B_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Member" Association="Self.fk_B_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BH_Currency" Association="Self.fk_BH_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BH_Member" Association="Self.fk_BH_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistory" EntitySet="BetHistory" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="Self.fk_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Error" Association="Self.fk_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Language" Association="Self.fk_Language">
+            <End Role="Language" EntitySet="Language" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Currency" Association="Self.fk_T_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Error" Association="Self.fk_T_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Member" Association="Self.fk_T_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VendorW88KModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="W88KAPI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Value" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="HttpMethod" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RegisterInput" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Errors" Relationship="Self.fk_API" FromRole="API" ToRole="Error" />
+        </EntityType>
+        <EntityType Name="W88KAPILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Method" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MsgSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MsgReceived" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Error" Relationship="Self.fk_A_Error" FromRole="APILog" ToRole="Error" />
+          <NavigationProperty Name="Member" Relationship="Self.fk_A_Member" FromRole="APILog" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="W88KBalance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Currency" Relationship="Self.fk_B_Currency" FromRole="Balance" ToRole="Currency" />
+          <NavigationProperty Name="Error" Relationship="Self.fk_B_Error" FromRole="Balance" ToRole="Error" />
+          <NavigationProperty Name="Member" Relationship="Self.fk_B_Member" FromRole="Balance" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="W88KCurrency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="16" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MapCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Balances" Relationship="Self.fk_B_Currency" FromRole="Currency" ToRole="Balance" />
+          <NavigationProperty Name="Members" Relationship="Self.fk_Currency" FromRole="Currency" ToRole="Member" />
+          <NavigationProperty Name="Transfers" Relationship="Self.fk_T_Currency" FromRole="Currency" ToRole="Transfer" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorW88KModel.fk_BH_Currency" FromRole="W88KCurrency" ToRole="BetHistory" />
+        </EntityType>
+        <EntityType Name="W88KError">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="APIID" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="API" Relationship="Self.fk_API" FromRole="Error" ToRole="API" />
+          <NavigationProperty Name="APILogs" Relationship="Self.fk_A_Error" FromRole="Error" ToRole="APILog" />
+          <NavigationProperty Name="Balances" Relationship="Self.fk_B_Error" FromRole="Error" ToRole="Balance" />
+          <NavigationProperty Name="Members" Relationship="Self.fk_Error" FromRole="Error" ToRole="Member" />
+          <NavigationProperty Name="Transfers" Relationship="Self.fk_T_Error" FromRole="Error" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="W88KLanguage">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="Self.fk_Language" FromRole="Language" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="W88KMember">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UserName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MemberUID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RefMemID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Gender" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsTester" Type="Int32" Nullable="false" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LastLoginIP" Type="String" MaxLength="16" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticationToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticationDate" Type="DateTime" Precision="3" />
+          <Property Name="AccountID" Type="Int64" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="LanguageID" Type="Int64" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APILogs" Relationship="Self.fk_A_Member" FromRole="Member" ToRole="APILog" />
+          <NavigationProperty Name="Balances" Relationship="Self.fk_B_Member" FromRole="Member" ToRole="Balance" />
+          <NavigationProperty Name="Currency" Relationship="Self.fk_Currency" FromRole="Member" ToRole="Currency" />
+          <NavigationProperty Name="Error" Relationship="Self.fk_Error" FromRole="Member" ToRole="Error" />
+          <NavigationProperty Name="Language" Relationship="Self.fk_Language" FromRole="Member" ToRole="Language" />
+          <NavigationProperty Name="Transfers" Relationship="Self.fk_T_Member" FromRole="Member" ToRole="Transfer" />
+          <NavigationProperty Name="BetHistories" Relationship="VendorW88KModel.fk_BH_Member" FromRole="W88KMember" ToRole="BetHistory" />
+          <NavigationProperty Name="Account" Relationship="VendorW88KModel.fk_Account" FromRole="W88KMember" ToRole="Account" />
+        </EntityType>
+        <EntityType Name="W88KTransfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TrxID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="BeforeAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AfterAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="IsForced" Type="Int32" Nullable="false" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Currency" Relationship="Self.fk_T_Currency" FromRole="Transfer" ToRole="Currency" />
+          <NavigationProperty Name="Error" Relationship="Self.fk_T_Error" FromRole="Transfer" ToRole="Error" />
+          <NavigationProperty Name="Member" Relationship="Self.fk_T_Member" FromRole="Transfer" ToRole="Member" />
+        </EntityType>
+        <Association Name="fk_API">
+          <End Role="API" Type="VendorW88KModel.W88KAPI" Multiplicity="1" />
+          <End Role="Error" Type="VendorW88KModel.W88KError" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="API">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Error">
+              <PropertyRef Name="APIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_A_Error">
+          <End Role="Error" Type="VendorW88KModel.W88KError" Multiplicity="1" />
+          <End Role="APILog" Type="VendorW88KModel.W88KAPILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_A_Member">
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="0..1" />
+          <End Role="APILog" Type="VendorW88KModel.W88KAPILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Currency">
+          <End Role="Currency" Type="VendorW88KModel.W88KCurrency" Multiplicity="1" />
+          <End Role="Balance" Type="VendorW88KModel.W88KBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Error">
+          <End Role="Error" Type="VendorW88KModel.W88KError" Multiplicity="1" />
+          <End Role="Balance" Type="VendorW88KModel.W88KBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_B_Member">
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="1" />
+          <End Role="Balance" Type="VendorW88KModel.W88KBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Role="Currency" Type="VendorW88KModel.W88KCurrency" Multiplicity="1" />
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Currency">
+          <End Role="Currency" Type="VendorW88KModel.W88KCurrency" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorW88KModel.W88KTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Error">
+          <End Role="Error" Type="VendorW88KModel.W88KError" Multiplicity="1" />
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Error">
+          <End Role="Error" Type="VendorW88KModel.W88KError" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorW88KModel.W88KTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Language">
+          <End Role="Language" Type="VendorW88KModel.W88KLanguage" Multiplicity="1" />
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_T_Member">
+          <End Role="Member" Type="VendorW88KModel.W88KMember" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorW88KModel.W88KTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorW88KDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="W88KAPIs" EntityType="VendorW88KModel.W88KAPI" />
+          <EntitySet Name="W88KAPILog" EntityType="VendorW88KModel.W88KAPILog" />
+          <EntitySet Name="W88KBalances" EntityType="VendorW88KModel.W88KBalance" />
+          <EntitySet Name="W88KCurrencies" EntityType="VendorW88KModel.W88KCurrency" />
+          <EntitySet Name="W88KErrors" EntityType="VendorW88KModel.W88KError" />
+          <EntitySet Name="W88KLanguage" EntityType="VendorW88KModel.W88KLanguage" />
+          <EntitySet Name="W88KMembers" EntityType="VendorW88KModel.W88KMember" />
+          <EntitySet Name="W88KTransfers" EntityType="VendorW88KModel.W88KTransfer" />
+          <AssociationSet Name="fk_API" Association="Self.fk_API">
+            <End Role="API" EntitySet="W88KAPIs" />
+            <End Role="Error" EntitySet="W88KErrors" />
+          </AssociationSet>
+          <AssociationSet Name="fk_A_Error" Association="Self.fk_A_Error">
+            <End Role="Error" EntitySet="W88KErrors" />
+            <End Role="APILog" EntitySet="W88KAPILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_A_Member" Association="Self.fk_A_Member">
+            <End Role="Member" EntitySet="W88KMembers" />
+            <End Role="APILog" EntitySet="W88KAPILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Currency" Association="Self.fk_B_Currency">
+            <End Role="Currency" EntitySet="W88KCurrencies" />
+            <End Role="Balance" EntitySet="W88KBalances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Error" Association="Self.fk_B_Error">
+            <End Role="Error" EntitySet="W88KErrors" />
+            <End Role="Balance" EntitySet="W88KBalances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_B_Member" Association="Self.fk_B_Member">
+            <End Role="Member" EntitySet="W88KMembers" />
+            <End Role="Balance" EntitySet="W88KBalances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="Self.fk_Currency">
+            <End Role="Currency" EntitySet="W88KCurrencies" />
+            <End Role="Member" EntitySet="W88KMembers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Currency" Association="Self.fk_T_Currency">
+            <End Role="Currency" EntitySet="W88KCurrencies" />
+            <End Role="Transfer" EntitySet="W88KTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Error" Association="Self.fk_Error">
+            <End Role="Error" EntitySet="W88KErrors" />
+            <End Role="Member" EntitySet="W88KMembers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Error" Association="Self.fk_T_Error">
+            <End Role="Error" EntitySet="W88KErrors" />
+            <End Role="Transfer" EntitySet="W88KTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Language" Association="Self.fk_Language">
+            <End Role="Language" EntitySet="W88KLanguage" />
+            <End Role="Member" EntitySet="W88KMembers" />
+          </AssociationSet>
+          <AssociationSet Name="fk_T_Member" Association="Self.fk_T_Member">
+            <End Role="Member" EntitySet="W88KMembers" />
+            <End Role="Transfer" EntitySet="W88KTransfers" />
+          </AssociationSet>
+          <EntitySet Name="W88KBetHistories" EntityType="VendorW88KModel.W88KBetHistory" />
+          <AssociationSet Name="fk_BH_Currency" Association="VendorW88KModel.fk_BH_Currency">
+            <End Role="W88KCurrency" EntitySet="W88KCurrencies" />
+            <End Role="BetHistory" EntitySet="W88KBetHistories" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BH_Member" Association="VendorW88KModel.fk_BH_Member">
+            <End Role="W88KMember" EntitySet="W88KMembers" />
+            <End Role="BetHistory" EntitySet="W88KBetHistories" />
+          </AssociationSet>
+          <EntitySet Name="W88KAccount" EntityType="VendorW88KModel.W88KAccount" />
+          <AssociationSet Name="fk_Account" Association="VendorW88KModel.fk_Account">
+            <End Role="Account" EntitySet="W88KAccount" />
+            <End Role="W88KMember" EntitySet="W88KMembers" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="W88KBetHistory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BetID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BetNo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DrawID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DrawNo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BetTime" Type="DateTime" Precision="3" />
+          <Property Name="ActionTime" Type="DateTime" Precision="3" />
+          <Property Name="BetType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MemberType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AreaName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="GameType" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="BetContent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BetAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Odds" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsWin" Type="Int32" />
+          <Property Name="WinAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Int32" Nullable="false" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyID" Type="Int64" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="OS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Currency" Relationship="VendorW88KModel.fk_BH_Currency" FromRole="BetHistory" ToRole="W88KCurrency" />
+          <NavigationProperty Name="Member" Relationship="VendorW88KModel.fk_BH_Member" FromRole="BetHistory" ToRole="W88KMember" />
+        </EntityType>
+        <Association Name="fk_BH_Currency">
+          <End Type="VendorW88KModel.W88KCurrency" Role="W88KCurrency" Multiplicity="0..1" />
+          <End Type="VendorW88KModel.W88KBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="W88KCurrency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BH_Member">
+          <End Type="VendorW88KModel.W88KMember" Role="W88KMember" Multiplicity="0..1" />
+          <End Type="VendorW88KModel.W88KBetHistory" Role="BetHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="W88KMember">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="W88KAccount">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OperatorID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SecretKey" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SiteCode" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="WalletAPI" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HistoryAPI" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="APIRegisterInput" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LoaderDomain" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FunLoaderURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GameCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorW88KModel.fk_Account" FromRole="Account" ToRole="W88KMember" />
+        </EntityType>
+        <Association Name="fk_Account">
+          <End Type="VendorW88KModel.W88KAccount" Role="Account" Multiplicity="1" />
+          <End Type="VendorW88KModel.W88KMember" Role="W88KMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="W88KMember">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VendorW88KModelStoreContainer" CdmEntityContainer="VendorW88KDataContext">
+          <EntitySetMapping Name="W88KAPIs">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KAPI">
+              <MappingFragment StoreEntitySet="API">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="HttpMethod" ColumnName="HttpMethod" />
+                <ScalarProperty Name="RegisterInput" ColumnName="RegisterInput" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KAPILog">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KAPILog">
+              <MappingFragment StoreEntitySet="APILog">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="MsgSent" ColumnName="MsgSent" />
+                <ScalarProperty Name="MsgReceived" ColumnName="MsgReceived" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KBalances">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KBalance">
+              <MappingFragment StoreEntitySet="Balance">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KCurrencies">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KCurrency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KErrors">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KError">
+              <MappingFragment StoreEntitySet="Error">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="APIID" ColumnName="APIID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KLanguage">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KLanguage">
+              <MappingFragment StoreEntitySet="Language">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KMembers">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KMember">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="MemberUID" ColumnName="MemberUID" />
+                <ScalarProperty Name="RefMemID" ColumnName="RefMemID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="IsTester" ColumnName="IsTester" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="LastLoginIP" ColumnName="LastLoginIP" />
+                <ScalarProperty Name="AuthenticationToken" ColumnName="AuthenticationToken" />
+                <ScalarProperty Name="AuthenticationDate" ColumnName="AuthenticationDate" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KTransfers">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KTransfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="BeforeAmount" ColumnName="BeforeAmount" />
+                <ScalarProperty Name="AfterAmount" ColumnName="AfterAmount" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="IsForced" ColumnName="IsForced" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KBetHistories">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KBetHistory">
+              <MappingFragment StoreEntitySet="BetHistory">
+                <ScalarProperty Name="OS" ColumnName="OS" />
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="WinAmount" ColumnName="WinAmount" />
+                <ScalarProperty Name="IsWin" ColumnName="IsWin" />
+                <ScalarProperty Name="Odds" ColumnName="Odds" />
+                <ScalarProperty Name="BetAmount" ColumnName="BetAmount" />
+                <ScalarProperty Name="BetContent" ColumnName="BetContent" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+                <ScalarProperty Name="MemberType" ColumnName="MemberType" />
+                <ScalarProperty Name="BetType" ColumnName="BetType" />
+                <ScalarProperty Name="ActionTime" ColumnName="ActionTime" />
+                <ScalarProperty Name="BetTime" ColumnName="BetTime" />
+                <ScalarProperty Name="DrawNo" ColumnName="DrawNo" />
+                <ScalarProperty Name="DrawID" ColumnName="DrawID" />
+                <ScalarProperty Name="BetNo" ColumnName="BetNo" />
+                <ScalarProperty Name="BetID" ColumnName="BetID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88KAccount">
+            <EntityTypeMapping TypeName="VendorW88KModel.W88KAccount">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="GameCode" ColumnName="GameCode" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="FunLoaderURL" ColumnName="FunLoaderURL" />
+                <ScalarProperty Name="LoaderDomain" ColumnName="LoaderDomain" />
+                <ScalarProperty Name="APIRegisterInput" ColumnName="APIRegisterInput" />
+                <ScalarProperty Name="HistoryAPI" ColumnName="HistoryAPI" />
+                <ScalarProperty Name="WalletAPI" ColumnName="WalletAPI" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="SiteCode" ColumnName="SiteCode" />
+                <ScalarProperty Name="SecretKey" ColumnName="SecretKey" />
+                <ScalarProperty Name="OperatorID" ColumnName="OperatorID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

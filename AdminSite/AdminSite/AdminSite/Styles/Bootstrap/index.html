@@ -1,0 +1,966 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+    <meta charset="utf-8">
+    <title>Admin Backoffice</title>
+
+
+    <!-- css style) -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="css/dropdowns-enhancement.css" />
+    <!-- less style) -->
+    <link rel="stylesheet/less" type="text/css" href="less/bootstrap.less" />
+    <!-- less .js) -->
+    <script src="js/less-1.7.5.min.js" type="text/javascript"></script>
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+
+
+</head>
+
+<body>
+
+    <div id="wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+
+
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="index.html">Admin Backoffice</a>
+
+                <div class="search" data-toggle="collapse" data-target=".search-collapse">
+                    <a href="#">
+                        <ul>
+                            <li>
+                                <i class="fa fa-search"></i>
+                            </li>
+                        </ul>
+                    </a>
+                </div>
+
+
+
+
+
+                <a class="btn navbar-toggle" data-toggle="collapse" href="#"><i class="fa fa-power-off"></i></a>
+
+
+                <div class="top-nav">
+                    <!-- Top Menu Items -->
+
+                    <ul>
+
+                        <li class="logout">
+                            <a href="#"><i class="fa fa-fw fa-power-off"></i> Log Out</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Sidebar Menu Items - These collapse to the responsive navigation menu on small screens -->
+            <div class="collapse navbar-collapse navbar-ex1-collapse">
+
+                <div class="nav navbar-nav side-nav" id="accordion">
+
+                    <div class="user">
+                        <div class="userleft ">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div class="userright">
+                            User Name
+                            <br /></h6><a href="#"><i class="fa fa-fw fa-gear"></i>Settings</h6></a>
+                        </div>
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading active">
+                            <a data-toggle="collapse" data-parent="#accordion" href="index.html">
+                                <i class="fa fa-dashboard"></i> Dashboard
+                            </a>
+                        </div>
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapse1" id="arrow_1">
+                                <i class="glyphicon glyphicon-bookmark"></i> Bookmarks
+                                <i id="arrow1" class="fa fa-angle-right pull-right"></i>
+                            </a>
+                        </div><!--panel-heading-->
+                        <div id="collapse1" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <ul>
+                                    <li>This is one</li>
+                                    <li>This is two</li>
+                                    <li>This is Three</li>
+                                </ul>
+                            </div><!--panel-body-->
+                        </div><!--panel-collapse-->
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapse2" id="arrow_2">
+                                <i class="glyphicon glyphicon-tag"></i> Form
+                                <i id="arrow2" class="fa fa-angle-right pull-right"></i>
+                            </a>
+                        </div><!--panel-heading-->
+                        <div id="collapse2" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <ul>
+                                    <li>This is one</li>
+                                    <li>This is two</li>
+                                    <li>This is Three</li>
+                                </ul>
+                            </div><!--panel-body-->
+                        </div><!--panel-collapse-->
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapse3" id="arrow_3">
+                                <i class="glyphicon glyphicon-list"></i> List
+                                <i id="arrow3" class="fa fa-angle-right pull-right"></i>
+                            </a>
+                        </div><!--panel-heading-->
+                        <div id="collapse3" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <ul>
+                                    <li>This is one</li>
+                                    <li>This is two</li>
+                                    <li>This is Three</li>
+                                </ul>
+                            </div><!--panel-body-->
+                        </div><!--panel-collapse-->
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapse4" id="arrow_4">
+                                <i class="glyphicon glyphicon-calendar"></i> Calander
+                                <i id="arrow4" class="fa fa-angle-right pull-right"></i>
+                            </a>
+                        </div><!--panel-heading-->
+                        <div id="collapse4" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <ul>
+                                    <li>This is one</li>
+                                    <li>This is two</li>
+                                    <li>This is Three</li>
+                                </ul>
+                            </div><!--panel-body-->
+                        </div><!--panel-collapse-->
+                    </div><!--paneldefault-->
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a data-toggle="collapse" data-parent="#accordion" href="#collapse5" id="arrow_5">
+                                <i class="glyphicon glyphicon-user"></i> Profile
+                                <i id="arrow5" class="fa fa-angle-right pull-right"></i>
+                            </a>
+                        </div><!--panel-heading-->
+                        <div id="collapse5" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <ul>
+                                    <li>This is one</li>
+                                    <li>This is two</li>
+                                    <li>This is Three</li>
+                                </ul>
+                            </div><!--panel-body-->
+                        </div><!--panel-collapse-->
+                    </div><!--paneldefault-->
+
+                </div><!--/panel-group-->
+                <!--ul class="nav navbar-nav side-nav">
+                    <li class="active">
+                        <a href="index.html"><i class="fa fa-dashboard"></i> Dashboard</a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-bar-chart-o"></i> Charts</a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-table"></i> Tables</a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-edit"></i> Forms</a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-desktop"></i> Bootstrap Elements</a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" data-toggle="collapse" data-target="#dropdown1"><i class="fa fa-wrench"></i> Bootstrap Grid <i class="fa fa-caret-down pull-right"></i></a>
+                        <ul id="dropdown1" class="collapse">
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="javascript:;" data-toggle="collapse" data-target="#dropdown2"><i class="fa fa-fw fa-arrows-v"></i> Dropdown <i class="fa fa-caret-down pull-right"></i></a>
+                        <ul id="dropdown2" class="collapse">
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                            <li>
+                                <a href="#">Dropdown Item</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-fw fa-file"></i> Blank Page</a>
+                    </li>
+                </ul-->
+            </div>
+            <!-- /.navbar-collapse -->
+        </nav>
+
+
+
+
+
+
+        <div id="page-wrapper">
+            <div class="container-fluid">
+
+
+                <!--Body content-->
+
+                <div class="row">
+                    <ol class="breadcrumb">
+                        <li><i class="fa fa-dashboard"></i><a href="#">Dashboard</a></li>
+                        <li><a href="#">Profile</a></li>
+                        <li class="active">Details</li>
+                    </ol>
+                </div>
+
+
+                <!-- Search div -->
+                <div class="collapse search-collapse">
+
+                    <div class="searchdiv" id="">
+
+                        <div class="search-title-row row">
+
+                            <div class="col-md-1 col-md-offset-4">
+                                <h3 class="h3title"> Search </h3>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <input type="text" class="form-control">
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-primary" type="button"><i class="fa fa-search fa-lg"></i></button>
+                                    </span>
+                                </div><!-- /input-group -->
+                            </div>
+
+                        </div><!--row-->
+
+
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 col-xs-12 col-lg-offset-2 search-content">
+
+                                <form role="form">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Email address</label>
+                                        <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">Password</label>
+                                        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                                    </div>
+
+                                    <label for="exampleInputPassword1">Password</label>
+
+                                    <div class="btn-group">
+                                        <button class="btn btn-primary" data-label-placement>Checked option</button>
+                                        <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown"> <span class="caret"></span></button>
+                                        <ul class="dropdown-menu bullet pull-middle pull-right">
+                                            <li><input type="radio" id="ID" name="NAME" value="VALUE"><label for="ID">Label</label></li>
+                                            <li><input type="radio" id="ID2" name="NAME" value="VALUE"><label for="ID2">Label 2</label></li>
+                                            <li><input type="radio" id="ID3" name="NAME" value="VALUE"><label for="ID3">Label 3</label></li>
+                                        </ul>
+                                    </div>
+
+
+
+
+
+
+                                </form>
+
+
+                            </div><!-- /.col-lg-6 -->
+
+                            <div class="col-lg-4 col-md-6 col-xs-12 search-content">
+
+
+                                <form role="form">
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1">Email address</label>
+                                        <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="exampleInputPassword1">Password</label>
+                                        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                                    </div>
+
+                                </form>
+
+                            </div><!-- /.col-lg-6 -->
+                        </div><!-- /.row -->
+
+                        <div class="row">
+                            <div class="col-lg-3 col-md-12 col-xs-12 submit">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </div>
+                        </div><!-- /.row-centered -->
+
+
+                    </div><!-- /.searchdiv -->
+
+                </div><!-- /.search-collapse -->
+                <!-- Page Heading -->
+                <div class="row">
+                    <h1 class="page-header">
+                        Dashboard <small> Overview</small>
+                    </h1>
+                </div><!-- /.row -->
+
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="panel panel-success">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xs-3">
+                                        <i class="fa fa-comments fa-5x"></i>
+                                    </div>
+                                    <div class="col-xs-9 text-right">
+                                        <div class="huge">26</div>
+                                        <div>New Comments!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#">
+                                <div class="panel-footer">
+                                    <span class="pull-left">View Details</span>
+                                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div><!-- /.col -->
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="panel panel-info">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xs-3">
+                                        <i class="fa fa-tasks fa-5x"></i>
+                                    </div>
+                                    <div class="col-xs-9 text-right">
+                                        <div class="huge">12</div>
+                                        <div>New Tasks!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#">
+                                <div class="panel-footer">
+                                    <span class="pull-left">View Details</span>
+                                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="panel panel-warning">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xs-3">
+                                        <i class="fa fa-shopping-cart fa-5x"></i>
+                                    </div>
+                                    <div class="col-xs-9 text-right">
+                                        <div class="huge">124</div>
+                                        <div>New Orders!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#">
+                                <div class="panel-footer">
+                                    <span class="pull-left">View Details</span>
+                                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="panel panel-danger">
+                            <div class="panel-heading">
+                                <div class="row">
+                                    <div class="col-xs-3">
+                                        <i class="fa fa-support fa-5x"></i>
+                                    </div>
+                                    <div class="col-xs-9 text-right">
+                                        <div class="huge">13</div>
+                                        <div>Support Tickets!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#">
+                                <div class="panel-footer">
+                                    <span class="pull-left">View Details</span>
+                                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div><!-- /.row -->
+
+
+                <div class="row-fluid">
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title"><i class="fa fa-table"></i>Table title</h3>
+                        </div><!--.panel-heading-->
+
+
+                        <div class="panel-body">
+
+                            <div class="row table-row">
+
+                                <div class="col-sm-6">
+                                    <h5> Table summary </h5>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <select class="form-control pages-input">
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                    </select>
+
+                                </div>
+
+
+
+                            </div><!--.row-->
+
+
+
+
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="panel panel-default">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        #
+                                                    </th>
+                                                    <th>
+                                                        Product
+                                                    </th>
+                                                    <th>
+                                                        Payment Taken
+                                                    </th>
+                                                    <th>
+                                                        Status
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        1
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        01/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Default
+                                                    </td>
+                                                </tr>
+                                                <tr class="active">
+                                                    <td>
+                                                        1
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        01/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Approved
+                                                    </td>
+                                                </tr>
+                                                <tr class="success">
+                                                    <td>
+                                                        2
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        02/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Declined
+                                                    </td>
+                                                </tr>
+                                                <tr class="warning">
+                                                    <td>
+                                                        3
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        03/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Pending
+                                                    </td>
+                                                </tr>
+                                                <tr class="danger">
+                                                    <td>
+                                                        4
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        04/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Call in to confirm
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//.paneldivtable-->
+
+
+                                </div><!--//.divc-col6-->
+
+
+                                <div class="col-lg-6">
+                                    <div class="panel panel-default">
+                                        <table class="table  table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        #
+                                                    </th>
+                                                    <th>
+                                                        Product
+                                                    </th>
+                                                    <th>
+                                                        Payment Taken
+                                                    </th>
+                                                    <th>
+                                                        Status
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        1
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        01/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Default
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        1
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        01/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Approved
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        2
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        02/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Declined
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        3
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        03/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Pending
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        4
+                                                    </td>
+                                                    <td>
+                                                        TB - Monthly
+                                                    </td>
+                                                    <td>
+                                                        04/04/2012
+                                                    </td>
+                                                    <td>
+                                                        Call in to confirm
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div><!--//.divc-col6-->
+
+                            </div><!--.row-->
+
+                            <ul class="pagination">
+                                <li class="disabled"><a href="#">&laquo;</a></li>
+                                <li class="active"><a href="#">1</a></li>
+                                <li><a href="#">2</a></li>
+                                <li><a href="#">3</a></li>
+                                <li><a href="#">4</a></li>
+                                <li><a href="#">5</a></li>
+                                <li><a href="#">&raquo;</a></li>
+                            </ul>
+
+
+
+
+                        </div><!--//.panelbody-->
+                    </div><!--//.panelFdiv-->
+                </div><!--//.row-->
+
+
+
+                <div class="row-fluid">
+                    <!-- Standard button -->
+                    <button type="button" class="btn btn-default">Default</button>
+
+                    <!-- Provides extra visual weight and identifies the primary action in a set of buttons -->
+                    <button type="button" class="btn btn-primary">Primary</button>
+
+                    <!-- Indicates a successful or positive action -->
+                    <button type="button" class="btn btn-success">Success</button>
+
+                    <!-- Contextual button for informational alert messages -->
+                    <button type="button" class="btn btn-info">Info</button>
+
+                    <!-- Indicates caution should be taken with this action -->
+                    <button type="button" class="btn btn-warning">Warning</button>
+
+                    <!-- Indicates a dangerous or potentially negative action -->
+                    <button type="button" class="btn btn-danger">Danger</button>
+
+                    <!-- Deemphasize a button by making it look like a link while maintaining button behavior -->
+                    <button type="button" class="btn btn-link">Link</button>
+
+                </div>
+
+
+
+
+
+
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-link" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal">
+                    Edit
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <h4>Basic Table</h4>
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Page</th>
+                                                        <th>Visits</th>
+                                                        <th>% New Visits</th>
+                                                        <th>Revenue</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>/index.html</td>
+                                                        <td>1265</td>
+                                                        <td>32.3%</td>
+                                                        <td>$321.33</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/about.html</td>
+                                                        <td>261</td>
+                                                        <td>33.3%</td>
+                                                        <td>$234.12</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/sales.html</td>
+                                                        <td>665</td>
+                                                        <td>21.3%</td>
+                                                        <td>$16.34</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/blog.html</td>
+                                                        <td>9516</td>
+                                                        <td>89.3%</td>
+                                                        <td>$1644.43</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/404.html</td>
+                                                        <td>23</td>
+                                                        <td>34.3%</td>
+                                                        <td>$23.52</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/services.html</td>
+                                                        <td>421</td>
+                                                        <td>60.3%</td>
+                                                        <td>$724.32</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>/blog/post.html</td>
+                                                        <td>1233</td>
+                                                        <td>93.2%</td>
+                                                        <td>$126.34</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /Modal -->
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-link" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal1">
+                    Edit
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                                <h4 class="modal-title" id="myModalLabel">Profile Settings</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <h4>Edit</h4>
+                                        <form role="form">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Email address</label>
+                                                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="exampleInputPassword1">Password</label>
+                                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                                            </div>
+
+                                            <label for="exampleInputPassword1">Password</label>
+
+                                            <div class="btn-group">
+                                                <button class="btn btn-primary" data-label-placement>Checked option</button>
+                                                <button class="btn btn-primary dropdown-toggle" data-toggle="dropdown"> <span class="caret"></span></button>
+                                                <ul class="dropdown-menu bullet pull-middle pull-right">
+                                                    <li><input type="radio" id="ID" name="NAME" value="VALUE"><label for="ID">Label</label></li>
+                                                    <li><input type="radio" id="ID2" name="NAME" value="VALUE"><label for="ID2">Label 2</label></li>
+                                                    <li><input type="radio" id="ID3" name="NAME" value="VALUE"><label for="ID3">Label 3</label></li>
+                                                </ul>
+                                            </div>
+
+
+
+
+
+
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!--/ Modal -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </div> <!--pagecontentwrapper-->
+
+
+
+
+        </div><!--/row-->
+    </div><!--/container-fluid-->
+    </div> <!--wrapper-->
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+
+    <script>
+
+
+        $('#arrow_1').click(function () {
+
+            // toggle icon
+
+            $('#arrow_1').find("#arrow1").toggleClass("fa-angle-right fa-angle-down");
+
+            document.getElementById("arrow2").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow3").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow4").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow5").className = "fa fa-angle-right pull-right";
+        });
+
+
+        $('#arrow_2').click(function () {
+
+            // toggle icon
+
+            $('#arrow_2').find("#arrow2").toggleClass("fa-angle-right fa-angle-down");
+
+            document.getElementById("arrow1").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow3").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow4").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow5").className = "fa fa-angle-right pull-right";
+        });
+
+        $('#arrow_3').click(function () {
+
+            // toggle icon
+
+            $('#arrow_3').find("#arrow3").toggleClass("fa-angle-right fa-angle-down");
+
+            document.getElementById("arrow1").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow2").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow4").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow5").className = "fa fa-angle-right pull-right";
+        });
+
+        $('#arrow_4').click(function () {
+
+            // toggle icon
+
+            $('#arrow_4').find("#arrow4").toggleClass("fa-angle-right fa-angle-down");
+
+            document.getElementById("arrow1").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow2").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow3").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow5").className = "fa fa-angle-right pull-right";
+        });
+
+        $('#arrow_5').click(function () {
+
+            // toggle icon
+
+            $('#arrow_5').find("#arrow5").toggleClass("fa-angle-right fa-angle-down");
+
+            document.getElementById("arrow1").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow2").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow3").className = "fa fa-angle-right pull-right";
+            document.getElementById("arrow4").className = "fa fa-angle-right pull-right";
+        });
+
+
+
+
+    </script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/dropdowns-enhancement.js" type="text/javascript"></script>
+
+
+</body>
+</html>

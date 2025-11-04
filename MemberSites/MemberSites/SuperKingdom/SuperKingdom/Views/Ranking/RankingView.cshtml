@@ -1,0 +1,151 @@
+﻿@model SuperKingdom.Models.RankingViewModel
+
+@using SuperKingdom.Classes;
+@using LocalResourse = SuperKingdom.Views.Ranking.Resource.Ranking_cshtml;
+
+<body class="body.RankingContainer" style="background-color: #141517;">
+    <div id="RankingContentContainer">
+        <div class="rkTitle">
+            <img src="~/Image/RankingPageImage/titleRanking.png" />
+        </div>
+        @{Html.RenderPartial("RankingMenuTab", "Ranking");}
+        <br />
+        <div style="text-align:center;">
+            <img src="~/Image/RankingPageImage/rankingTitle.png" />
+        </div>
+        <br />
+        <div id="tblRankingView">
+            <table>
+                <tr>
+                    <th class="categoryColumn">官阶</th>
+                    <th>@LocalResourse.lbl_Rank10</th>
+                    <th>@LocalResourse.lbl_Rank9</th>
+                    <th>@LocalResourse.lbl_Rank8</th>
+                    <th>@LocalResourse.lbl_Rank7</th>
+                    <th>@LocalResourse.lbl_Rank6</th>
+                    <th>@LocalResourse.lbl_Rank5</th>
+                    <th>@LocalResourse.lbl_Rank4</th>
+                    <th>@LocalResourse.lbl_Rank3</th>
+                    <th>@LocalResourse.lbl_Rank2</th>
+                    <th>@LocalResourse.lbl_Rank1</th>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">优惠红利</td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">体育返水</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td>0.20%</td>
+                    <td>0.30%</td>
+                    <td>0.40%</td>
+                    <td>0.50%</td>
+                    <td>0.60%</td>
+                    <td>0.70%</td>
+                    <td>0.70%</td>
+                    <td>0.80%</td>
+                    <td>0.80%</td>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">娱乐场返水</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td>0.60%</td>
+                    <td>0.60%</td>
+                    <td>0.70%</td>
+                    <td>0.70%</td>
+                    <td>0.70%</td>
+                    <td>0.80%</td>
+                    <td>0.80%</td>
+                    <td>0.90%</td>
+                    <td>1.00%</td>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">电子游戏返水</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td>0.60%</td>
+                    <td>0.70%</td>
+                    <td>0.80%</td>
+                    <td>0.90%</td>
+                    <td>0.90%</td>
+                    <td>1.00%</td>
+                    <td>1.00%</td>
+                    <td>1.10%</td>
+                    <td>1.10%</td>
+                </tr>
+                @*<tr>
+                    <td class="categoryColumn">快乐彩返水</tdclass>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td>0.40%</td>
+                    <td>0.50%</td>
+                    <td>0.50%</td>
+                    <td>0.60%</td>
+                    <td>0.60%</td>
+                    <td>0.70%</td>
+                    <td>0.70%</td>
+                    <td>0.80%</td>
+                    <td>0.80%</td>
+                </tr>*@
+                <tr>
+                    <td class="categoryColumn">许愿池</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">俸禄</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                </tr>
+                <tr>
+                    <td class="categoryColumn">国库年终分红</td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="~/Image/RankingPageImage/cross.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                    <td><img src="../../Image/RankingPageImage/tick.png" alt="" /></td>
+                </tr>
+            </table>
+        </div>
+
+        <script type="text/javascript">
+            $('.menuListItem.4').addClass('selected');
+            $(document).ready(function () {
+                $("#tblRankingView tr").each(function(index) {
+                    $(this).children().eq(11-@Convert.ToInt32(ViewData["RankID"])).addClass("highlightColumn");
+                });
+            });
+        </script>
+       
+        <div id="RankingContentDevider"></div>
+    </div>
+   
+</body>

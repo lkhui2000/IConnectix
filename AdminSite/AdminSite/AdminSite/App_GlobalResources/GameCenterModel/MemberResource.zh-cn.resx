@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active" xml:space="preserve">
+    <value>启用</value>
+    <comment>Active</comment>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>地址</value>
+    <comment>Address</comment>
+  </data>
+  <data name="Adjustments" xml:space="preserve">
+    <value>资金调整</value>
+    <comment>Balance Adjustments</comment>
+  </data>
+  <data name="BetHistories" xml:space="preserve">
+    <value>投注记载</value>
+    <comment>Bets History</comment>
+  </data>
+  <data name="BetHistoryMemberDailySummaries" xml:space="preserve">
+    <value>每日投注摘要</value>
+    <comment>Daily Bet Hisotry Summaries</comment>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>会员代码</value>
+    <comment>Member Code</comment>
+  </data>
+  <data name="ContactNumber" xml:space="preserve">
+    <value>联络电话</value>
+    <comment>Contact Number</comment>
+  </data>
+  <data name="ContactNumberVerified" xml:space="preserve">
+    <value>联络电话已经验证</value>
+    <comment>Contact Number Verified</comment>
+  </data>
+  <data name="CreatedBy" xml:space="preserve">
+    <value>创建用户</value>
+    <comment>Created By</comment>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>创建日期</value>
+    <comment>Created Date</comment>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>采用货币</value>
+    <comment>Currency</comment>
+  </data>
+  <data name="DOB" xml:space="preserve">
+    <value>生日日期</value>
+    <comment>DOB</comment>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>电子邮件</value>
+    <comment>Email</comment>
+  </data>
+  <data name="EmailVerified" xml:space="preserve">
+    <value>电子邮件已经验证</value>
+    <comment>Email Verified</comment>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>全名</value>
+    <comment>Full Name</comment>
+  </data>
+  <data name="FundInPayments" xml:space="preserve">
+    <value>存款记录</value>
+    <comment>Deposit Records</comment>
+  </data>
+  <data name="FundOutPayments" xml:space="preserve">
+    <value>提款记录</value>
+    <comment>Withdraw Records</comment>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>男士</value>
+    <comment>Gentleman</comment>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>编号</value>
+    <comment>ID</comment>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>喜爱语言</value>
+    <comment>Preferred Language</comment>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>封锁</value>
+    <comment>Locked</comment>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>会员资料</value>
+    <comment>Members</comment>
+  </data>
+  <data name="MemberBalances" xml:space="preserve">
+    <value>游戏帐户款项</value>
+    <comment>Account Balances</comment>
+  </data>
+  <data name="MemberBalanceTransactions" xml:space="preserve">
+    <value>款项记录</value>
+    <comment>Balance Trans</comment>
+  </data>
+  <data name="MemberBankAccounts" xml:space="preserve">
+    <value>会员私人银行户口</value>
+    <comment>Member Bank Accounts</comment>
+  </data>
+  <data name="MemberMessages" xml:space="preserve">
+    <value>留言讯息</value>
+    <comment>Messages</comment>
+  </data>
+  <data name="MemberRemarks" xml:space="preserve">
+    <value>备注</value>
+    <comment>Remarks</comment>
+  </data>
+  <data name="MemberTransfers" xml:space="preserve">
+    <value>转账款项</value>
+    <comment>Member Transfer Transactions</comment>
+  </data>
+  <data name="Nation" xml:space="preserve">
+    <value>国家</value>
+    <comment>Nation</comment>
+  </data>
+  <data name="NewRegisteredPromotionCode" xml:space="preserve">
+    <value>新注册的促销代码</value>
+    <comment>New Registered Promotion Code</comment>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>提款与存款</value>
+    <comment>Deposits And Withdraws</comment>
+  </data>
+  <data name="Rebates" xml:space="preserve">
+    <value>回扣</value>
+    <comment>Rebates</comment>
+  </data>
+  <data name="Site" xml:space="preserve">
+    <value>游戏官网</value>
+    <comment>Site</comment>
+  </data>
+  <data name="SitePaymentAccountOptions" xml:space="preserve">
+    <value>特定支付账户选项</value>
+    <comment>Payment Account Options</comment>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>州省</value>
+    <comment>State</comment>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>标签</value>
+    <comment>Tags</comment>
+  </data>
+  <data name="UpdatedBy" xml:space="preserve">
+    <value>更新用户</value>
+    <comment>Updated By</comment>
+  </data>
+  <data name="UpdatedDate" xml:space="preserve">
+    <value>创建日期</value>
+    <comment>Updated Date</comment>
+  </data>
+  <data name="Validation_MemberNotExist" xml:space="preserve">
+    <value>成员不存在。</value>
+    <comment>Provided member not exist.</comment>
+  </data>
+  <data name="IPRecordSummaries" xml:space="preserve">
+    <value>常用IP地址</value>
+    <comment>IPs Access</comment>
+  </data>
+  <data name="WeChat" xml:space="preserve">
+    <value>微信</value>
+    <comment>WeChat</comment>
+  </data>
+  <data name="WeChatVerified" xml:space="preserve">
+    <value>微信已经验证</value>
+    <comment>WeChat Verified</comment>
+  </data>
+  <data name="AffiliateCode" xml:space="preserve">
+    <value>Affiliate 代码</value>
+    <comment>Affiliate Code</comment>
+  </data>
+  <data name="MemberActionTraces" xml:space="preserve">
+    <value>行动足迹</value>
+    <comment>Action Traces</comment>
+  </data>
+  <data name="IsTester" xml:space="preserve">
+    <value>测试用户</value>
+    <comment>Tester</comment>
+  </data>
+</root>

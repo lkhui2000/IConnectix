@@ -1,0 +1,1238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="VendorBMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AgentNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AgentPassword" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="APILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Method" Type="nvarchar" MaxLength="50" />
+          <Property Name="MsgSent" Type="nvarchar(max)" />
+          <Property Name="MsgRecieved" Type="nvarchar(max)" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorCode" Type="int" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="CreateBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateDate" Type="datetime" />
+          <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Balance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+          <Property Name="MemberID" Type="int" Nullable="false" />
+          <Property Name="ErrorCode" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BetHistory_Lottery">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OpenCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Bet_ID" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Sys_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Ball_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Down_Amount" Type="money" />
+          <Property Name="Down_Date" Type="datetime" Nullable="false" />
+          <Property Name="Context" Type="nvarchar" MaxLength="50" />
+          <Property Name="Ball_Rate" Type="numeric" Precision="18" Scale="4" />
+          <Property Name="CanWinMoney" Type="money" />
+          <Property Name="Result" Type="int" />
+          <Property Name="IPAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="XMoney" Type="money" />
+          <Property Name="OpenResult" Type="nvarchar(max)" />
+          <Property Name="tid" Type="nvarchar" MaxLength="50" />
+          <Property Name="MemberID" Type="int" />
+          <Property Name="GameProviderID" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorCode" Type="int" />
+          <Property Name="ErrorText" Type="nvarchar(max)" />
+          <Property Name="VersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="BetLotteryResult">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ErrorCode" Type="int" />
+          <Property Name="tid" Type="int" />
+          <Property Name="OpenCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="btime" Type="datetime" Nullable="false" />
+          <Property Name="sdate" Type="datetime" />
+          <Property Name="etime" Type="datetime" Nullable="false" />
+          <Property Name="data" Type="nvarchar(max)" />
+          <Property Name="sysid" Type="int" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="BetResult">
+          <Key>
+            <PropertyRef Name="result" />
+          </Key>
+          <Property Name="result" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Error_List">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GameProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="WebDomain" Type="nvarchar(max)" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="GameProviderDomainPrefix">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GameProviderID" Type="int" />
+          <Property Name="Action" Type="nvarchar" MaxLength="50" />
+          <Property Name="DomainPrefix" Type="nvarchar(max)" />
+          <Property Name="type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="LogReturnException">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ErrorCode" Type="int" />
+          <Property Name="Target" Type="nvarchar" MaxLength="50" />
+          <Property Name="Message" Type="nvarchar(max)" />
+          <Property Name="Action" Type="nvarchar(max)" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RefMemberID" Type="int" Nullable="false" />
+          <Property Name="RefMemberCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="Email" Type="nvarchar(max)" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Gender" Type="bit" />
+          <Property Name="IsTester" Type="bit" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IpAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ProductLottery">
+          <Key>
+            <PropertyRef Name="sysid" />
+          </Key>
+          <Property Name="sysid" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransferType" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="money" />
+          <Property Name="result" Type="nvarchar(max)" />
+          <Property Name="MemberID" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ErrorCode" Type="int" />
+          <Property Name="ErrorText" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TransferType">
+          <Key>
+            <PropertyRef Name="Type" />
+          </Key>
+          <Property Name="Type" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_APILog_Error_List">
+          <End Role="Error_List" Type="Self.Error_List" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Balance_Error_List">
+          <End Role="Error_List" Type="Self.Error_List" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Balance_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_BetResult">
+          <End Role="BetResult" Type="Self.BetResult" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="Self.BetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetResult">
+              <PropertyRef Name="result" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="Result" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_Error_List">
+          <End Role="Error_List" Type="Self.Error_List" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="Self.BetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_GameProvider">
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="Self.BetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="Self.BetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetLotteryResult_ProductLottery">
+          <End Role="ProductLottery" Type="Self.ProductLottery" Multiplicity="0..1" />
+          <End Role="BetLotteryResult" Type="Self.BetLotteryResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductLottery">
+              <PropertyRef Name="sysid" />
+            </Principal>
+            <Dependent Role="BetLotteryResult">
+              <PropertyRef Name="sysid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ExceptionLog_Error_List">
+          <End Role="Error_List" Type="Self.Error_List" Multiplicity="0..1" />
+          <End Role="LogReturnException" Type="Self.LogReturnException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="LogReturnException">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GameProvider_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="GameProvider">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GameProviderDomainPrefix_GameProvider">
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="0..1" />
+          <End Role="GameProviderDomainPrefix" Type="Self.GameProviderDomainPrefix" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameProviderDomainPrefix">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Error_List">
+          <End Role="Error_List" Type="Self.Error_List" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_TransferType">
+          <End Role="TransferType" Type="Self.TransferType" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferType">
+              <PropertyRef Name="Type" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="TransferType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorBMModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="APILog" EntityType="Self.APILog" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="Balance" EntityType="Self.Balance" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="BetHistory_Lottery" EntityType="Self.BetHistory_Lottery" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="BetLotteryResult" EntityType="Self.BetLotteryResult" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="BetResult" EntityType="Self.BetResult" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="Error_List" EntityType="Self.Error_List" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="GameProvider" EntityType="Self.GameProvider" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="GameProviderDomainPrefix" EntityType="Self.GameProviderDomainPrefix" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="LogReturnException" EntityType="Self.LogReturnException" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="ProductLottery" EntityType="Self.ProductLottery" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="bm" store:Type="Tables" />
+          <EntitySet Name="TransferType" EntityType="Self.TransferType" Schema="bm" store:Type="Tables" />
+          <AssociationSet Name="FK_APILog_Error_List" Association="Self.FK_APILog_Error_List">
+            <End Role="Error_List" EntitySet="Error_List" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Balance_Error_List" Association="Self.FK_Balance_Error_List">
+            <End Role="Error_List" EntitySet="Error_List" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Balance_Member" Association="Self.FK_Balance_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_BetResult" Association="Self.FK_BetHistory_Lottery_BetResult">
+            <End Role="BetResult" EntitySet="BetResult" />
+            <End Role="BetHistory_Lottery" EntitySet="BetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_Error_List" Association="Self.FK_BetHistory_Lottery_Error_List">
+            <End Role="Error_List" EntitySet="Error_List" />
+            <End Role="BetHistory_Lottery" EntitySet="BetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_GameProvider" Association="Self.FK_BetHistory_Lottery_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProvider" />
+            <End Role="BetHistory_Lottery" EntitySet="BetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_Member" Association="Self.FK_BetHistory_Lottery_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistory_Lottery" EntitySet="BetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetLotteryResult_ProductLottery" Association="Self.FK_BetLotteryResult_ProductLottery">
+            <End Role="ProductLottery" EntitySet="ProductLottery" />
+            <End Role="BetLotteryResult" EntitySet="BetLotteryResult" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ExceptionLog_Error_List" Association="Self.FK_ExceptionLog_Error_List">
+            <End Role="Error_List" EntitySet="Error_List" />
+            <End Role="LogReturnException" EntitySet="LogReturnException" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GameProvider_Account" Association="Self.FK_GameProvider_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="GameProvider" EntitySet="GameProvider" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GameProviderDomainPrefix_GameProvider" Association="Self.FK_GameProviderDomainPrefix_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProvider" />
+            <End Role="GameProviderDomainPrefix" EntitySet="GameProviderDomainPrefix" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Account" Association="Self.FK_Member_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Error_List" Association="Self.FK_Transfer_Error_List">
+            <End Role="Error_List" EntitySet="Error_List" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Member" Association="Self.FK_Transfer_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_TransferType" Association="Self.FK_Transfer_TransferType">
+            <End Role="TransferType" EntitySet="TransferType" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VendorBMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BMAccount">
+          <Key>
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AgentNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AgentPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GameProviders" Relationship="Self.FK_GameProvider_Account" FromRole="Account" ToRole="GameProvider" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Account" FromRole="Account" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="BMAPILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Method" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MsgSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MsgRecieved" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorCode" Type="Int32" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Error_List" Relationship="Self.FK_APILog_Error_List" FromRole="APILog" ToRole="Error_List" />
+        </EntityType>
+        <EntityType Name="BMBalance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="MemberID" Type="Int32" Nullable="false" />
+          <Property Name="ErrorCode" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Error_List" Relationship="Self.FK_Balance_Error_List" FromRole="Balance" ToRole="Error_List" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Balance_Member" FromRole="Balance" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="BMBetHistory_Lottery">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OpenCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Bet_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Sys_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Ball_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Down_Amount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Down_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Context" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Ball_Rate" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="CanWinMoney" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="Result" Type="Int32" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="XMoney" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="OpenResult" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="tid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int32" />
+          <Property Name="GameProviderID" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorCode" Type="Int32" />
+          <Property Name="ErrorText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="VersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="BetResult" Relationship="Self.FK_BetHistory_Lottery_BetResult" FromRole="BetHistory_Lottery" ToRole="BetResult" />
+          <NavigationProperty Name="Error_List" Relationship="Self.FK_BetHistory_Lottery_Error_List" FromRole="BetHistory_Lottery" ToRole="Error_List" />
+          <NavigationProperty Name="GameProvider" Relationship="Self.FK_BetHistory_Lottery_GameProvider" FromRole="BetHistory_Lottery" ToRole="GameProvider" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_BetHistory_Lottery_Member" FromRole="BetHistory_Lottery" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="BMBetLotteryResult">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ErrorCode" Type="Int32" />
+          <Property Name="tid" Type="Int32" />
+          <Property Name="OpenCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="btime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="sdate" Type="DateTime" Precision="3" />
+          <Property Name="etime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="sysid" Type="Int32" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ProductLottery" Relationship="Self.FK_BetLotteryResult_ProductLottery" FromRole="BetLotteryResult" ToRole="ProductLottery" />
+        </EntityType>
+        <EntityType Name="BMBetResult">
+          <Key>
+            <PropertyRef Name="result" />
+          </Key>
+          <Property Name="result" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistory_Lottery" Relationship="Self.FK_BetHistory_Lottery_BetResult" FromRole="BetResult" ToRole="BetHistory_Lottery" />
+        </EntityType>
+        <EntityType Name="BMCurrency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Members" Relationship="Self.FK_Member_Currency" FromRole="Currency" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="BMError_List">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="APILogs" Relationship="Self.FK_APILog_Error_List" FromRole="Error_List" ToRole="APILog" />
+          <NavigationProperty Name="Balances" Relationship="Self.FK_Balance_Error_List" FromRole="Error_List" ToRole="Balance" />
+          <NavigationProperty Name="BetHistory_Lottery" Relationship="Self.FK_BetHistory_Lottery_Error_List" FromRole="Error_List" ToRole="BetHistory_Lottery" />
+          <NavigationProperty Name="LogReturnExceptions" Relationship="Self.FK_ExceptionLog_Error_List" FromRole="Error_List" ToRole="LogReturnException" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_Error_List" FromRole="Error_List" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="BMGameProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="WebDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="Self.FK_GameProvider_Account" FromRole="GameProvider" ToRole="Account" />
+          <NavigationProperty Name="BetHistory_Lottery" Relationship="Self.FK_BetHistory_Lottery_GameProvider" FromRole="GameProvider" ToRole="BetHistory_Lottery" />
+          <NavigationProperty Name="GameProviderDomainPrefixes" Relationship="Self.FK_GameProviderDomainPrefix_GameProvider" FromRole="GameProvider" ToRole="GameProviderDomainPrefix" />
+        </EntityType>
+        <EntityType Name="BMGameProviderDomainPrefix">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GameProviderID" Type="Int32" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DomainPrefix" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GameProvider" Relationship="Self.FK_GameProviderDomainPrefix_GameProvider" FromRole="GameProviderDomainPrefix" ToRole="GameProvider" />
+        </EntityType>
+        <EntityType Name="BMLogReturnException">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ErrorCode" Type="Int32" />
+          <Property Name="Target" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Action" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Error_List" Relationship="Self.FK_ExceptionLog_Error_List" FromRole="LogReturnException" ToRole="Error_List" />
+        </EntityType>
+        <EntityType Name="BMMember">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="RefMemberID" Type="Int32" Nullable="false" />
+          <Property Name="RefMemberCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="Boolean" />
+          <Property Name="IsTester" Type="Boolean" Nullable="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AccountName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IpAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account" Relationship="Self.FK_Member_Account" FromRole="Member" ToRole="Account" />
+          <NavigationProperty Name="Balances" Relationship="Self.FK_Balance_Member" FromRole="Member" ToRole="Balance" />
+          <NavigationProperty Name="BetHistory_Lottery" Relationship="Self.FK_BetHistory_Lottery_Member" FromRole="Member" ToRole="BetHistory_Lottery" />
+          <NavigationProperty Name="Currency" Relationship="Self.FK_Member_Currency" FromRole="Member" ToRole="Currency" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_Member" FromRole="Member" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="BMProductLottery">
+          <Key>
+            <PropertyRef Name="sysid" />
+          </Key>
+          <Property Name="sysid" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetLotteryResults" Relationship="Self.FK_BetLotteryResult_ProductLottery" FromRole="ProductLottery" ToRole="BetLotteryResult" />
+        </EntityType>
+        <EntityType Name="BMTransfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransferType" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="result" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorCode" Type="Int32" />
+          <Property Name="ErrorText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Error_List" Relationship="Self.FK_Transfer_Error_List" FromRole="Transfer" ToRole="Error_List" />
+          <NavigationProperty Name="Member" Relationship="Self.FK_Transfer_Member" FromRole="Transfer" ToRole="Member" />
+          <NavigationProperty Name="TransferType1" Relationship="Self.FK_Transfer_TransferType" FromRole="Transfer" ToRole="TransferType" />
+        </EntityType>
+        <EntityType Name="BMTransferType">
+          <Key>
+            <PropertyRef Name="Type" />
+          </Key>
+          <Property Name="Type" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="Self.FK_Transfer_TransferType" FromRole="TransferType" ToRole="Transfer" />
+        </EntityType>
+        <Association Name="FK_GameProvider_Account">
+          <End Role="Account" Type="VendorBMModel.BMAccount" Multiplicity="0..1" />
+          <End Role="GameProvider" Type="VendorBMModel.BMGameProvider" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="GameProvider">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Account">
+          <End Role="Account" Type="VendorBMModel.BMAccount" Multiplicity="1" />
+          <End Role="Member" Type="VendorBMModel.BMMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Name" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountName" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_APILog_Error_List">
+          <End Role="Error_List" Type="VendorBMModel.BMError_List" Multiplicity="0..1" />
+          <End Role="APILog" Type="VendorBMModel.BMAPILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Balance_Error_List">
+          <End Role="Error_List" Type="VendorBMModel.BMError_List" Multiplicity="1" />
+          <End Role="Balance" Type="VendorBMModel.BMBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Balance_Member">
+          <End Role="Member" Type="VendorBMModel.BMMember" Multiplicity="1" />
+          <End Role="Balance" Type="VendorBMModel.BMBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_BetResult">
+          <End Role="BetResult" Type="VendorBMModel.BMBetResult" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="VendorBMModel.BMBetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetResult">
+              <PropertyRef Name="result" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="Result" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_Error_List">
+          <End Role="Error_List" Type="VendorBMModel.BMError_List" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="VendorBMModel.BMBetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_GameProvider">
+          <End Role="GameProvider" Type="VendorBMModel.BMGameProvider" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="VendorBMModel.BMBetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetHistory_Lottery_Member">
+          <End Role="Member" Type="VendorBMModel.BMMember" Multiplicity="0..1" />
+          <End Role="BetHistory_Lottery" Type="VendorBMModel.BMBetHistory_Lottery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistory_Lottery">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BetLotteryResult_ProductLottery">
+          <End Role="ProductLottery" Type="VendorBMModel.BMProductLottery" Multiplicity="0..1" />
+          <End Role="BetLotteryResult" Type="VendorBMModel.BMBetLotteryResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductLottery">
+              <PropertyRef Name="sysid" />
+            </Principal>
+            <Dependent Role="BetLotteryResult">
+              <PropertyRef Name="sysid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Member_Currency">
+          <End Role="Currency" Type="VendorBMModel.BMCurrency" Multiplicity="0..1" />
+          <End Role="Member" Type="VendorBMModel.BMMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ExceptionLog_Error_List">
+          <End Role="Error_List" Type="VendorBMModel.BMError_List" Multiplicity="0..1" />
+          <End Role="LogReturnException" Type="VendorBMModel.BMLogReturnException" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="LogReturnException">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Error_List">
+          <End Role="Error_List" Type="VendorBMModel.BMError_List" Multiplicity="0..1" />
+          <End Role="Transfer" Type="VendorBMModel.BMTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error_List">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GameProviderDomainPrefix_GameProvider">
+          <End Role="GameProvider" Type="VendorBMModel.BMGameProvider" Multiplicity="0..1" />
+          <End Role="GameProviderDomainPrefix" Type="VendorBMModel.BMGameProviderDomainPrefix" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameProviderDomainPrefix">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Member">
+          <End Role="Member" Type="VendorBMModel.BMMember" Multiplicity="0..1" />
+          <End Role="Transfer" Type="VendorBMModel.BMTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_TransferType">
+          <End Role="TransferType" Type="VendorBMModel.BMTransferType" Multiplicity="1" />
+          <End Role="Transfer" Type="VendorBMModel.BMTransfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferType">
+              <PropertyRef Name="Type" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="TransferType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorBMDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BMAccounts" EntityType="VendorBMModel.BMAccount" />
+          <EntitySet Name="BMAPILogs" EntityType="VendorBMModel.BMAPILog" />
+          <EntitySet Name="BMBalances" EntityType="VendorBMModel.BMBalance" />
+          <EntitySet Name="BMBetHistory_Lottery" EntityType="VendorBMModel.BMBetHistory_Lottery" />
+          <EntitySet Name="BMBetLotteryResults" EntityType="VendorBMModel.BMBetLotteryResult" />
+          <EntitySet Name="BMBetResults" EntityType="VendorBMModel.BMBetResult" />
+          <EntitySet Name="BMCurrencies" EntityType="VendorBMModel.BMCurrency" />
+          <EntitySet Name="BMError_List" EntityType="VendorBMModel.BMError_List" />
+          <EntitySet Name="BMGameProviders" EntityType="VendorBMModel.BMGameProvider" />
+          <EntitySet Name="BMGameProviderDomainPrefixes" EntityType="VendorBMModel.BMGameProviderDomainPrefix" />
+          <EntitySet Name="BMLogReturnExceptions" EntityType="VendorBMModel.BMLogReturnException" />
+          <EntitySet Name="BMMembers" EntityType="VendorBMModel.BMMember" />
+          <EntitySet Name="BMProductLotteries" EntityType="VendorBMModel.BMProductLottery" />
+          <EntitySet Name="BMTransfers" EntityType="VendorBMModel.BMTransfer" />
+          <EntitySet Name="BMTransferTypes" EntityType="VendorBMModel.BMTransferType" />
+          <AssociationSet Name="FK_GameProvider_Account" Association="Self.FK_GameProvider_Account">
+            <End Role="Account" EntitySet="BMAccounts" />
+            <End Role="GameProvider" EntitySet="BMGameProviders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Account" Association="Self.FK_Member_Account">
+            <End Role="Account" EntitySet="BMAccounts" />
+            <End Role="Member" EntitySet="BMMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_APILog_Error_List" Association="Self.FK_APILog_Error_List">
+            <End Role="Error_List" EntitySet="BMError_List" />
+            <End Role="APILog" EntitySet="BMAPILogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Balance_Error_List" Association="Self.FK_Balance_Error_List">
+            <End Role="Error_List" EntitySet="BMError_List" />
+            <End Role="Balance" EntitySet="BMBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Balance_Member" Association="Self.FK_Balance_Member">
+            <End Role="Member" EntitySet="BMMembers" />
+            <End Role="Balance" EntitySet="BMBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_BetResult" Association="Self.FK_BetHistory_Lottery_BetResult">
+            <End Role="BetResult" EntitySet="BMBetResults" />
+            <End Role="BetHistory_Lottery" EntitySet="BMBetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_Error_List" Association="Self.FK_BetHistory_Lottery_Error_List">
+            <End Role="Error_List" EntitySet="BMError_List" />
+            <End Role="BetHistory_Lottery" EntitySet="BMBetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_GameProvider" Association="Self.FK_BetHistory_Lottery_GameProvider">
+            <End Role="GameProvider" EntitySet="BMGameProviders" />
+            <End Role="BetHistory_Lottery" EntitySet="BMBetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetHistory_Lottery_Member" Association="Self.FK_BetHistory_Lottery_Member">
+            <End Role="Member" EntitySet="BMMembers" />
+            <End Role="BetHistory_Lottery" EntitySet="BMBetHistory_Lottery" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BetLotteryResult_ProductLottery" Association="Self.FK_BetLotteryResult_ProductLottery">
+            <End Role="ProductLottery" EntitySet="BMProductLotteries" />
+            <End Role="BetLotteryResult" EntitySet="BMBetLotteryResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Member_Currency" Association="Self.FK_Member_Currency">
+            <End Role="Currency" EntitySet="BMCurrencies" />
+            <End Role="Member" EntitySet="BMMembers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ExceptionLog_Error_List" Association="Self.FK_ExceptionLog_Error_List">
+            <End Role="Error_List" EntitySet="BMError_List" />
+            <End Role="LogReturnException" EntitySet="BMLogReturnExceptions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Error_List" Association="Self.FK_Transfer_Error_List">
+            <End Role="Error_List" EntitySet="BMError_List" />
+            <End Role="Transfer" EntitySet="BMTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GameProviderDomainPrefix_GameProvider" Association="Self.FK_GameProviderDomainPrefix_GameProvider">
+            <End Role="GameProvider" EntitySet="BMGameProviders" />
+            <End Role="GameProviderDomainPrefix" EntitySet="BMGameProviderDomainPrefixes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Member" Association="Self.FK_Transfer_Member">
+            <End Role="Member" EntitySet="BMMembers" />
+            <End Role="Transfer" EntitySet="BMTransfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_TransferType" Association="Self.FK_Transfer_TransferType">
+            <End Role="TransferType" EntitySet="BMTransferTypes" />
+            <End Role="Transfer" EntitySet="BMTransfers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VendorBMModelStoreContainer" CdmEntityContainer="VendorBMDataContext">
+          <EntitySetMapping Name="BMAccounts">
+            <EntityTypeMapping TypeName="VendorBMModel.BMAccount">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="AgentNo" ColumnName="AgentNo" />
+                <ScalarProperty Name="AgentPassword" ColumnName="AgentPassword" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMAPILogs">
+            <EntityTypeMapping TypeName="VendorBMModel.BMAPILog">
+              <MappingFragment StoreEntitySet="APILog">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="MsgSent" ColumnName="MsgSent" />
+                <ScalarProperty Name="MsgRecieved" ColumnName="MsgRecieved" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMBalances">
+            <EntityTypeMapping TypeName="VendorBMModel.BMBalance">
+              <MappingFragment StoreEntitySet="Balance">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMBetHistory_Lottery">
+            <EntityTypeMapping TypeName="VendorBMModel.BMBetHistory_Lottery">
+              <MappingFragment StoreEntitySet="BetHistory_Lottery">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="OpenCode" ColumnName="OpenCode" />
+                <ScalarProperty Name="Bet_ID" ColumnName="Bet_ID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Sys_Name" ColumnName="Sys_Name" />
+                <ScalarProperty Name="Ball_Name" ColumnName="Ball_Name" />
+                <ScalarProperty Name="Down_Amount" ColumnName="Down_Amount" />
+                <ScalarProperty Name="Down_Date" ColumnName="Down_Date" />
+                <ScalarProperty Name="Context" ColumnName="Context" />
+                <ScalarProperty Name="Ball_Rate" ColumnName="Ball_Rate" />
+                <ScalarProperty Name="CanWinMoney" ColumnName="CanWinMoney" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="XMoney" ColumnName="XMoney" />
+                <ScalarProperty Name="OpenResult" ColumnName="OpenResult" />
+                <ScalarProperty Name="tid" ColumnName="tid" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="GameProviderID" ColumnName="GameProviderID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="ErrorText" ColumnName="ErrorText" />
+                <ScalarProperty Name="VersionKey" ColumnName="VersionKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMBetLotteryResults">
+            <EntityTypeMapping TypeName="VendorBMModel.BMBetLotteryResult">
+              <MappingFragment StoreEntitySet="BetLotteryResult">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="tid" ColumnName="tid" />
+                <ScalarProperty Name="OpenCode" ColumnName="OpenCode" />
+                <ScalarProperty Name="btime" ColumnName="btime" />
+                <ScalarProperty Name="sdate" ColumnName="sdate" />
+                <ScalarProperty Name="etime" ColumnName="etime" />
+                <ScalarProperty Name="data" ColumnName="data" />
+                <ScalarProperty Name="sysid" ColumnName="sysid" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMBetResults">
+            <EntityTypeMapping TypeName="VendorBMModel.BMBetResult">
+              <MappingFragment StoreEntitySet="BetResult">
+                <ScalarProperty Name="result" ColumnName="result" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMCurrencies">
+            <EntityTypeMapping TypeName="VendorBMModel.BMCurrency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMError_List">
+            <EntityTypeMapping TypeName="VendorBMModel.BMError_List">
+              <MappingFragment StoreEntitySet="Error_List">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMGameProviders">
+            <EntityTypeMapping TypeName="VendorBMModel.BMGameProvider">
+              <MappingFragment StoreEntitySet="GameProvider">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="WebDomain" ColumnName="WebDomain" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMGameProviderDomainPrefixes">
+            <EntityTypeMapping TypeName="VendorBMModel.BMGameProviderDomainPrefix">
+              <MappingFragment StoreEntitySet="GameProviderDomainPrefix">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="GameProviderID" ColumnName="GameProviderID" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="DomainPrefix" ColumnName="DomainPrefix" />
+                <ScalarProperty Name="type" ColumnName="type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMLogReturnExceptions">
+            <EntityTypeMapping TypeName="VendorBMModel.BMLogReturnException">
+              <MappingFragment StoreEntitySet="LogReturnException">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="Target" ColumnName="Target" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMMembers">
+            <EntityTypeMapping TypeName="VendorBMModel.BMMember">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RefMemberID" ColumnName="RefMemberID" />
+                <ScalarProperty Name="RefMemberCode" ColumnName="RefMemberCode" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="IsTester" ColumnName="IsTester" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="IpAddress" ColumnName="IpAddress" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMProductLotteries">
+            <EntityTypeMapping TypeName="VendorBMModel.BMProductLottery">
+              <MappingFragment StoreEntitySet="ProductLottery">
+                <ScalarProperty Name="sysid" ColumnName="sysid" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMTransfers">
+            <EntityTypeMapping TypeName="VendorBMModel.BMTransfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="TransferType" ColumnName="TransferType" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="result" ColumnName="result" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="ErrorCode" ColumnName="ErrorCode" />
+                <ScalarProperty Name="ErrorText" ColumnName="ErrorText" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BMTransferTypes">
+            <EntityTypeMapping TypeName="VendorBMModel.BMTransferType">
+              <MappingFragment StoreEntitySet="TransferType">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

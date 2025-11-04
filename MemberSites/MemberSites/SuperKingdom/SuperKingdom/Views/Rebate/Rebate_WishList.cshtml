@@ -1,0 +1,247 @@
+﻿
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    
+}
+<body id="RebateContainer" style="background-color: #141517;">
+    <div id="RebateContentContainer">
+        <div class="rbTitle">
+            <img src="~/Image/RebatePageImage/rbTitle.png" />
+        </div>
+        @{Html.RenderPartial("RebateMenuTab", "Rebate");}
+        <br />
+        <br />
+        <div class="rbContent">
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle"> 什么是许愿池？</div>
+                <div class="description">
+                    许愿池是豪城给予会员的回馈计划之一。会员可以通过打流水的方式来获得许愿币，
+                    并用许愿币在许愿池中进行许愿。豪城将以资金的方式帮助广大会员完成心愿！
+                </div>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">每日登陆获取许愿机会</div>
+                <div class="description">
+                    凡是豪城会员，每天均可获得3次免费许愿机会。
+                    会员只需在以下时间段登陆网站，即可进行许愿，并获得相应的奖励。
+                </div>
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:500px;">
+                    <tr>
+                        <th width="100">登录时间 </th>
+                        <th width="200"> 许愿次数 </th>
+                    </tr>
+                    <tr>
+                        <td>12:00 PM – 14:00 PM  </td>
+                        <td>1次 </td>
+                    </tr>
+                    <tr>
+                        <td> 17:00 PM – 19:00 PM </td>
+                        <td> 1次 </td>
+                    </tr>
+                    <tr>
+                        <td> 20:00 PM – 00:00 AM </td>
+                        <td> 1次</td>
+                    </tr>
+
+                </table>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">会员如何获得许愿币？</div>
+                <div class="description">
+                    
+                    会员可以通过打流水的方式来获得许愿币。不同产品的流水兑换的许愿币不同，具体请参见下表：
+
+                </div>
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:500px;">
+                    <tr>
+                        <th width="100">平台 </th>
+                        <th width="200"> 流水 </th>
+                        <th width="200"> 等值许愿币 </th>
+                    </tr>
+                    <tr>
+                        <td>体育</td>
+                        <td>RMB 500 </td>
+                        <td>1 </td>
+                    </tr>
+                    <tr>
+                        <td>娱乐场</td>
+                        <td>RMB 1,000</td>
+                        <td>1 </td>
+                    </tr>
+                    <tr>
+                        <td>老虎机</td>
+                        <td>RMB 2,000 </td>
+                        <td>1 </td>
+                    </tr>
+
+                </table>
+            </div>
+            <br />
+            <div style="width: 1000px;margin: auto;">
+                <div class="subTitle">许愿币有什么作用？</div>
+                <div class="description">
+                    除开会员每日享有的3次许愿机会以外，会员可以用许愿币来换取额外的许愿机会。会员的等级越高，每日可购买的许愿次数越多，
+                    中奖几率也会越高，奖品更为丰厚。具体等级每日可购买的许愿次数如下表所示：
+                </div>
+            </div>
+            <br />
+            <div class="tblContent">
+                <table class="rankChartTbl" cellspacing="1" cellpadding="1" border="1" style="width:800px;">
+                    <tr>
+                        <th rowspan="2" width="100">级别 </th>
+                        <th rowspan="2" width="150"> 每日购买次数 </th>
+                        <th colspan="8" width="700">购买价格（许愿币） </th>
+                    </tr>
+                    <tr>
+                        <th>第一次 </th>
+                        <th>第二次</th>
+                        <th>第三次</th>
+                        <th>第四次 </th>
+                        <th>第五次</th>
+                        <th>第六次</th>
+                        <th>第七次 </th>
+                        <th>第八次</th>
+                    </tr>
+                    <tr>
+                        <td>一品官</td>
+                        <td>8 </td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>40 </td>
+                        <td>50</td>
+                        <td>60</td>
+                        <td>70</td>
+                        <td>80</td>
+                    </tr>
+                    <tr>
+                        <td>二品官</td>
+                        <td>7</td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>40 </td>
+                        <td>50</td>
+                        <td>60</td>
+                        <td>70</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>三品官</td>
+                        <td>6 </td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>40 </td>
+                        <td>50</td>
+                        <td>60</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>四品官</td>
+                        <td>5</td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>40 </td>
+                        <td>50</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>五品官</td>
+                        <td>4</td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>40 </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>六品官</td>
+                        <td>3</td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>30</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>七品官</td>
+                        <td>2 </td>
+                        <td>10 </td>
+                        <td>20</td>
+                        <td>-</td>
+                        <td>- </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>八品官</td>
+                        <td>1</td>
+                        <td>10 </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>- </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>九品官</td>
+                        <td>0 </td>
+                        <td>- </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>- </td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+
+
+                </table>
+            </div>
+            <div style="width: 1000px;margin: auto;">
+                <div class="textTitle" style="text-align:center;">
+                    <br />
+                    **许愿池目前还没开放，即将来临**
+                </div>
+
+                
+                <br />
+                <br />
+                <br />
+            </div>
+        </div>
+
+        
+
+
+
+    </div>
+    <div id="RebateContentDevider"></div>
+    <script type="text/javascript">   $('.menuListItem.1').addClass('selected');</script>
+</body>

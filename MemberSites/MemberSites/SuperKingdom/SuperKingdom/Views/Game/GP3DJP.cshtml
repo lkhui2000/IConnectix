@@ -1,0 +1,59 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using LocalResource = SuperKingdom.Views.Game.Resources.GameResources_cshtml;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<div class="slotContainerJP container-fluid">
+    <div class="slotNavigationOuterJP">
+        <div class="slotNavigationInner">
+            @if (ViewBag.jpTypeList != null)
+            {
+                if (ViewBag.jpTypeList.Count > 0)
+                {
+                    <ul class="nav nav-pills nav-justified">
+                        @foreach (var item in ViewBag.jpTypeList)
+                        {
+                            if (item.Code == "all")
+                            {
+                                <li>
+                                    @AjaxExtensions.ActionLink(Ajax, LocalResource.ResourceManager.GetString(item.Code) ?? item.Code, "GameCategory", new { vendor = "W88", provider = "GP3D", gameType = item.Name.ToString() }, new AjaxOptions
+                                {
+                                    UpdateTargetId = "divGameListingJP",
+                                    InsertionMode = InsertionMode.Replace,
+                                    HttpMethod = "GET"
+                                }, new { @id = "GP3DJP_" + item.Code.ToString() })
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    @AjaxExtensions.ActionLink(Ajax, LocalResource.ResourceManager.GetString(item.Code) ?? item.Code, "GPJackPotGameCategory", new { vendor = "W88", provider = "GP3D", gameType = ViewBag.gameType, jpType = item.Code.ToString() }, new AjaxOptions
+                                {
+                                    UpdateTargetId = "divGameListingJP",
+                                    InsertionMode = InsertionMode.Replace,
+                                    HttpMethod = "GET"
+                                }, new { @id = "GP3DJP_" + item.Code.ToString() })
+                                </li>
+                            }
+                        }
+                    </ul>
+                }
+            }
+        </div>
+        <div>
+            <div id="divGameListingJP"></div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('div.slotNavigationOuterJP > div.slotNavigationInner > ul > li > a').click(function () {
+            $(".slotLinkActiveJP").removeClass();
+            $(this).addClass("slotLinkActiveJP");
+        });
+
+        $('#GP3DJP_all').trigger('click');
+    });
+</script>

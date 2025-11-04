@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IConnectix.CommonLibrary.DataAnnotations
+{
+    [Obsolete("This attribute is obsolete and been moved to IConnectix.CommonLibrary.DynamicData.DataAnnotations.EditableForAttribute, kindly use the latest moved.")]
+    [AttributeUsage(AttributeTargets.Property)]
+    public class EditableForAttribute : Attribute
+    {
+        public static EditableForAttribute Empty = new EditableForAttribute(null);
+
+        public EditableForAttribute(params string[] roles)
+        {
+            this.Roles = roles;
+        }
+
+        public string[] Roles { get; private set; }
+    }
+}

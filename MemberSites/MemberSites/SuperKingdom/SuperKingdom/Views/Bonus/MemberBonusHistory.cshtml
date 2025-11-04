@@ -1,0 +1,92 @@
+﻿@model IEnumerable<MemberBonusHistoryModel>
+
+@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource;
+@{
+    Layout = null;
+}
+
+@if (Model != null)
+{
+    if (Model.Count() > 0)
+    {
+        <table id="tableMemberBonusHistory">
+            <thead>
+                <tr>
+                    <th data-sortable="true">
+                        @*@Html.DisplayNameFor(model => model.BonusName)*@
+                        @LocalResourse.lbl_Title_BonusHistory_BonusRuleID
+                    </th>
+                    <th data-sortable="true">
+                        @*@Html.DisplayNameFor(model => model.AppliedDate)*@
+                        @LocalResourse.lbl_Title_BonusHistory_AppliedDate
+                    </th>
+                    <th>
+                        @*@Html.DisplayNameFor(model => model.ExpiredDate)*@
+                        @LocalResourse.lbl_Title_BonusHistory_ExpiredDate
+                    </th>
+                    <th>
+                        @*@Html.DisplayNameFor(model => model.BonusGiven)*@
+                        @LocalResourse.lbl_Title_BonusHistory_BonusGiven
+                    </th>
+                    <th>
+                        @*@Html.DisplayNameFor(model => model.Status)*@
+                        @LocalResourse.lbl_Title_BonusHistory_Status
+                    </th>
+                    <th>
+                        @*@Html.DisplayNameFor(model => model.ReleaseTypeValue)*@
+                        @LocalResourse.lbl_Title_BonusHistory_ReleaseTypeValue
+                    </th>
+                    <th data-sortable="true">
+                        @LocalResourse.lbl_Title_CancelBonusApply
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(x => item.BonusName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.AppliedDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.ExpiredDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.BonusGiven)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.Status)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.ReleaseTypeValue)
+                        </td>
+                        <td>
+                            @if (item.IsCancelable == true)
+                            {
+                                <button class="btn btn-default btn-block" onclick="cancelBonus(@item.PlayerBonusID)">@LocalResourse.btn_cancelBonus</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <script>
+            $('#tableMemberBonusHistory').bootstrapTable({
+                pagination: true,
+                pageSize: 10
+            });
+        </script>
+    }
+    else
+    {
+        <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+    }
+}
+else
+{
+    <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+}

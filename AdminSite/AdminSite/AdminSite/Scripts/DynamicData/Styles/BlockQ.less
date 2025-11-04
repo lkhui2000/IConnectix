@@ -1,0 +1,57 @@
+﻿
+
+@import "../../../Styles/Bootstrap/less/mixins.less";
+@import "../../../Styles/Bootstrap/less/variables.less";
+@import (reference)"../../../Styles/Bootstrap/less/buttons.less";
+
+
+@import "../../../Styles/DynamicData/Variables.less";
+
+
+
+
+@bq-unit: 1.1;
+
+@bq-BannerBgColor: @dd-color-info;
+@bq-BannerFontColor: white;
+
+@bq-ErrorBgColor: @dd-color-danger;
+@bq-ErrorFontColor: white;
+
+@bq-FontFamily: @dd-fontFamily;
+@bq-FontSize: 1.0em * @bq-unit;
+@bq-PaddingSize: 10px * @bq-unit;
+
+@bq-Width: 440px * @bq-unit;
+
+
+.blockQ { font-family: @bq-FontFamily; font-size: @bq-FontSize; 
+
+    &.bq-error {
+        .bq-banner { background-color: @bq-ErrorBgColor; color: @bq-ErrorFontColor; }
+    }
+
+    &.bq-warning{
+        .bq-banner { background-color: @bq-ErrorBgColor; color: @bq-ErrorFontColor; }
+    }
+
+    .bq-banner { color: @bq-BannerFontColor; background-color: @bq-BannerBgColor;  }
+    .bq-banner > div, 
+    .bq-body, 
+    .bq-action { width: @bq-Width; margin: auto; text-align: left; padding: @bq-PaddingSize; }
+    .bq-banner > div { padding-bottom: @bq-PaddingSize * 0.4; font-size: @bq-FontSize*1.1; font-weight: bold; }
+    .bq-body { color: #606060; overflow: auto; height: auto; line-height: @bq-FontSize*1.2; float:none; clear:both; }
+    .bq-action { text-align: right; margin-top:10px;
+        input { min-width:80px;  }
+    }
+
+    .bq-progress { text-align: center; height: auto; padding: @bq-PaddingSize; margin:0; }
+    .bq-progress > span { background-image: url('data:image/gif;base64,R0lGODlhEAAQAPQAAP///56e5fj4/NLS8vLy+7i468zM8Z6e5b+/7aur6N/f9eXl96Wl5tjY9J+f5bKy6sXF7wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAAFdyAgAgIJIeWoAkRCCMdBkKtIHIngyMKsErPBYbADpkSCwhDmQCBethRB6Vj4kFCkQPG4IlWDgrNRIwnO4UKBXDufzQvDMaoSDBgFb886MiQadgNABAokfCwzBA8LCg0Egl8jAggGAA1kBIA1BAYzlyILczULC2UhACH5BAkKAAAALAAAAAAQABAAAAV2ICACAmlAZTmOREEIyUEQjLKKxPHADhEvqxlgcGgkGI1DYSVAIAWMx+lwSKkICJ0QsHi9RgKBwnVTiRQQgwF4I4UFDQQEwi6/3YSGWRRmjhEETAJfIgMFCnAKM0KDV4EEEAQLiF18TAYNXDaSe3x6mjidN1s3IQAh+QQJCgAAACwAAAAAEAAQAAAFeCAgAgLZDGU5jgRECEUiCI+yioSDwDJyLKsXoHFQxBSHAoAAFBhqtMJg8DgQBgfrEsJAEAg4YhZIEiwgKtHiMBgtpg3wbUZXGO7kOb1MUKRFMysCChAoggJCIg0GC2aNe4gqQldfL4l/Ag1AXySJgn5LcoE3QXI3IQAh+QQJCgAAACwAAAAAEAAQAAAFdiAgAgLZNGU5joQhCEjxIssqEo8bC9BRjy9Ag7GILQ4QEoE0gBAEBcOpcBA0DoxSK/e8LRIHn+i1cK0IyKdg0VAoljYIg+GgnRrwVS/8IAkICyosBIQpBAMoKy9dImxPhS+GKkFrkX+TigtLlIyKXUF+NjagNiEAIfkECQoAAAAsAAAAABAAEAAABWwgIAICaRhlOY4EIgjH8R7LKhKHGwsMvb4AAy3WODBIBBKCsYA9TjuhDNDKEVSERezQEL0WrhXucRUQGuik7bFlngzqVW9LMl9XWvLdjFaJtDFqZ1cEZUB0dUgvL3dgP4WJZn4jkomWNpSTIyEAIfkECQoAAAAsAAAAABAAEAAABX4gIAICuSxlOY6CIgiD8RrEKgqGOwxwUrMlAoSwIzAGpJpgoSDAGifDY5kopBYDlEpAQBwevxfBtRIUGi8xwWkDNBCIwmC9Vq0aiQQDQuK+VgQPDXV9hCJjBwcFYU5pLwwHXQcMKSmNLQcIAExlbH8JBwttaX0ABAcNbWVbKyEAIfkECQoAAAAsAAAAABAAEAAABXkgIAICSRBlOY7CIghN8zbEKsKoIjdFzZaEgUBHKChMJtRwcWpAWoWnifm6ESAMhO8lQK0EEAV3rFopIBCEcGwDKAqPh4HUrY4ICHH1dSoTFgcHUiZjBhAJB2AHDykpKAwHAwdzf19KkASIPl9cDgcnDkdtNwiMJCshACH5BAkKAAAALAAAAAAQABAAAAV3ICACAkkQZTmOAiosiyAoxCq+KPxCNVsSMRgBsiClWrLTSWFoIQZHl6pleBh6suxKMIhlvzbAwkBWfFWrBQTxNLq2RG2yhSUkDs2b63AYDAoJXAcFRwADeAkJDX0AQCsEfAQMDAIPBz0rCgcxky0JRWE1AmwpKyEAIfkECQoAAAAsAAAAABAAEAAABXkgIAICKZzkqJ4nQZxLqZKv4NqNLKK2/Q4Ek4lFXChsg5ypJjs1II3gEDUSRInEGYAw6B6zM4JhrDAtEosVkLUtHA7RHaHAGJQEjsODcEg0FBAFVgkQJQ1pAwcDDw8KcFtSInwJAowCCA6RIwqZAgkPNgVpWndjdyohACH5BAkKAAAALAAAAAAQABAAAAV5ICACAimc5KieLEuUKvm2xAKLqDCfC2GaO9eL0LABWTiBYmA06W6kHgvCqEJiAIJiu3gcvgUsscHUERm+kaCxyxa+zRPk0SgJEgfIvbAdIAQLCAYlCj4DBw0IBQsMCjIqBAcPAooCBg9pKgsJLwUFOhCZKyQDA3YqIQAh+QQJCgAAACwAAAAAEAAQAAAFdSAgAgIpnOSonmxbqiThCrJKEHFbo8JxDDOZYFFb+A41E4H4OhkOipXwBElYITDAckFEOBgMQ3arkMkUBdxIUGZpEb7kaQBRlASPg0FQQHAbEEMGDSVEAA1QBhAED1E0NgwFAooCDWljaQIQCE5qMHcNhCkjIQAh+QQJCgAAACwAAAAAEAAQAAAFeSAgAgIpnOSoLgxxvqgKLEcCC65KEAByKK8cSpA4DAiHQ/DkKhGKh4ZCtCyZGo6F6iYYPAqFgYy02xkSaLEMV34tELyRYNEsCQyHlvWkGCzsPgMCEAY7Cg04Uk48LAsDhRA8MVQPEF0GAgqYYwSRlycNcWskCkApIyEAOwAAAAAAAAAAAA==') /*../images/BlockQ/process.gif*/; height: 16px; width: 16px; display: inline-block; margin: 2px; }
+
+    @media(max-width: @screen-sm-min){
+
+        .bq-banner > div, 
+        .bq-body, 
+        .bq-action { width: 75%; }
+    }
+}

@@ -1,0 +1,180 @@
+﻿@using SuperKingdom.Classes;
+
+@using LocalResourse = SuperKingdom.Views.Bonus.Resources.BonusResource;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_Title_BonusDetails;
+}
+<div id="MemberBonusClaimContainer">
+    <div class="container-fluid">
+        <div class="row">
+            <table class="PageHeaderTitleTable">
+                <tr>
+                    <td>
+                        <h3><i class="fa fa-calculator"></i>&nbsp;@ViewBag.Title</h3>
+                    </td>
+                    <td>
+                        @Html.Partial("_LiveChat")
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="row">
+            <div id="divMemberBonusClaim" class="container-fluid">
+                <div class="row">
+                    <br/>
+                    <div class="col-sm-4 col-md-4 col-lg-4">
+                        @{ Html.RenderAction("List", "Balance"); }
+                    </div>
+                    <br/>
+                    <div class="col-sm-8 col-md-8 col-lg-8">
+                        <div class="row bonusPartitionTitle">
+                            <h5>@LocalResourse.lbl_Title_BonusDetails</h5>
+                        </div>
+                        <div class="row">
+                            <div id="divMemberBonusBalanceByVendorAccount"></div>
+                        </div>
+                        <div class="row bonusPartitionTitle">
+                            <h5>@LocalResourse.lbl_Title_BonusClaim</h5>
+                        </div>
+                        <div class="row">
+                            <div id="divMemberBonusReleased"/>
+                        </div>
+                        <div class="row bonusPartitionTitle">
+                            <h5>@LocalResourse.lbl_Title_BonusHistory</h5>
+                        </div>
+                        <div class="row">
+                            <div id="divSearchMemberBonusHistory">
+                                <div class="col-sm-12 col-sm-5 col-md-5 col-lg-5">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                @LocalResourse.lbl_Calendar_DateFrom
+                                            </td>
+                                            <td>
+                                                @Html.TextBox("txtDateFrom", DateTime.Today.AddMonths(-1).ToString("yyyy-MM-dd"), new { @class = "form-control inputDatePicker" })
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-sm-12 col-sm-5 col-md-5 col-lg-5">
+                                    <table>
+                                        <tr>
+                                            <td>@LocalResourse.lbl_Calendar_DateTo</td>
+                                            <td>
+
+                                                @Html.TextBox("txtDateTo", DateTime.Today.ToString("yyyy-MM-dd"), new { @class = "form-control inputDatePicker" })
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-sm-12 col-sm-2 col-md-2 col-lg-2">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <button id="btnSearchBonusHistory" class="btn btn-default btn-block" onclick=" searchMemberBonusHistory($('#txtDateFrom').val(), $('#txtDateTo').val()) ">@LocalResourse.lbl_Calendar_Search</button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div id="divMemberBonusHistory"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        loadMemberBonusBalance();
+        loadMemberBonusReleased();
+    });
+
+    function searchMemberBonusHistory(dateFrom, dateTo) {
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("MemberBonusHistory", "Bonus")',
+            data: '{"DateFrom":"' + dateFrom + '", "DateTo":"' + dateTo + '"}',
+            contentType: "application/json;charset=utf-8",
+            dataType: "html",
+            success: function (data) {
+                $("#divMemberBonusHistory").html(data);
+            },
+            error: function (data) {
+                bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+            }
+        });
+    }
+
+    function claimBonus(memberBonusID) {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@LocalResourse.eMessage_ConfirmationForClaimBonus", fireClaimBonus, memberBonusID);
+    }
+
+    function cancelBonus(memberBonusID) {
+        bootStrapConfirmModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@LocalResourse.eMessage_ConfirmationForCancelBonus", fireCancelBonus, memberBonusID);
+    }
+
+    function fireClaimBonus(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("ClaimMemberBonus", "Bonus")',
+                data: "{'memberBonusID':'" + parameter + "'}",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+
+    function fireCancelBonus(parameter) {
+        if (parameter != null) {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("CancelMemberBonus", "Bonus")',
+                data: "{'memberBonusID':'" + parameter + "'}",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    if (data.returnResponce == true) {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, refreshThisPage);
+                    } else {
+                        bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", data.returnMessage, null);
+                    }
+                },
+                error: function (data) {
+                    bootStrapSmallModal("@CommonErrorMessageResource.lbl_PopUpMsgTitle", "@CommonErrorMessageResource.lbl_PopUpMsgContent_Error", null);
+                }
+            });
+        }
+        else
+            return;
+    }
+
+    function loadMemberBonusReleased() {
+        $("#divMemberBonusReleased").load('@Url.Action("MemberBonusReleased", "Bonus")');
+    }
+
+    function loadMemberBonusBalance() {
+        $("#divMemberBonusBalanceByVendorAccount").load('@Url.Action("MemberBonusBalanceByVendorAccount", "Bonus")');
+    }
+
+    function refreshThisPage() {
+        location.reload();
+    }
+</script>

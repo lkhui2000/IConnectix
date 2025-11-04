@@ -1,0 +1,241 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@using SuperKingdom.Classes;
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="bodyFixed1024">
+    <script type="text/javascript">
+        $(function () {
+            $('.nextBG').bind('click', function () {
+                loadBG();
+            });
+            $('.preBG').bind('click', function () {
+                loadBG(true);
+            });
+        })
+        var indexBG = 0;
+        var timeoutTimer;
+
+        loadBG();
+        if (localStorage['NetProfitValue'] != undefined) {
+            localStorage.removeItem('NetProfitValue');
+        }
+        setInterval("NetProfitValue()", 1000);
+        function loadBG(isPrev) {
+            clearTimeout(timeoutTimer);
+            $(".showBG").removeClass("showBG");
+            if (isPrev) {
+                indexBG--;
+                if (indexBG < 0) {
+                    indexBG = $(".backgroundContainer").children().length - 1;
+                }
+                $($(".backgroundContainer").children()[indexBG]).addClass('showBG');
+            } else {
+                indexBG++;
+                if (indexBG >= $(".backgroundContainer").children().length)
+                    indexBG = 0;
+                $($(".backgroundContainer").children()[indexBG]).addClass('showBG');
+
+            }
+
+            timeoutTimer = setTimeout('loadBG()', 8000);
+        }
+
+        function NetProfitValue() {
+            var oldJackportValue;
+            if (parseInt(localStorage['NetProfitValue']) > parseInt( @ViewData["RamdomizerMaxProfit"])) {
+                return;
+            }
+            if (localStorage['NetProfitValue'] != undefined) {
+                oldJackportValue = parseInt(localStorage['NetProfitValue']);
+            }
+            else {
+                oldJackportValue = parseInt(' @ViewData["RamdomizerProfit"] '.replace(/,/g, '').replace('$', ''));
+            }
+
+            var newJackportValue = oldJackportValue + Math.floor((Math.random() * 100) + 1);
+            $({ Value: oldJackportValue }).animate({ Value: newJackportValue }, {
+                duration: 500,
+                easing: 'swing', // can be anything
+                step: function () { // called on every step
+                    // Update the element's text with rounded-up value:
+                    $('#NetProfitValue').text("$" + commaSeparateNumber(Math.round(this.Value)));
+                    localStorage['NetProfitValue'] = newJackportValue;
+                }
+            });
+
+        }
+
+        function commaSeparateNumber(val) {
+            while (/(\d+)(\d{3})/.test(val.toString())) {
+                val = val.toString().replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
+            }
+            return val;
+        }
+    </script>
+
+    <div id="HomePageContainerOuter">
+        <div id="HomePageContainer">
+            <div id="HomePageMiddleContainer" class="container-fluid">
+                <div class="tableFeatures1">
+                    <table>
+                        <tr>
+                            <td>
+                                <div class="hItem u1">
+                                    <a href="/Ranking/RankingGuide">
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="hItem u2BonusJackport">
+                                    <a id="NetProfitValue" href="/Rebate/Rebate_RoyaltyPayout" class="">
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="hItem u3">
+                                    <a href="/Rebate/Rebate_RainyDay">
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tableFeatures2">
+                    <table>
+                        <tr>
+                            <td>
+                                <div class="hItem b1">
+                                    <a href="/Ranking/RankingGuide" class="link_nostyle">
+                                        升官手册>
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="hItem b2">
+                                    <a href="/Rebate/Rebate_RoyaltyPayout" class="link_nostyle">
+                                        股东分红>
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="hItem b3">
+                                    <a href="/Rebate/Rebate_RainyDay" class="link_nostyle">
+                                        救济金>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            @if (Request.IsAuthenticated)
+            {
+            <div id="HomePageBottomContainer" class="container-fluid">
+                @{Html.RenderAction("MemberRankDetail", "Home");}
+            </div>
+            }
+        </div>
+    </div>
+    <div id="BackgroundContainer" class="container-fluid">
+        <div class="backgroundContainerArrow">
+            <span class="glyphicon glyphicon-chevron-left preBG" aria-hidden="true" style="float:left;z-index:1;position: relative;cursor:pointer;font-size: 50px;color: grey;"></span>
+            <span class="glyphicon glyphicon-chevron-right nextBG" aria-hidden="true" style="float:right;z-index:1;position: relative;cursor:pointer;font-size: 50px;color: grey;"></span>
+        </div>
+        <div class="backgroundContainer">
+            <div class="bg showBG" data-slide-bg="#1" style="background: url(/Image/HomePageImage/HPBanner_6.jpg) top center no-repeat;">
+                <div class="text">
+                    <a href="/Promotion?target=OTH">
+                        <div class="innerText banner6">
+                            <div>
+                                <img src="../../Image/HomePageImage/HP_BannerText6.png" alt="" />
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="bg" data-slide-bg="#10" style="background: url(/Image/HomePageImage/HPBanner_1.jpg) top center no-repeat;">
+                <div class="text">
+                    <a href="/Promotion?target=DW">
+                        <div class="innerText banner1">
+                            <div>
+                                <img src="../../Image/HomePageImage/HP_BannerText1.png" alt=""/>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="bg" data-slide-bg="#20" style="background: url(/Image/HomePageImage/HPBanner_2.jpg) top center no-repeat;">
+                <div class="text">
+                    <a href="#" onclick="popUpWishList('')">
+                        <div class="innerText banner2">
+                            <div>
+                                <img src="../../Image/HomePageImage/HP_BannerText2.png" alt=""/>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="bg" data-slide-bg="#30" style="background: url(/Image/HomePageImage/HPBanner_3.jpg) top center no-repeat;">
+                <div class="text">
+                    <a href="/Promotion?target=SLOT">
+                        <div class="innerText banner3">
+                            <div>
+                                <img src="../../Image/HomePageImage/HP_BannerText3.png" alt=""/>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="bg" data-slide-bg="#40" style="background: url(/Image/HomePageImage/HPBanner_4.jpg) top center no-repeat;">
+                <div class="text">
+                    <a href="/Promotion?target=OTH">
+                        <div class="innerText banner4">
+                            <div>
+                                <img src="../../Image/HomePageImage/HP_BannerText4.png" alt=""/>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div style="z-index: 9999" class="modal fade" id="popUpWishList" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
+                <div class="modal-dialog" style="max-width: 1024px; width: 100%; padding: 0;">
+                    <div id="wishListContentContainer">
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function () {
+                    if ('@ViewData["wsKey"]' != "") {
+                        //CALL BACK RESULT
+                        if ('@ViewData["wsKey"]' == "s") {
+                            popUpWishList("s");
+                        }
+                    }
+                    if ('@Session["AffSiteCode"]' != '') {
+                        window.localStorage.setItem('affCode', '@Session["AffSiteCode"]');
+                    }
+                });
+
+                function popUpWishList(k) {
+                    if (k == "s")
+                        $('#wishListContentContainer').load('/Event/AnonymousWishSubmit');
+                    else
+                        $('#wishListContentContainer').load('/Event/WishList');
+
+                    $('#popUpWishList').modal('show');
+
+                    $("#popUpWishList").modal({
+                        keyboard: false
+                    });
+
+                    //$('#popUpWishList').on('hidden.bs.modal', function (e) {
+                    //});
+                }
+            </script>
+        </div>
+    </div>
+</body>

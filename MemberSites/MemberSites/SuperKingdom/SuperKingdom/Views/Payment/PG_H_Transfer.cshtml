@@ -1,0 +1,96 @@
+﻿@using SuperKingdom.Classes;
+@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource;
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = (int)EnumValue.MenuID.PG_H_Transfer }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_Transfer)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        @if (ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+                        <tr class="tr_title">
+                            <th>
+                                <span class="table_title">转账编号</span>
+                            </th>
+                            <th>
+                                <span class="table_title">游戏名称</span>
+                            </th>
+                            <th>
+                                <span class="table_title">金额</span>
+                            </th>
+                            <th>
+                                <span class="table_title">转帐类型</span>
+                            </th>
+                            <th>
+                                <span class="table_title">状态</span>
+                            </th>
+                            <th>
+                                <span class="table_title">提交日期</span>
+                            </th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data">
+                                <td>@item.ID.ToString()</td>
+                                @if (item.VendorAccountNameFrom.ToString().ToUpper() != "MAIN")
+                                {
+                                    <td>
+                                        @SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountNameFrom.ToString())
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        @SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountNameTo.ToString())
+                                    </td>
+                                }
+                                <td>@item.Amount.ToString("#.00")</td>
+                                @if (item.VendorAccountNameFrom.ToString().ToUpper() != "MAIN")
+                                {
+                                    <td>
+                                        游戏账户转入主账户
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        主账户转入游戏账户
+                                    </td>
+                                }
+                                <td>@LocalResources.ResourceManager.GetString(item.MemberTransferStatusCode.ToString()) </td>
+                                <td>@item.CreatedDate.ToString()</td>
+
+                                @*<td>@item.CreatedDate.ToString()</td>*@
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+
+    </div>
+</div>

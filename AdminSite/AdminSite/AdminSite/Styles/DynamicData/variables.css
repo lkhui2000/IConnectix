@@ -1,0 +1,63 @@
+/*
+    
+@color1: #3D57A4;
+@color2: #303378;
+@color3: #6366AB;
+
+@pageFontFamily: Trebuchet MS, Arial, sans-serif;
+@pageFontFamily2: Tahoma, Arial, Sans-Serif;
+@ctrlFontFamily: @pageFontFamily2;
+
+
+@tcolor1: #979ACC;
+@tcolor2: #f2f2f2;
+@tcolor3: #ffffff;
+@tcolor4: #718ABE;
+@tcolor5: #dbddff;
+@tcolor6: #E0E0E0;
+@tcolor7: #606060;
+
+
+// GridTable color pallete
+@gridHeadColor: @tcolor3;
+@gridHeadBgColor: @tcolor4;
+@gridBodyBgColor: @tcolor3;
+@gridBodyColor: @tcolor7;
+@gridFootBgColor: @tcolor2;
+@gridFootColor: @tcolor4;
+@gridAltColor: @tcolor2;
+@gridHoverColor: @tcolor6;
+@gridBorderColor: @tcolor6;
+@gridLinkColor: @tcolor4;
+
+.grid() { font-size: 0.9em; font-family: @pageFontFamily2; }
+.gridHead() { background-color: @gridHeadBgColor; color: @gridHeadColor; font-size: 1.0em; line-height: 1.3em; text-decoration: none; white-space: nowrap; }
+.gridBody() { background-color: @gridBodyBgColor; color: @gridBodyColor; font-size: 1.0em; line-height: 1.3em; white-space: nowrap; }
+.gridAlt() { background-color: @gridAltColor; }
+.gridBorder { border: solid 1px @gridBorderColor; }
+.gridHover() { background-color: @gridHoverColor; }
+.gridFoot() { background-color: @gridFootBgColor; color: @gridFootColor; height: 1.8em; }
+.gridLink() { color:@gridLinkColor; }
+
+
+// FormTable color pallete
+@formHeadColor: @tcolor3;
+@formHeadBgColor: @tcolor4;
+@formBodyBgColor: @tcolor3;
+@formBodyColor: @tcolor7;
+@formFootBgColor: @tcolor2;
+@formFootColor: @tcolor4;
+@formAltColor: @tcolor2;
+@formBorderColor: @tcolor6;
+@formLinkColor: @tcolor4;
+
+.form() { font-size: 0.9em; font-family: @pageFontFamily2; }
+.formHead() { background-color: @formHeadBgColor; color: @formHeadColor; font-weight:bold; font-size: 1.0em; line-height: 1.3em; text-decoration: none; white-space: nowrap; text-align: right;  }
+.formBody() { background-color: @formBodyBgColor; color: @formBodyColor; font-size: 1.0em; line-height: 1.3em; white-space: nowrap; }
+.formFoot() {  }
+.formBorder() { border:1px solid @formBorderColor}
+.formLink() { color:@formLinkColor; }
+
+
+    
+    */

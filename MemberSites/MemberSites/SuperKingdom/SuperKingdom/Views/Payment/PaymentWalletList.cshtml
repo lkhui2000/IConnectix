@@ -1,0 +1,31 @@
+﻿@model IEnumerable<IConnectix.GameCenter.DataModels.MemberBalance>
+@using LocalResourse = SuperKingdom.Views.Balance.Resources.List_cshtml;
+
+<div id="WalletListContainer">
+    @foreach (var item in Model)
+    { 
+        <div class="account">
+            <strong>
+                @(String.IsNullOrEmpty(SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountName)) ? item.VendorAccountName : SuperKingdom.Resources.VendorAccountNameSiteMappingResource.ResourceManager.GetString(item.VendorAccountName))
+            </strong>
+            @if (!item.VendorAccount.Active ?? false)
+            {
+                <span>@LocalResourse.lbl_Maintainance</span>
+            }
+        </div>
+        <div class="account2"><strong>@Html.DisplayFor(model => item.Amount)</strong></div>
+        <div id="bal-line"></div>
+    }
+    <div class="fix"> </div>
+</div>
+<script type="text/javascript">
+    function reloadWalletList() {
+        $.ajax({
+            url: '@Url.Action("PaymentWalletList", "Payment")',
+            dataType: "html",
+            success: function (result) {
+                $("#WalletListContainer").html(result);
+            }
+        });
+    }
+</script>

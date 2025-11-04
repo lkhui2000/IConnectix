@@ -1,0 +1,67 @@
+﻿@model LoginViewModel
+@using LocalResourseFooterPartial = SuperKingdom.Views.Shared.Resources._FooterPartial_cshtml;
+@using LocalResourse = SuperKingdom.Views.Account.Resources.Login_cshtml;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_Title_Login;
+    Layout = "~/Views/Shared/_Layout.mobile.cshtml";
+}
+
+<div class="pageSubTitle">
+    <div>
+        <img src="../../Image/GeneralImage/brandLogo.png" alt=""/>
+    </div>
+    <div>@LocalResourse.lbl_Title_LoginImmediately</div>
+</div>
+<div id="MLoginOuter">
+    <div id="MLoginContainer">
+
+        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = "/Account/Login/M" }, FormMethod.Post, new { role = "form", id = "loginform" }))
+        {
+            @Html.AntiForgeryToken()
+            <div>
+                <div class="mIcon mLoginKey"></div>
+            </div>
+            <div class="mMOuter">
+                <div>
+                    @Html.TextBoxFor(m => m.UserName, new { placeholder = LocalResourse.placeholder_UserName, @class = "mMOuterTextBox" })
+                    @Html.ValidationMessageFor(m => m.UserName, null, new { @class = "text-danger" })
+                </div>
+                <div>
+
+                    @Html.PasswordFor(m => m.Password, new { placeholder = LocalResourse.placeholder_Password, @class = "mMOuterTextBox" })
+                    @Html.ValidationMessageFor(m => m.Password, null, new { @class = "text-danger" })
+                </div>
+                <div>
+                    <input id="btnSubmit" type="submit" value='@LocalResourse.lbl_Title_LoginImmediately' class="mBtnLogin"/>
+                </div>
+            </div>
+            <div class="mFOuter">
+                <div>
+                    <a href="/Account/Register" class="mBtnRegister">@LocalResourse.lbl_Title_Register</a>
+                </div>
+                <div>
+                    <a href="/Account/ForgotPassword" class="mBtnForgetPassword">@LocalResourse.lbl_Title_ForgetPassword</a>
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+<script type="text/javascript">
+    $("#btnSubmit").click(function (e) {
+        e.preventDefault();
+        if ($("#loginform").valid()) {
+            $('#loginform')[0].submit();
+        }
+        @*else {
+            bootStrapSmallModal("@LocalResourse.popUpErrorMessage_Title_LoginFail", "@LocalResourse.popUpErrorMessage_Content_RequiredField", null);
+        }*@
+    });
+
+    @*$(document).ready(function () {
+        if ("@TempData["LoginErrorModel"]" != "") {
+            bootStrapSmallModal("@LocalResourse.popUpErrorMessage_Title_LoginFail", "@TempData["LoginErrorModel"]", null);
+        }
+    });*@
+</script>

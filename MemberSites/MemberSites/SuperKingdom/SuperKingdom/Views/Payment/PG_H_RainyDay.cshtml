@@ -1,0 +1,58 @@
+﻿@using SuperKingdom.Classes;
+
+
+
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = (int)EnumValue.MenuID.PG_H_RainyDay }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_RainyDay)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        <table width="700" cellspacing="0" cellpadding="0" border="0" align="center">
+            <tr class="tr_title">
+                <td>
+                    <span class="table_title">救援编号</span>
+                </td>
+                <td>
+                    <span class="table_title">申请人</span>
+                </td>
+
+                <td>
+                    <span class="table_title">派发金额</span>
+                </td>
+
+                <td>
+                    <span class="table_title">申请时间</span>
+                </td>
+                <td>
+                    <span class="table_title">状态</span>
+                </td>
+                <td>
+                    <span class="table_title">处理时间</span>
+                </td>
+            </tr>
+            <tr class="tr_data">
+                <td>RD1231233435123123</td>
+                <td>无名氏</td>
+                <td>100.00</td>
+                <td>2015-08-20 12:00:00</td>
+                <td>成功</td>
+                <td>2015-08-20 16:00:00</td>
+            </tr>
+        </table>
+        <table cellspacing="0">
+            <tr>
+                <td align="right" nowrap="true">
+                    <div style="padding-right:30px; padding-top:6px;width: 700px">
+                        总计 0 个记录, 分为 0 页, 当前第 0 页<span id="tPages"> </span>
+                        转至
+                        <input onkeypress="return keepKeyNum(this,event);" type="TEXT" id="iGotoPage" name="iGotoPage" size="6">页 <input type="button" onclick="                                    javascript:goPage( document.getElementById(&#39;iGotoPage&#39;).value );return false;" class="button" value="GO">
+                    </div>
+                </td>
+            </tr>
+        </table>
+        </span>
+    </div>
+</div>

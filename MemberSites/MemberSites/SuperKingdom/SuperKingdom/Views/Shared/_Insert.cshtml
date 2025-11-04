@@ -1,0 +1,32 @@
+﻿
+@{
+    var metaData = this.ViewData.ModelMetadata;
+    var modelType = this.ViewData.ModelMetadata.ModelType;
+    var properties = this.ViewData.ModelMetadata.Properties;
+
+    //this.ViewData.ModelMetadata.DisplayName
+    //metaData.Model
+
+}
+
+Heyeyey
+
+<div>
+    <h4> @metaData.DisplayName </h4>
+    <hr />
+    <dl class="dl-horizontal">
+        @{
+            foreach (var p in properties)
+            {
+
+            <dt>
+                    @Html.Raw(p.DisplayName)
+                @Html.Raw(p.ShowForDisplay)
+            </dt>
+            <dd>
+                @Html.Editor(p.PropertyName, p.TemplateHint)
+            </dd>
+            }
+        }
+    </dl>
+</div>

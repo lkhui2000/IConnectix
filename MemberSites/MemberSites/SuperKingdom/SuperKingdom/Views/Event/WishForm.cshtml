@@ -1,0 +1,46 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@model WishListEventModel
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    Layout = "~/Views/Shared/_LayoutEmpty.cshtml";
+}
+
+<div id="WishListFormOuterContainer" class="@ViewBag.BackgroundCSS">
+    <div id="WishListFormInnerContainer">
+        <div class="container-fluid text-center">
+            <div class="row">
+                <img class="imgSlogan2" src="../../Image/EventPageImage/wishListSloganWithLogo.png" alt=""/>
+            </div>
+            <div class="row">
+                @using (Html.BeginForm("WishForm", "Event", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="formOuterContainer">
+                        <div class="formContainer">
+                            <div>
+                                @Html.TextBoxFor(model => model.wishtList_Name, htmlAttributes: new { @placeholder = "姓名", @class = "wishListTxtBox" })
+                                @Html.ValidationMessageFor(x => x.wishtList_Name, null, new { @class = "text-danger wishListTxtBox" })
+                            </div>
+                            <div>
+                                @Html.TextBoxFor(model => model.wishList_Email, htmlAttributes: new { @placeholder = "邮件地址", @class = "wishListTxtBox" })
+                                @Html.ValidationMessageFor(x => x.wishList_Email, null, new { @class = "text-danger wishListTxtBox" })
+                            </div>
+                            <div>
+                                @Html.TextBoxFor(model => model.wishtList_Contact, htmlAttributes: new { @placeholder = "电话号码", @class = "wishListTxtBox" })
+                                @Html.ValidationMessageFor(model => model.wishtList_Contact, null, new { @class = "text-danger wishListTxtBox" })
+                            </div>
+                            <div>
+                                @Html.HiddenFor(model => model.wishListItem)
+                                @Html.ValidationMessageFor(model => model.wishListItem, null, new { @class = "text-danger wishListTxtBox" })
+                            </div>
+                        </div>
+                        <div>
+                            <input type="submit" value="我要圆梦!" class="wishListButton"/>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

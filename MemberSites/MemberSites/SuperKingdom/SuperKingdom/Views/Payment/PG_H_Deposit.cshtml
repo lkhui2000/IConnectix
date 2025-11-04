@@ -1,0 +1,76 @@
+﻿@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource;
+@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType =  "History", menuID = (int)EnumValue.MenuID.PG_H_Deposit }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_H_Deposit)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+        @if ((IEnumerable<Payment>)ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+                        <tr class="tr_title">
+                            <th>
+                                <span class="table_title"> 存款编号</span>
+                            </th>
+                            <th>
+                                <span class="table_title">存款银行</span>
+                            </th>
+                            <th>
+                                <span class="table_title">存款类型</span>
+                            </th>
+                            <th>
+                                <span class="table_title">金额</span>
+                            </th>
+                            <th>
+                                <span class="table_title">状态</span>
+                            </th>
+                            <th>
+                                <span class="table_title">提交日期</span>
+                            </th>
+                            <th>
+                                <span class="table_title">备注</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data">
+                                <td>@item.ID.ToString()</td>
+                                <td>@item.Bank</td>
+                                <td>-</td>
+                                <td>@item.Amount.ToString("#.00")</td>
+                                <td>@LocalResources.ResourceManager.GetString(item.PaymentStatusCode.ToString())</td>
+                                <td>@item.TransactionDate.ToString()</td>
+                                <td>-</td>
+
+                                @*<td>@item.CreatedDate.ToString()</td>*@
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+       
+    </div>
+</div>

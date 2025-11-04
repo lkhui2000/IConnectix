@@ -1,0 +1,39 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+<body class="bodyFixed1024">
+    <div id="SBLandingPageContainer">
+        <div class="sbLandingPageBackground"></div>
+        <div class="container-fluid ">
+            <div class="row">
+                <div class="sbLandingPageProductBackground">
+                    <div class="sbProducItemContainer">
+                        <div class="sbProducItem sbProducIcon_SB">
+                            <span>
+                                <a href="/Product/Sportbook?sbType=ibc">
+                                    <img width="200" src="~/Image/SportbookPageImage/button_sport.png"/>
+                                </a>
+                            </span>
+                        </div>
+                        @*<div class="sbProducItem sbProducIcon_ASG">
+                                <span>
+                                    <a href="/Product/Sportbook?sbType=asg">
+                                        <img width="200" src="~/Image/SportbookPageImage/button_sport.png"/>
+                                    </a>
+                                </span>
+                            </div>
+                            <div class="sbProducItem  sbProducIcon_IM">
+                                <span>
+                                    <a href="/Product/Sportbook?sbType=im">
+                                        <img width="200" src="~/Image/SportbookPageImage/button_sport.png"/>
+                                    </a>
+                                </span>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

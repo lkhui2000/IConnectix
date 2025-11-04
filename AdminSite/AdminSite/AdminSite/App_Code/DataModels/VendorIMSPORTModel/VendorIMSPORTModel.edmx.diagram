@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6a621a652be34488871e270e48d4f0d0" Name="Diagram1">
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAccount" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAPICall" Width="1.5" PointX="8.25" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAPIMethod" Width="1.5" PointX="6" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAPIResponse" Width="1.5" PointX="11.25" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAPIUrl" Width="1.5" PointX="3" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTAPIUrlCallType" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTBetType" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTCheckBalance" Width="1.5" PointX="13.5" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTCurrency" Width="1.5" PointX="3.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTErrorLog" Width="1.5" PointX="2.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTLanguage" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTMember" Width="1.5" PointX="6" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTResponseCode" Width="1.5" PointX="6" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTSite" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTSportType" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTTransfer" Width="1.5" PointX="10.5" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTTransferDirection" Width="1.5" PointX="8.25" PointY="3.375" IsExpanded="true" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APIUrl_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Member_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APICall_APIMethod" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APICall_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APICall_ResponseCode" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_CheckBalance_APICall" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Transfer_APICall" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APIResponse_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APIResponse_ResponseCode" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APIUrl_APIUrlCallType" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_APIUrl_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_CheckBalance_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Member_Site" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Transfer_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_Transfer_TransferDirection" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VendorIMSPORTModel.IMSPORTBetHistory" Width="1.5" PointX="15.25" PointY="0.5" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_BetHistory_Account" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_BetHistory_BetType" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_BetHistory_Currency" />
+        <AssociationConnector Association="VendorIMSPORTModel.FK_BetHistory_Member" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content=""/>
+
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    @*Awesome Font Plugin*@
+    <link href="~/Scripts/fontAwesome/css/font-awesome.css" rel="stylesheet"/>
+
+    @*Site JS and CSS*@
+    <link href="~/Scripts/less/SK88.min.css" rel="stylesheet"/>
+
+    @*Bootstrap Table Plugin*@
+    <link href="~/Scripts/bootStrapTable/bootstrap-table.css" rel="stylesheet"/>
+    <script src="~/Scripts/bootStrapTable/bootstrap-table.js"></script>
+    <script src="~/Scripts/bootStrapTable/bootstrap-table-en-US.js"></script>
+    <script src="~/Scripts/bootStrapTable/bootstrap-table-zh-CN.js"></script>
+    <script>
+        $.extend($.fn.bootstrapTable.defaults, $.fn.bootstrapTable.locales['@SuperKingdom.Helpers.CultureHelper.GetOriginalCurrentCulture()']);
+    </script>
+</head>
+<body style="padding:0" ondragstart="return false">
+    <div id="_layoutWithoutHeader">
+        <div>
+            @RenderBody()
+        </div>
+        <div>
+            @Html.PartialLocalize("_FooterPartialSimple")
+        </div>
+    </div>
+    <a href="#0" class="cd-top">Top</a>
+    @Html.PartialLocalize("_Overlay")
+
+    @*BackToTop Plugin*@
+    <script src="~/Scripts/backToTop/js/main.js"></script>
+    <link href="~/Scripts/backToTop/css/style.min.css" rel="stylesheet"/>
+
+    @*PopUpWindow*@
+    <script src="~/Scripts/popUpWindow/popUpNewWindow.js"></script>
+</body>
+</html>

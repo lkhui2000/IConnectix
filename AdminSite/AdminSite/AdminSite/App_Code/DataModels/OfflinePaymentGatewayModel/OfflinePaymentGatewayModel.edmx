@@ -1,0 +1,1213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="OfflinePaymentGatewayModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="BankAccount">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="AccountName" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Active" Type="bit" />
+        </EntityType>
+        <EntityType Name="Deposit">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MerchantID" Type="int" />
+          <Property Name="BankAccountID" Type="int" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" />
+          <Property Name="Amount" Type="money" />
+          <Property Name="TransferMethodCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="BankAccountName" Type="nvarchar" MaxLength="100" />
+          <Property Name="BankAccountNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="CustomerRemarks" Type="nvarchar(max)" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="TransferStatusCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateRemarks" Type="nvarchar(max)" />
+          <Property Name="BankRefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Merchant">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="SecurityCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Province" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar(max)" />
+          <Property Name="ZipCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="FaxNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="TimeZoneOffset" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="LanguageCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SubmitURL" Type="nvarchar" MaxLength="200" />
+          <Property Name="ResponseURL" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="MerchantBankAccount">
+          <Key>
+            <PropertyRef Name="MerchanID" />
+            <PropertyRef Name="BankAccountID" />
+          </Key>
+          <Property Name="MerchanID" Type="int" Nullable="false" />
+          <Property Name="BankAccountID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Nation">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Timezone">
+          <Key>
+            <PropertyRef Name="Offset" />
+          </Key>
+          <Property Name="Offset" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" />
+          <Property Name="Names" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MerchantID" Type="int" Nullable="false" />
+          <Property Name="BankAccountID" Type="int" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TransferStatusCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CurrencyCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+          <Property Name="BankCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+          <Property Name="TransferDate" Type="datetime" />
+          <Property Name="ReturnFrontURL" Type="nvarchar(max)" />
+          <Property Name="ReturnBackURL" Type="nvarchar(max)" />
+          <Property Name="EncryptionSign" Type="nvarchar(max)" />
+          <Property Name="Language" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UID" Type="uniqueidentifier" />
+          <Property Name="UserBankTransferRefID" Type="nvarchar" MaxLength="100" />
+          <Property Name="ClientIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="SubmittedIP" Type="nvarchar" MaxLength="50" />
+          <Property Name="RecipientEmail" Type="nvarchar(max)" />
+          <Property Name="UserRemark" Type="nvarchar(max)" />
+          <Property Name="BankAccountNumber" Type="nvarchar" MaxLength="100" />
+          <Property Name="BankAccountName" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="TransferImage">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransferID" Type="bigint" />
+          <Property Name="TransferImage" Type="image" />
+        </EntityType>
+        <EntityType Name="TransferMethod">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TransferStatus">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Names" Type="nvarchar(max)" />
+        </EntityType>
+        <Association Name="FK_BankAccount_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BankAccount">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_BankAccount">
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="BankAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_Merchant">
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Merchant">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="MerchantID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_TransferMethod">
+          <End Role="TransferMethod" Type="Self.TransferMethod" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferMethod">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="TransferMethodCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_TransferStatus">
+          <End Role="TransferStatus" Type="Self.TransferStatus" Multiplicity="0..1" />
+          <End Role="Deposit" Type="Self.Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferStatus">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="TransferStatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MerchantBankAccount_BankAccount">
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="1" />
+          <End Role="MerchantBankAccount" Type="Self.MerchantBankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MerchantBankAccount">
+              <PropertyRef Name="BankAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MerchantBankAccount_Merchant">
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="1" />
+          <End Role="MerchantBankAccount" Type="Self.MerchantBankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Merchant">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="MerchantBankAccount">
+              <PropertyRef Name="MerchanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_BankAccount_Offline_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="0..1" />
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BankAccount">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Merchant_Offline_Nation">
+          <End Role="Nation" Type="Self.Nation" Multiplicity="0..1" />
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nation">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Merchant">
+              <PropertyRef Name="NationCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Merchant_Offline_Timezone">
+          <End Role="Timezone" Type="Self.Timezone" Multiplicity="0..1" />
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timezone">
+              <PropertyRef Name="Offset" />
+            </Principal>
+            <Dependent Role="Merchant">
+              <PropertyRef Name="TimeZoneOffset" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Bank">
+          <End Role="Bank" Type="Self.Bank" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_BankAccount">
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Language">
+          <End Role="Language" Type="Self.Language" Multiplicity="0..1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="Language" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Merchant">
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Merchant">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MerchantID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_TransferStatus">
+          <End Role="TransferStatus" Type="Self.TransferStatus" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferStatus">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="TransferStatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_TransferImage_Offline_Transfer">
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="0..1" />
+          <End Role="TransferImage" Type="Self.TransferImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transfer">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferImage">
+              <PropertyRef Name="TransferID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OfflinePaymentGatewayModelStoreContainer">
+          <EntitySet Name="Bank" EntityType="Self.Bank" Schema="op" store:Type="Tables" />
+          <EntitySet Name="BankAccount" EntityType="Self.BankAccount" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Deposit" EntityType="Self.Deposit" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Language" EntityType="Self.Language" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Merchant" EntityType="Self.Merchant" Schema="op" store:Type="Tables" />
+          <EntitySet Name="MerchantBankAccount" EntityType="Self.MerchantBankAccount" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Nation" EntityType="Self.Nation" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Timezone" EntityType="Self.Timezone" Schema="op" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="op" store:Type="Tables" />
+          <EntitySet Name="TransferImage" EntityType="Self.TransferImage" Schema="op" store:Type="Tables" />
+          <EntitySet Name="TransferMethod" EntityType="Self.TransferMethod" Schema="op" store:Type="Tables" />
+          <EntitySet Name="TransferStatus" EntityType="Self.TransferStatus" Schema="op" store:Type="Tables" />
+          <AssociationSet Name="FK_BankAccount_Currency" Association="Self.FK_BankAccount_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="BankAccount" EntitySet="BankAccount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_Bank" Association="Self.FK_Deposit_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_BankAccount" Association="Self.FK_Deposit_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccount" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_Currency" Association="Self.FK_Deposit_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_Merchant" Association="Self.FK_Deposit_Merchant">
+            <End Role="Merchant" EntitySet="Merchant" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_TransferMethod" Association="Self.FK_Deposit_TransferMethod">
+            <End Role="TransferMethod" EntitySet="TransferMethod" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_TransferStatus" Association="Self.FK_Deposit_TransferStatus">
+            <End Role="TransferStatus" EntitySet="TransferStatus" />
+            <End Role="Deposit" EntitySet="Deposit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MerchantBankAccount_BankAccount" Association="Self.FK_MerchantBankAccount_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccount" />
+            <End Role="MerchantBankAccount" EntitySet="MerchantBankAccount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MerchantBankAccount_Merchant" Association="Self.FK_MerchantBankAccount_Merchant">
+            <End Role="Merchant" EntitySet="Merchant" />
+            <End Role="MerchantBankAccount" EntitySet="MerchantBankAccount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_BankAccount_Offline_Bank" Association="Self.FK_Offline_BankAccount_Offline_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="BankAccount" EntitySet="BankAccount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Merchant_Offline_Nation" Association="Self.FK_Offline_Merchant_Offline_Nation">
+            <End Role="Nation" EntitySet="Nation" />
+            <End Role="Merchant" EntitySet="Merchant" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Merchant_Offline_Timezone" Association="Self.FK_Offline_Merchant_Offline_Timezone">
+            <End Role="Timezone" EntitySet="Timezone" />
+            <End Role="Merchant" EntitySet="Merchant" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Bank" Association="Self.FK_Offline_Transfer_Offline_Bank">
+            <End Role="Bank" EntitySet="Bank" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_BankAccount" Association="Self.FK_Offline_Transfer_Offline_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccount" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Language" Association="Self.FK_Offline_Transfer_Offline_Language">
+            <End Role="Language" EntitySet="Language" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Merchant" Association="Self.FK_Offline_Transfer_Offline_Merchant">
+            <End Role="Merchant" EntitySet="Merchant" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_TransferStatus" Association="Self.FK_Offline_Transfer_Offline_TransferStatus">
+            <End Role="TransferStatus" EntitySet="TransferStatus" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_TransferImage_Offline_Transfer" Association="Self.FK_Offline_TransferImage_Offline_Transfer">
+            <End Role="Transfer" EntitySet="Transfer" />
+            <End Role="TransferImage" EntitySet="TransferImage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Currency" Association="Self.FK_Transfer_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="OfflinePaymentGatewayModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Language" FromRole="Language" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="Merchant">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SecurityCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Province" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ZipCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FaxNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TimeZoneOffset" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LanguageCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Nation" Relationship="Self.FK_Offline_Merchant_Offline_Nation" FromRole="Merchant" ToRole="Nation" />
+          <NavigationProperty Name="Timezone" Relationship="Self.FK_Offline_Merchant_Offline_Timezone" FromRole="Merchant" ToRole="Timezone" />
+          <NavigationProperty Name="BankAccounts" Relationship="OfflinePaymentGatewayModel.MerchantBankAccount" FromRole="Merchant" ToRole="BankAccount" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Merchant" FromRole="Merchant" ToRole="Transfer" />
+          <Property Name="SubmitURL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseURL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Merchant" FromRole="Merchant" ToRole="Deposit" />
+        </EntityType>
+        <EntityType Name="Nation">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Merchants" Relationship="Self.FK_Offline_Merchant_Offline_Nation" FromRole="Nation" ToRole="Merchant" />
+        </EntityType>
+        <EntityType Name="Timezone">
+          <Key>
+            <PropertyRef Name="Offset" />
+          </Key>
+          <Property Name="Offset" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Merchants" Relationship="Self.FK_Offline_Merchant_Offline_Timezone" FromRole="Timezone" ToRole="Merchant" />
+        </EntityType>
+        <EntityType Name="TransferImage">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransferID" Type="Int64" />
+          <Property Name="TransferImage1" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <NavigationProperty Name="Transfer" Relationship="OfflinePaymentGatewayModel.FK_Offline_TransferImage_Offline_Transfer" FromRole="TransferImage" ToRole="Transfer" />
+        </EntityType>
+        <EntityType Name="TransferStatus">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_TransferStatus" FromRole="TransferStatus" ToRole="Transfer" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_TransferStatus" FromRole="TransferStatus" ToRole="Deposit" />
+        </EntityType>
+        <Association Name="FK_Offline_Merchant_Offline_Nation">
+          <End Role="Nation" Type="Self.Nation" Multiplicity="0..1" />
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Nation">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Merchant">
+              <PropertyRef Name="NationCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Merchant_Offline_Timezone">
+          <End Role="Timezone" Type="Self.Timezone" Multiplicity="0..1" />
+          <End Role="Merchant" Type="Self.Merchant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Timezone">
+              <PropertyRef Name="Offset" />
+            </Principal>
+            <Dependent Role="Merchant">
+              <PropertyRef Name="TimeZoneOffset" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="OfflinePaymentGatewayDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Languages" EntityType="Self.Language" />
+          <EntitySet Name="Merchants" EntityType="Self.Merchant" />
+          <EntitySet Name="Nations" EntityType="Self.Nation" />
+          <EntitySet Name="Timezones" EntityType="Self.Timezone" />
+          <EntitySet Name="TransferImages" EntityType="Self.TransferImage" />
+          <EntitySet Name="TransferStatuses" EntityType="OfflinePaymentGatewayModel.TransferStatus" />
+          <AssociationSet Name="FK_Offline_Merchant_Offline_Nation" Association="Self.FK_Offline_Merchant_Offline_Nation">
+            <End Role="Nation" EntitySet="Nations" />
+            <End Role="Merchant" EntitySet="Merchants" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Merchant_Offline_Timezone" Association="Self.FK_Offline_Merchant_Offline_Timezone">
+            <End Role="Timezone" EntitySet="Timezones" />
+            <End Role="Merchant" EntitySet="Merchants" />
+          </AssociationSet>
+          <EntitySet Name="BankAccounts" EntityType="OfflinePaymentGatewayModel.BankAccount" />
+          <AssociationSet Name="MerchantBankAccount" Association="OfflinePaymentGatewayModel.MerchantBankAccount">
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+            <End Role="Merchant" EntitySet="Merchants" />
+          </AssociationSet>
+          <EntitySet Name="Transfers" EntityType="OfflinePaymentGatewayModel.Transfer" />
+          <AssociationSet Name="FK_Offline_Transfer_Offline_BankAccount" Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Language" Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Language">
+            <End Role="Language" EntitySet="Languages" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Merchant" Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Merchant">
+            <End Role="Merchant" EntitySet="Merchants" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_TransferStatus" Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_TransferStatus">
+            <End Role="TransferStatus" EntitySet="TransferStatuses" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_TransferImage_Offline_Transfer" Association="OfflinePaymentGatewayModel.FK_Offline_TransferImage_Offline_Transfer">
+            <End Role="Transfer" EntitySet="Transfers" />
+            <End Role="TransferImage" EntitySet="TransferImages" />
+          </AssociationSet>
+          <EntitySet Name="Banks" EntityType="OfflinePaymentGatewayModel.Bank" />
+          <EntitySet Name="Currencies" EntityType="OfflinePaymentGatewayModel.Currency" />
+          <AssociationSet Name="FK_Offline_BankAccount_Offline_Bank" Association="OfflinePaymentGatewayModel.FK_Offline_BankAccount_Offline_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Offline_Transfer_Offline_Bank" Association="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_BankAccount_Currency" Association="OfflinePaymentGatewayModel.FK_BankAccount_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Transfer_Currency" Association="OfflinePaymentGatewayModel.FK_Transfer_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <EntitySet Name="Deposits" EntityType="OfflinePaymentGatewayModel.Deposit" />
+          <AssociationSet Name="FK_Deposit_Bank" Association="OfflinePaymentGatewayModel.FK_Deposit_Bank">
+            <End Role="Bank" EntitySet="Banks" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_Currency" Association="OfflinePaymentGatewayModel.FK_Deposit_Currency">
+            <End Role="Currency" EntitySet="Currencies" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_Merchant" Association="OfflinePaymentGatewayModel.FK_Deposit_Merchant">
+            <End Role="Merchant" EntitySet="Merchants" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_TransferStatus" Association="OfflinePaymentGatewayModel.FK_Deposit_TransferStatus">
+            <End Role="TransferStatus" EntitySet="TransferStatuses" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          <EntitySet Name="TransferMethods" EntityType="OfflinePaymentGatewayModel.TransferMethod" />
+          <AssociationSet Name="FK_Deposit_TransferMethod" Association="OfflinePaymentGatewayModel.FK_Deposit_TransferMethod">
+            <End Role="TransferMethod" EntitySet="TransferMethods" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Deposit_BankAccount" Association="OfflinePaymentGatewayModel.FK_Deposit_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+            <End Role="Deposit" EntitySet="Deposits" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="BankAccount">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="BankCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="AccountName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Merchants" Relationship="OfflinePaymentGatewayModel.MerchantBankAccount" FromRole="BankAccount" ToRole="Merchant" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_BankAccount" FromRole="BankAccount" ToRole="Transfer" />
+          <NavigationProperty Name="Bank" Relationship="OfflinePaymentGatewayModel.FK_Offline_BankAccount_Offline_Bank" FromRole="BankAccount" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="OfflinePaymentGatewayModel.FK_BankAccount_Currency" FromRole="BankAccount" ToRole="Currency" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_BankAccount" FromRole="BankAccount" ToRole="Deposit" />
+        </EntityType>
+        <Association Name="MerchantBankAccount">
+          <End Type="OfflinePaymentGatewayModel.BankAccount" Role="BankAccount" Multiplicity="*" />
+          <End Type="OfflinePaymentGatewayModel.Merchant" Role="Merchant" Multiplicity="*" />
+        </Association>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MerchantID" Type="Int32" Nullable="false" />
+          <Property Name="BankAccountID" Type="Int32" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TransferStatusCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyCode" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="BankCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TransferDate" Type="DateTime" Precision="3" />
+          <Property Name="ReturnFrontURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ReturnBackURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EncryptionSign" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Language" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UID" Type="Guid" />
+          <Property Name="UserBankTransferRefID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ClientIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SubmittedIP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RecipientEmail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="UserRemark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BankAccount" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_BankAccount" FromRole="Transfer" ToRole="BankAccount" />
+          <NavigationProperty Name="Language1" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Language" FromRole="Transfer" ToRole="Language" />
+          <NavigationProperty Name="Merchant" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Merchant" FromRole="Transfer" ToRole="Merchant" />
+          <NavigationProperty Name="TransferStatus" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_TransferStatus" FromRole="Transfer" ToRole="TransferStatus" />
+          <NavigationProperty Name="TransferImages" Relationship="OfflinePaymentGatewayModel.FK_Offline_TransferImage_Offline_Transfer" FromRole="Transfer" ToRole="TransferImage" />
+          <NavigationProperty Name="Bank" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Bank" FromRole="Transfer" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="OfflinePaymentGatewayModel.FK_Transfer_Currency" FromRole="Transfer" ToRole="Currency" />
+          <Property Name="BankAccountNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Offline_Transfer_Offline_BankAccount">
+          <End Type="OfflinePaymentGatewayModel.BankAccount" Role="BankAccount" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Language">
+          <End Type="OfflinePaymentGatewayModel.Language" Role="Language" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="Language" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Merchant">
+          <End Type="OfflinePaymentGatewayModel.Merchant" Role="Merchant" Multiplicity="1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Merchant">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MerchantID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_TransferStatus">
+          <End Type="OfflinePaymentGatewayModel.TransferStatus" Role="TransferStatus" Multiplicity="1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferStatus">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="TransferStatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_TransferImage_Offline_Transfer">
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.TransferImage" Role="TransferImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transfer">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TransferImage">
+              <PropertyRef Name="TransferID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Bank">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BankAccounts" Relationship="OfflinePaymentGatewayModel.FK_Offline_BankAccount_Offline_Bank" FromRole="Bank" ToRole="BankAccount" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Offline_Transfer_Offline_Bank" FromRole="Bank" ToRole="Transfer" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Bank" FromRole="Bank" ToRole="Deposit" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <NavigationProperty Name="BankAccounts" Relationship="OfflinePaymentGatewayModel.FK_BankAccount_Currency" FromRole="Currency" ToRole="BankAccount" />
+          <NavigationProperty Name="Transfers" Relationship="OfflinePaymentGatewayModel.FK_Transfer_Currency" FromRole="Currency" ToRole="Transfer" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Currency" FromRole="Currency" ToRole="Deposit" />
+        </EntityType>
+        <Association Name="FK_Offline_BankAccount_Offline_Bank">
+          <End Type="OfflinePaymentGatewayModel.Bank" Role="Bank" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.BankAccount" Role="BankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BankAccount">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Offline_Transfer_Offline_Bank">
+          <End Type="OfflinePaymentGatewayModel.Bank" Role="Bank" Multiplicity="1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_BankAccount_Currency">
+          <End Type="OfflinePaymentGatewayModel.Currency" Role="Currency" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.BankAccount" Role="BankAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="BankAccount">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Transfer_Currency">
+          <End Type="OfflinePaymentGatewayModel.Currency" Role="Currency" Multiplicity="1" />
+          <End Type="OfflinePaymentGatewayModel.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Deposit">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MerchantID" Type="Int32" />
+          <Property Name="BankAccountID" Type="Int32" />
+          <Property Name="CurrencyCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" />
+          <Property Name="TransferMethodCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="TransferStatusCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bank" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Bank" FromRole="Deposit" ToRole="Bank" />
+          <NavigationProperty Name="Currency" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Currency" FromRole="Deposit" ToRole="Currency" />
+          <NavigationProperty Name="Merchant" Relationship="OfflinePaymentGatewayModel.FK_Deposit_Merchant" FromRole="Deposit" ToRole="Merchant" />
+          <NavigationProperty Name="TransferStatus" Relationship="OfflinePaymentGatewayModel.FK_Deposit_TransferStatus" FromRole="Deposit" ToRole="TransferStatus" />
+          <NavigationProperty Name="TransferMethod" Relationship="OfflinePaymentGatewayModel.FK_Deposit_TransferMethod" FromRole="Deposit" ToRole="TransferMethod" />
+          <NavigationProperty Name="BankAccount" Relationship="OfflinePaymentGatewayModel.FK_Deposit_BankAccount" FromRole="Deposit" ToRole="BankAccount" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BankRefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SiteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Deposit_Bank">
+          <End Type="OfflinePaymentGatewayModel.Bank" Role="Bank" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="BankCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_Currency">
+          <End Type="OfflinePaymentGatewayModel.Currency" Role="Currency" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="CurrencyCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_Merchant">
+          <End Type="OfflinePaymentGatewayModel.Merchant" Role="Merchant" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Merchant">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="MerchantID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_TransferStatus">
+          <End Type="OfflinePaymentGatewayModel.TransferStatus" Role="TransferStatus" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferStatus">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="TransferStatusCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TransferMethod">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Deposits" Relationship="OfflinePaymentGatewayModel.FK_Deposit_TransferMethod" FromRole="TransferMethod" ToRole="Deposit" />
+        </EntityType>
+        <Association Name="FK_Deposit_TransferMethod">
+          <End Type="OfflinePaymentGatewayModel.TransferMethod" Role="TransferMethod" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransferMethod">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="TransferMethodCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Deposit_BankAccount">
+          <End Type="OfflinePaymentGatewayModel.BankAccount" Role="BankAccount" Multiplicity="0..1" />
+          <End Type="OfflinePaymentGatewayModel.Deposit" Role="Deposit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Deposit">
+              <PropertyRef Name="BankAccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="OfflinePaymentGatewayModelStoreContainer" CdmEntityContainer="OfflinePaymentGatewayDataContext">
+          <EntitySetMapping Name="Languages">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Language">
+              <MappingFragment StoreEntitySet="Language">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Merchants">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Merchant">
+              <MappingFragment StoreEntitySet="Merchant">
+                <ScalarProperty Name="ResponseURL" ColumnName="ResponseURL" />
+                <ScalarProperty Name="SubmitURL" ColumnName="SubmitURL" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="SecurityCode" ColumnName="SecurityCode" />
+                <ScalarProperty Name="NationCode" ColumnName="NationCode" />
+                <ScalarProperty Name="Province" ColumnName="Province" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
+                <ScalarProperty Name="FaxNumber" ColumnName="FaxNumber" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="TimeZoneOffset" ColumnName="TimeZoneOffset" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="LanguageCode" ColumnName="LanguageCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Nations">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Nation">
+              <MappingFragment StoreEntitySet="Nation">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Timezones">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Timezone">
+              <MappingFragment StoreEntitySet="Timezone">
+                <ScalarProperty Name="Offset" ColumnName="Offset" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferImages">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.TransferImage">
+              <MappingFragment StoreEntitySet="TransferImage">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TransferID" ColumnName="TransferID" />
+                <ScalarProperty Name="TransferImage1" ColumnName="TransferImage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferStatuses">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.TransferStatus">
+              <MappingFragment StoreEntitySet="TransferStatus">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BankAccounts">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.BankAccount">
+              <MappingFragment StoreEntitySet="BankAccount">
+                <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="MerchantBankAccount" TypeName="OfflinePaymentGatewayModel.MerchantBankAccount" StoreEntitySet="MerchantBankAccount">
+            <EndProperty Name="Merchant">
+              <ScalarProperty Name="ID" ColumnName="MerchanID" />
+            </EndProperty>
+            <EndProperty Name="BankAccount">
+              <ScalarProperty Name="ID" ColumnName="BankAccountID" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="Transfers">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Transfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="BankAccountName" ColumnName="BankAccountName" />
+                <ScalarProperty Name="BankAccountNumber" ColumnName="BankAccountNumber" />
+                <ScalarProperty Name="UserRemark" ColumnName="UserRemark" />
+                <ScalarProperty Name="RecipientEmail" ColumnName="RecipientEmail" />
+                <ScalarProperty Name="SubmittedIP" ColumnName="SubmittedIP" />
+                <ScalarProperty Name="ClientIP" ColumnName="ClientIP" />
+                <ScalarProperty Name="UserBankTransferRefID" ColumnName="UserBankTransferRefID" />
+                <ScalarProperty Name="UID" ColumnName="UID" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Language" ColumnName="Language" />
+                <ScalarProperty Name="EncryptionSign" ColumnName="EncryptionSign" />
+                <ScalarProperty Name="ReturnBackURL" ColumnName="ReturnBackURL" />
+                <ScalarProperty Name="ReturnFrontURL" ColumnName="ReturnFrontURL" />
+                <ScalarProperty Name="TransferDate" ColumnName="TransferDate" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="TransferStatusCode" ColumnName="TransferStatusCode" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="BankAccountID" ColumnName="BankAccountID" />
+                <ScalarProperty Name="MerchantID" ColumnName="MerchantID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Banks">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Bank">
+              <MappingFragment StoreEntitySet="Bank">
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Currencies">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Deposits">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.Deposit">
+              <MappingFragment StoreEntitySet="Deposit">
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="BankRefID" ColumnName="BankRefID" />
+                <ScalarProperty Name="CustomerRemarks" ColumnName="CustomerRemarks" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="UpdateRemarks" ColumnName="UpdateRemarks" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="TransferStatusCode" ColumnName="TransferStatusCode" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="BankAccountNumber" ColumnName="BankAccountNumber" />
+                <ScalarProperty Name="BankAccountName" ColumnName="BankAccountName" />
+                <ScalarProperty Name="BankCode" ColumnName="BankCode" />
+                <ScalarProperty Name="TransferMethodCode" ColumnName="TransferMethodCode" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="BankAccountID" ColumnName="BankAccountID" />
+                <ScalarProperty Name="MerchantID" ColumnName="MerchantID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransferMethods">
+            <EntityTypeMapping TypeName="OfflinePaymentGatewayModel.TransferMethod">
+              <MappingFragment StoreEntitySet="TransferMethod">
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

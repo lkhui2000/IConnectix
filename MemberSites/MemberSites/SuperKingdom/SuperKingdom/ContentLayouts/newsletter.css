@@ -1,0 +1,183 @@
+body { 
+	background-color: white;
+	width: 800px;
+	margin:0 auto;
+	font-size:12px;
+	font-family: Trebuchet MS,Tahoma;
+}
+
+.top_div {
+	background-color: #262525;
+	height: 30px;
+	border-bottom: 1px solid #3a3939;
+}
+
+.top_inner,
+.header_inner,
+.content_inner,
+.social_inner {
+	width: 624px;
+	margin:0 auto;
+	height:auto;
+}
+
+.top_left {
+	float:left;
+	color:white;
+	line-height: 30px;
+}
+
+.top_right {
+	float:right;
+	color:white;
+	line-height: 30px;
+}
+
+.top_right ul {
+	list-style-type: none;
+
+}
+
+.top_right ul li{
+	float:left;
+	background-image: url('http://www.hc88.com/ContentLayouts/img/arrow.png');
+	background-repeat: no-repeat;
+  	line-height: 5px;
+ 	margin-left: 28px;
+ 	padding-left: 10px;
+}
+
+.top_right ul li a{
+	color:white;
+	text-decoration: none;
+	display:block;
+}
+
+.header_div {
+	background-image: url('http://www.hc88.com/ContentLayouts/img/newsletter_bg.jpg');
+	height: 76px;
+	border-bottom: 1px solid black;
+}
+
+.header_left{
+	float:left;
+	background-image: url('http://www.hc88.com/ContentLayouts/img/logo.png');
+	background-repeat: no-repeat;
+	height:76px;
+	width: 189px;
+	background-position: 0px 15px;
+}
+
+.header_right{
+	float:right;
+	padding: 20px 0;
+}
+
+.header_right p {
+	text-align: right;
+	color:white;
+	margin: 0;
+	font-size: 13px;
+}
+
+.header_right p a{
+	color:#e4a631;
+}
+
+p.date{
+	font-family:Trebuchet MS;
+	color: #a6a6a6;
+	font-size: 18px;
+	padding-top: 3px;
+}
+
+.content_div {
+	min-height: 500px;
+	text-align: justify;
+	padding-bottom: 15px;
+	font-size:14px;
+}
+
+.content_div p{
+	color: #666666;
+}
+
+.shadow_div {
+	border-top: 1px solid #e0e0e0;
+	background-image: url('http://www.hc88.com/ContentLayouts/img/shadow.png');
+	background-repeat: no-repeat;
+	height:15px;
+}
+
+.social_div {
+	height: 50px;
+}
+
+
+.normal_text{
+	padding: 30px 0;
+}
+
+.normal_text span{
+	color: #cf962a;
+	font-weight: bold;
+}
+
+.normal_text a{
+	color: #cf962a;	
+}
+
+.normal_text a:hover{
+	color: #e4a631;	
+}
+
+.bold_text{
+	font-weight:bold !important; 
+	color: #666666 !important;
+}
+
+.extra_text {
+	color:#cf962a !important;
+	font-size:18px;
+	font-weight: bold;
+}
+
+.social_icons{
+	padding: 0 50px;
+  	text-align: center;
+}
+
+.social_icons img{
+	padding: 5px 30px;
+}
+
+.footer_div {
+	background-image: url('http://www.hc88.com/ContentLayouts/img/newsletter_bg.jpg');
+	height: 80px;
+}
+
+.footer_inner {
+	width: 700px;
+	margin:0 auto;
+	padding-top: 15px;
+}
+
+.footer_inner p {
+	font-size: 11px;
+	color: #C2C2C2;
+	margin: 0;
+	padding-top: 5px;
+}
+
+.footer_inner p span{
+	color: #cf962a;
+}
+
+.footer_inner p img {
+	vertical-align: middle;
+}
+
+.bottom_text {
+	font-size: 12px;
+	color:#bbbbbb !important;
+}

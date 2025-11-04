@@ -1,0 +1,113 @@
+﻿@import "SK88Variable";
+@import (reference) "bootstrap/variables.less";
+@import (reference) "bootstrap/mixins.less";
+
+#SBLandingPageContainer {
+    min-width: 1024px;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 250px;
+    min-height: 520px;
+
+    .sbLandingPageBackground {
+        background: url(/Image/SportbookPageImage/sbLandingBg.jpg) top center no-repeat;
+        background-color: #010100;
+        height: 1150px;
+        width: 100%;
+        min-width: 1024px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -999999;
+    }
+
+    .sbLandingPageProductBackground {
+        background: url(../../Image/SportbookPageImage/sbLandingProductBg.png) no-repeat;
+        //width: 600px;
+        width: 240px;
+        //height: 290px;
+        height: 280px;
+        margin: 0 auto;
+        // background-size: contain;
+        .sbProducItemContainer {
+            padding-left: 19px;
+
+            .sbProducItem {
+                border: 1px solid white;
+                width: 200px;
+                height: 250px;
+                margin: 14px 5px;
+                background-color: white;
+                box-shadow: 0 5px 5px #666;
+                text-align: center;
+                display: block;
+                float: left;
+                background-repeat: no-repeat;
+                background-size: contain;
+
+                > img {
+                    margin: 2px -13px;
+                    width: 235px;
+                    height: 291px;
+                }
+
+                > span {
+                    top: 205px;
+                    position: relative;
+                }
+            }
+
+            .sbProducIcon_SB {
+                background-image: url(/Image/SportbookPageImage/SBsport.jpg);
+            }
+
+            .sbProducIcon_ASG {
+                background-image: url(/Image/SportbookPageImage/ASGsport.jpg);
+            }
+
+            .sbProducIcon_IM {
+                background-image: url(/Image/SportbookPageImage/IMsport.jpg);
+            }
+
+            .sbProducIcon_IMTemp {
+                background-image: url(/Image/SportbookPageImage/IMsport_c.jpg);
+            }
+        }
+    }
+}
+
+#SportBookContainer {
+    background: url(/Image/SportbookPageImage/BGSportBook.png) top center no-repeat;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: -999999;
+    background-color: #030000;
+
+    .sportbook_bg_ibc {
+        background: url(../../Image/SportbookPageImage/IBC_background.png) no-repeat center center scroll;
+        height: 818px;
+        width: 100%;
+        text-align: center;
+        display: block;
+        z-index: 1;
+    }
+
+    .sportbook_bg_asg {
+        background: url(../../Image/SportbookPageImage/ASG_background.png) no-repeat center center scroll;
+        height: 600px;
+        width: 100%;
+        text-align: center;
+        display: block;
+        z-index: 1;
+    }
+
+    .sportbook_bg_im {
+        background: url(../../Image/SportbookPageImage/IBC_background.png) no-repeat center center scroll;
+        height: 818px;
+        width: 100%;
+        text-align: center;
+        display: block;
+        z-index: 1;
+    }
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c9f6cfa30618446f9a1d88aa5022d13b" Name="Diagram1" ZoomLevel="73">
+        <EntityTypeShape EntityType="VendorW88Model.Balance" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.Country" Width="1.5" PointX="9.875" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.W88Currency" Width="1.5" PointX="4.875" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.GameProvider" Width="1.5" PointX="9.875" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.Language" Width="1.5" PointX="9.875" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.OddsStyle" Width="1.5" PointX="9.875" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.W88SiteMapping" Width="1.5" PointX="2.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.Transfer" Width="1.5" PointX="2.625" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorW88Model.BetHistoryLiveCasino" Width="1.5" PointX="7.375" PointY="8.875" />
+        <EntityTypeShape EntityType="VendorW88Model.BetsDomain" Width="1.5" PointX="2.75" PointY="0.5" />
+        <AssociationConnector Association="VendorW88Model.fk_LC_Currency" />
+        <EntityTypeShape EntityType="VendorW88Model.APILog" Width="1.5" PointX="0.75" PointY="3.375" />
+        <EntityTypeShape EntityType="VendorW88Model.Member" Width="1.5" PointX="4.875" PointY="4.75" />
+        <AssociationConnector Association="VendorW88Model.fk_Api_Member" />
+        <AssociationConnector Association="VendorW88Model.fk_Bal_Member" />
+        <AssociationConnector Association="VendorW88Model.fk_LC_Member" />
+        <AssociationConnector Association="VendorW88Model.fk_Country" />
+        <AssociationConnector Association="VendorW88Model.fk_Currency" />
+        <AssociationConnector Association="VendorW88Model.fk_Language" />
+        <AssociationConnector Association="VendorW88Model.fk_OddsStyle" />
+        <AssociationConnector Association="VendorW88Model.fk_Tr_Member" />
+        <EntityTypeShape EntityType="VendorW88Model.Jackpot" Width="1.5" PointX="14.75" PointY="5.375" />
+        <EntityTypeShape EntityType="VendorW88Model.JackpotGroup" Width="1.5" PointX="12.25" PointY="6.25" />
+        <AssociationConnector Association="VendorW88Model.fk_J_JackpotGroup" />
+        <EntityTypeShape EntityType="VendorW88Model.GameType" Width="1.5" PointX="14.75" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorW88Model.BetHistorySlot" Width="1.5" PointX="7.375" PointY="1.125" />
+        <AssociationConnector Association="VendorW88Model.fk_S_GameProvider" />
+        <AssociationConnector Association="VendorW88Model.fk_S_Member" />
+        <EntityTypeShape EntityType="VendorW88Model.CustomGameList" Width="1.5" PointX="14.75" PointY="2.625" />
+        <EntityTypeShape EntityType="VendorW88Model.CustomGameType" Width="1.5" PointX="17" PointY="2.625" />
+        <AssociationConnector Association="VendorW88Model.fk_CGL_CGameType" />
+        <EntityTypeShape EntityType="VendorW88Model.Account" Width="1.5" PointX="5" PointY="0.5" />
+        <AssociationConnector Association="VendorW88Model.fk_Account" />
+        <AssociationConnector Association="VendorW88Model.fk_GP_Account" />
+        <AssociationConnector Association="VendorW88Model.fk_S_Account" />
+        <EntityTypeShape EntityType="VendorW88Model.BetType" Width="1.5" PointX="19.5" PointY="5.375" />
+        <EntityTypeShape EntityType="VendorW88Model.EventType" Width="1.5" PointX="19.5" PointY="7.75" />
+        <EntityTypeShape EntityType="VendorW88Model.League" Width="1.5" PointX="19.5" PointY="10.125" />
+        <EntityTypeShape EntityType="VendorW88Model.LineType" Width="1.5" PointX="19.5" PointY="12.5" />
+        <EntityTypeShape EntityType="VendorW88Model.SportType" Width="1.5" PointX="19.5" PointY="15.125" />
+        <EntityTypeShape EntityType="VendorW88Model.TeamMapping" Width="1.5" PointX="14.75" PointY="12.375" />
+        <EntityTypeShape EntityType="VendorW88Model.WebProvider" Width="1.5" PointX="14.75" PointY="15.125" />
+        <EntityTypeShape EntityType="VendorW88Model.BetHistorySportsBook" Width="1.5" PointX="17" PointY="5.25" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_BetType" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_EventType" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_League" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_LineType" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_Member" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_ParentBet" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_SportType" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_TeamMapping" />
+        <AssociationConnector Association="VendorW88Model.fk_SB_WebProvider" />
+        <EntityTypeShape EntityType="VendorW88Model.API" Width="1.5" PointX="0.75" PointY="0.5" />
+        <EntityTypeShape EntityType="VendorW88Model.GameList" Width="1.5" PointX="12.25" PointY="0.5" />
+        <AssociationConnector Association="VendorW88Model.fk_CGL_GameList" />
+        <AssociationConnector Association="VendorW88Model.fk_GL_GameProvider" />
+        <AssociationConnector Association="VendorW88Model.fk_GL_GameType" />
+        <AssociationConnector Association="VendorW88Model.fk_GL_JackpotGroup" />
+        <EntityTypeShape EntityType="VendorW88Model.Error" Width="1.5" PointX="0.75" PointY="7.5" />
+        <AssociationConnector Association="VendorW88Model.fk_Api_Error" />
+        <AssociationConnector Association="VendorW88Model.fk_Bal_Error" />
+        <AssociationConnector Association="VendorW88Model.fk_Error" />
+        <AssociationConnector Association="VendorW88Model.fk_Tr_Error" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

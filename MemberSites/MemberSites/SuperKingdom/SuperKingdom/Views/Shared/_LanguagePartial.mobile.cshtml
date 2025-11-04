@@ -1,0 +1,24 @@
+﻿@inherits SuperKingdom.Views.Shared._LanguagePartial
+
+@{
+    Layout = null;
+}
+
+<table style="text-align:center; margin:0 auto;">
+    <tr>
+        @foreach (var i in Languages)
+        {
+            string imgPath = "/Image/LanguageImage/" + i.Code.ToLower() + ".png";
+            <td style="background-color: transparent; padding: 0 10px;">
+                <a style="color: #e4a630" href="@i.URI">
+                    <div>
+                        <img src='@imgPath' />
+                    </div>
+                    <div>
+                        @i.Text
+                    </div>
+                </a>
+            </td>
+        }
+    </tr>
+</table>

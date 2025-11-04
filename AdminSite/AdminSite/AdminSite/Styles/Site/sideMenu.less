@@ -1,0 +1,169 @@
+﻿
+
+
+@import (reference) "../FontAwesome/less/variables.less";
+@import (reference) "../FontAwesome/less/mixins.less";
+
+@import "variables.less";
+
+.site-sideMenu {
+
+    @heading-backgound-color: #46403B;
+    @heading-color: #999;
+    @heading-color-highlight: #fff;
+
+    @body-backgound-color: #59524B;
+    @body-color: #999;
+    @body-color-highlight: #fff;
+
+    background-color: @heading-backgound-color;
+
+    .accordion {
+        width: 100%;
+
+        ul, li {
+            padding: 0;
+            margin: 0;
+            list-style-type: none;
+            color: #eee;
+            margin-bottom: 0 !important;
+        }
+
+        &.panel-group {
+            margin-bottom: 0;
+        }
+
+        a[data-parent=".accordion"] {
+            width: 100%;
+            display: inline-block;
+
+            &.collapsed {
+                .direction:before {
+                    .fa-icon();
+                    content: @fa-var-angle-right;
+                    float: right;
+                }
+            }
+
+            .direction:before {
+                .fa-icon();
+                content: @fa-var-angle-down;
+                float: right;
+            }
+        }
+
+        .panel-default {
+            background-color: @heading-backgound-color;
+            margin-top: 0;
+            margin-bottom: 0;
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+            border-bottom: 1px dashed #59524B;
+            -webkit-border-radius: 0;
+            -moz-border-radius: 0;
+            border-radius: 0;
+        }
+
+        .panel-heading {
+            border-bottom: 1px dashed #303030;
+            background-color: @heading-backgound-color; /* layer fill content */
+            list-style-type: none;
+            border: 0;
+            -webkit-border-radius: 0;
+            -moz-border-radius: 0;
+            border-radius: 0;
+            padding: 10px 10px 10px 10px;
+
+            a {
+                color: @heading-color;
+                text-decoration: none;
+            }
+
+            &.active, &:hover {
+                color: @heading-color-highlight !important;
+                border-left: 2px solid #FFDD11;
+                padding-left: 8px;
+
+                a {
+                    color: @heading-color-highlight;
+                    text-shadow: 2px 1px 1px #000;
+                }
+            }
+        }
+
+
+        .panel-body {
+            background-color: @body-backgound-color;
+            padding: 10px 0;
+            border: 0;
+            height: auto;
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: auto;
+
+            > ul{
+                > li{ padding-left:7px; }
+            }
+
+            li {
+                width:300px;
+                padding: 3px 0 3px 20px;
+                overflow-x:hidden;
+                a {
+                    white-space: nowrap;
+                    width: 100%;
+                    color: @body-color;
+                    &.active, &:hover{
+                        color: @body-color-highlight;
+                        text-shadow: 2px 1px 1px #000;
+                    }
+                    &.expand{
+                        .fa-icon();
+                        display: inline-block; 
+                        text-decoration:none;
+                        width:20px;
+                        &.expandable{
+                            text-align:center;
+                            &:hover{
+                                cursor:pointer;
+                                color:white;
+                            }
+                            &.collapsed {
+                                &:before{
+                                    content:@fa-var-plus-square-o; margin-left:3px;
+                                }
+                            }
+                            &:before{
+                                content: @fa-var-minus-square-o; margin-left:3px;
+                            }
+
+                        }
+                    }
+
+                }
+
+
+            }
+
+            &::-webkit-scrollbar-track{ 
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+                border-radius: 5px;
+                background-color: @body-backgound-color;
+            }
+            &::-webkit-scrollbar {
+                width: 7px;
+                height:2px;
+                background-color: #F5F5F5;
+            }
+            &::-webkit-scrollbar-thumb{
+                border-radius: 10px;
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+                background-color: lighten(@body-backgound-color, 40%);
+            }
+        }
+
+
+
+    }
+}

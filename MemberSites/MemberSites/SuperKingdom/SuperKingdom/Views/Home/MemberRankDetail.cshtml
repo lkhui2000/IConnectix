@@ -1,0 +1,101 @@
+﻿@using LocalResource = SuperKingdom.Models.Resources.HomeViewModelResource;
+
+@using RankResources = SuperKingdom.Views.Ranking.Resource.Ranking_cshtml;
+
+<div id="_MemberRankDetailContainer">
+    <div class="row">
+        <div style="float:left;margin-right: -5px;margin-top: -20px;">
+            @*<img src="~/Image/HomePageImage/currentRank1.png" />*@
+        </div>
+        <div style="float:right;margin-left: -20px;">
+            @*<img src="~/Image/HomePageImage/nextRank.png" />*@
+        </div>
+        <table border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <table border="0" cellspacing="0" class="RankPattern" width="350">
+                        <tr class="currentRankTitle">
+                            <td colspan="5">@LocalResource.CurrentRank（ @RankResources.ResourceManager.GetString("lbl_Rank" + ViewBag.CurrentRank[0].RankID.ToString()) ）</td>
+                        </tr>
+                        @if (ViewBag.CurrentRank.Count > 0)
+                        {
+                            foreach (var item in ViewBag.CurrentRank)
+                            {
+                                <tr class="currentRankDetail">
+                                    <td width="120" class="rebateColumn">@LocalResource.ResourceManager.GetString(item.ProductCode)</td>
+                                    <td width="60" style="text-align:center"> @(item.RebatePerc == null ? "-" : item.RebatePerc.ToString("#0.0") + "%") </td>
+                                    <td width="20"></td>
+                                    <td width="40">@LocalResource.WeeklyRebate</td>
+                                    <td style="text-align:center">
+                                        @if (item.MaxWeeklyPayout == null)
+                                        {
+                                            <span>-</span>
+                                        }
+                                        else
+                                        {
+                                            if (item.MaxWeeklyPayout == 0)
+                                            {
+                                                @LocalResource.NoLimit
+                                            }
+                                            else
+                                            {
+                                                @("RMB " + item.MaxWeeklyPayout.ToString("#0.00"))
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </table>
+                </td>
+                <td width="60"></td>
+                <td>
+                    <table border="0" cellspacing="0" class="RankPattern" width="350">
+                        <tr class="nextRankTitle">
+                            <td colspan="5">@LocalResource.NextRank（ @RankResources.ResourceManager.GetString("lbl_Rank" + ViewBag.NextRank[0].RankID.ToString()) ）</td>
+                        </tr>
+                        @if (ViewBag.NextRank.Count > 0)
+                        {
+                            for (int i = 0; i < ViewBag.NextRank.Count; i++)
+                            {
+                                string differentClass = "currentRankDetail";
+                                string differentClassTd = "";
+                                if ((ViewBag.NextRank[i].MaxWeeklyPayout != ViewBag.CurrentRank[i].MaxWeeklyPayout) || (ViewBag.NextRank[i].RebatePerc != ViewBag.CurrentRank[i].RebatePerc))
+                                {
+                                    differentClass = "nextRankDetail";
+                                    differentClassTd = "blink_me";
+                                }
+                                <tr class="@differentClass">
+                                    <td width="120" class="rebateColumn @differentClassTd">@LocalResource.ResourceManager.GetString(ViewBag.NextRank[i].ProductCode)</td>
+                                    <td width="60" class="@differentClassTd" style="text-align:center"> @(ViewBag.NextRank[i].RebatePerc == null ? "-" : ViewBag.NextRank[i].RebatePerc.ToString("#0.0") + "%") </td>
+                                    <td width="20" class="@differentClassTd">
+                                        @if ((ViewBag.NextRank[i].MaxWeeklyPayout != ViewBag.CurrentRank[i].MaxWeeklyPayout) || (ViewBag.NextRank[i].RebatePerc != ViewBag.CurrentRank[i].RebatePerc))
+                                        { <img src="~/Image/HomePageImage/up.png" />}
+                                    </td>
+                                    <td width="40" class="@differentClassTd">@LocalResource.WeeklyRebate</td>
+                                    <td style="text-align:center" class="@differentClassTd">
+                                        @if (ViewBag.NextRank[i].MaxWeeklyPayout == null)
+                                        {
+                                            <span>-</span>
+                                        }
+                                        else
+                                        {
+                                            if (ViewBag.NextRank[i].MaxWeeklyPayout == 0)
+                                            {
+                                                @LocalResource.NoLimit
+                                            }
+                                            else
+                                            {
+                                                @("RMB " + ViewBag.NextRank[i].MaxWeeklyPayout.ToString("#0.00"))
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

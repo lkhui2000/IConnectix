@@ -1,0 +1,2046 @@
+﻿#DPaymentGatewayContainer {
+  /*.table_normal td {
+        border: solid 1px #f4f4f4;
+    }
+
+    td .light_button {
+        background: #676767;
+        padding: 3px 2px 2px 2px;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: normal;
+        border: solid 1px #333;
+    }
+
+    .openwidow_promo_detail_1 {
+        padding: 10px;
+        width: 96%;
+    }
+
+    .openwidow_promo_detail_1 td {
+        padding: 5px;
+        line-height: 20px;
+        border-top-width: 0px;
+        border-right-width: 0px;
+        border-bottom-width: 1px;
+        border-left-width: 0px;
+        border-top-style: solid;
+        border-right-style: solid;
+        border-bottom-style: solid;
+        border-left-style: solid;
+        border-color: #F7F7F7;
+        border-right-color: #F7F7F7;
+        border-bottom-color: #F7F7F7;
+        border-left-color: #F7F7F7;
+    }
+
+    .user_promobox {
+        margin: 10px;
+        padding: 10px;
+        line-height: 20px;
+        border: #F9F9F9 solid;
+        border-top-width: 1px;
+        border-right-width: 0px;
+        border-bottom-width: 1px;
+        border-left-width: 0px;
+        color: #5E5E5E;
+        width: 680px;
+    }
+
+    .user_promotitle {
+        line-height: 28px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .user_promobox a {
+        text-decoration: underline;
+        color: #FF0000;
+    }
+
+    .user_promobox a:hover {
+        color: #FF9396;
+    }
+
+    .user_promobox img {
+        margin-right: 20px;
+        border: 2px #CCC;
+    }
+
+    .user_promobox a img {
+        padding: 3px;
+        border: 1px solid #BBB;
+        background: #EEE;
+    }
+
+    .user_promobox a:hover img {
+        border: 1px solid #F2F2F2;
+        background: #fff;
+    }*/
+  /*.content .user_lv {
+        padding: 0px;
+        border: 0px;
+        margin: 0 auto;
+    }*/
+  /*.button_line {
+        display: block;
+        width: 90px;
+        height: 24px;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 24px;
+        border: none;
+        color: #FFF;
+        overflow: visible;
+        background: transparent url(../../Image/PaymentPageImage/button_yes.png) no-repeat 0 0;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+
+    .button_line .submit_button:hover {
+        display: block;
+        background: transparent url(../../Image/PaymentPageImage/button_yes.png) no-repeat 0 -24px;
+        color: #FFF;
+        border: none;
+        overflow: visible;
+        cursor: pointer;
+    }*/
+  /*.lv_card_box {
+        background-color: #ffffff;
+        padding: 10px;
+        width: 680px;
+        margin: 0 auto;
+    }
+
+    .lv_card_box * {
+        font-family: "微软雅黑";
+    }
+
+    .lv_card_box td {
+        border: none;
+        font-family: "微软雅黑";
+    }
+
+    .lv_card_box td:hover {
+    }
+
+    .lv_card {
+        background-image: url(../../Image/PaymentPageImage/lv_card_Off_bg.gif);
+        margin: 15px 18px 15px 18px;
+    }
+
+    .lv_card_box li {
+        list-style: none;
+        width: 188px;
+        height: 218px;
+        float: left;
+        text-align: center;
+    }
+
+    .on_box {
+        text-align: center;
+    }
+
+    .lv_card_on {
+        background-image: url(../../Image/PaymentPageImage/lv_card_on_bg.gif);
+        margin: 15px 18px 15px 18px;
+        width: 188px;
+        height: 218px;
+    }
+
+    .lv_card_on .on_box:hover {
+        background-image: url(../../Image/PaymentPageImage/lv_card_on_hover_bg.gif);
+        width: 188px;
+        height: 218px;
+    }
+
+    .lv_bouns_fonts {
+        font-size: 22px;
+        text-align: center;
+        color: #C00;
+        border: dashed #c4c4c4;
+        border-width: 2px 0 2px 0;
+        margin: 5px 10px 5px 10px;
+    }
+
+    .lv_information {
+        font-size: 12px;
+        color: #c38787;
+        width: 160px;
+        padding-left: 10px;
+        height: 55px;
+    }
+
+    .lv_applybutton {
+        margin: 10px;
+    }
+
+    .lv_bouns_fonts_off {
+        font-size: 22px;
+        text-align: center;
+        color: #c4c4c4;
+        border: dashed #c4c4c4;
+        border-width: 2px 0 2px 0;
+        margin: 5px 10px 5px 10px;
+    }
+
+    .lv_information_off {
+        font-size: 12px;
+        color: #c4c4c4;
+        width: 160px;
+        padding-left: 10px;
+        height: 55px;
+    }
+
+    .float_left {
+        float: left;
+    }
+
+    .float_right {
+        float: right;
+    }
+
+    .font_lv {
+        text-align: center;
+        font-size: 14px;
+        color: white;
+        font-family: tahoma;
+    }
+
+    .font_number {
+        font-size: 22px;
+        line-height: 24px;
+        text-align: center;
+        color: #FF0;
+        font-weight: bold;
+    }
+
+    .lv_left {
+        height: 70px;
+        width: 42px;
+    }
+
+    .font_lv_off {
+        text-align: center;
+        font-size: 14px;
+        color: #333;
+        font-family: tahoma;
+    }
+
+    .font_number_off {
+        font-size: 22px;
+        line-height: 24px;
+        text-align: center;
+        color: #333;
+        font-weight: bold;
+    }*/
+  /*.topmenu ul {
+        margin: 0px;
+        padding: 0px;
+        overflow: hidden;
+    }
+
+    .topmenu a img {
+        text-align: center;
+    }*/
+  /*.topmenu li {
+        float: left;
+        padding-top: 32px;
+        padding-left: 2px;
+        padding-right: 2px;
+        overflow: hidden;
+    }
+
+    .contact {
+        color: #CCC;
+        font-size: 14px;
+        float: right;
+        height: 64px;
+        width: 121px;
+    }
+
+    .userbox {
+        height: 24px;
+        margin-top: 6px;
+    }
+
+    .messagefont {
+        color: #CCC;
+        font-size: 14px;
+    }
+
+    .messagefont a {
+        color: #FF3;
+    }
+
+    .topline {
+        height: 3px;
+        background-image: url(../../Image/PaymentPageImage/topline.gif);
+        margin-top: 45px;
+    }
+
+    .secmenu {
+        height: 27px;
+        width: 1024px;
+        margin: 0 auto;
+        background: url(../../Image/PaymentPageImage/secmenu_bg.gif);
+        clear: both;
+    }
+
+    .secmenubox {
+        margin: 0 auto;
+        width: 400px;
+        text-align: center;
+    }
+
+    .secmenubox ul {
+        padding: 0px;
+        margin: 0px;
+    }
+
+    .secmenubox li {
+        width: 99px;
+        height: 27px;
+        float: left;
+        line-height: 27px;
+        color: #9b9999;
+        display: block;
+    }
+
+    .secmenubox li:hover {
+        background-color: #353535;
+    }
+
+    .secmenubox .on {
+        background-image: url(../../Image/PaymentPageImage/secmenu_box_over.gif);
+        color: #CCC;
+        font-weight: bold;
+    }*/
+  /*.table_title {
+        color: #fff;
+        font-weight: bold;
+    }*/
+  /*.tr_data td {
+        text-align: center;
+        height: 35px;
+    }*/
+  /*.message_delete {
+        color: white;
+        text-decoration: underline;
+        font-weight: normal;
+    }
+
+    .formlefttitle {
+        font-size: 13px;
+        line-height: 30px !important;
+        font-weight: bold;
+        color: #333333;
+    }*/
+  /*.tableforminput {
+        background-image: url(../../Image/PaymentPageImage/tableinput_bg.gif);
+        height: 24px;
+        line-height: 24px;
+        border: 1px solid #e6e6e6;
+        padding-left: 3px;
+        padding-right: 3px;
+        color: #003366;
+        font-family: tahoma;
+    }*/
+  /*.tableforminput1 {
+        background-image: url(../../Image/PaymentPageImage/hstableinput_bg.png);
+        height: 24px;
+        line-height: 24px;
+        border: 1px solid #e6e6e6;
+        padding-left: 3px;
+        padding-right: 3px;
+        color: #003366;
+        font-family: tahoma;
+    }
+
+    .myinput {
+        height: 24px;
+        background: none repeat scroll 0 0 transparent;
+        border: 0 none;
+        color: #333333;
+        font-family: Tahoma, Geneva, sans-serif;
+        font-size: 12px;
+        margin-left: 5px;
+    }
+
+    .form-tbl {
+        background-color: #B9B9B9;
+        border-color: #9C9C9C #F1F1F1 #F1F1F1 #9C9C9C;
+        border-style: solid;
+        border-width: 1px;
+    }
+
+    .Message_title {
+        line-height: 28px;
+        font-size: 14px;
+    }
+
+    #ucrightdiv {
+        padding-left: 10px;
+        padding: 3px;
+        line-height: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #666;
+        width: 485px;
+        margin-left: 30px;
+        margin-top: 10px;
+        border: #E8E8E8 solid 1px;
+    }*/
+  /*#outmain {
+        font-size: 12px;
+        font-weight: bold;
+        color: #666;
+        width: 485px;
+        border: #e8e8e8 solid 1px;
+    }
+
+    #inmain {
+        padding-left: 10px;
+        padding: 3px;
+        line-height: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #666;
+        width: 485px;
+        margin-left: 30px;
+        margin-top: 10px;
+        border: #E8E8E8 solid 1px;
+    }
+
+    .meunfonts a {
+        color: #CCCCCC;
+        text-decoration: none;
+    }
+
+    .meunfonts a:hover {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .red {
+        color: #FF0000;
+    }
+
+    .lv_life {
+        height: 65px;
+        clear: both;
+        display: block;
+    }
+
+    .user_lv {
+        height: 50px;
+        width: 530px;
+        margin: 0 auto;
+    }
+
+    .user_lv ul {
+        margin: 0;
+        padding: 0px;
+    }
+
+    .user_lv li {
+        float: left;
+        height: 50px;
+        padding-top: 30px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .user_lv .on,
+    .user_lv .off {
+        width: 38px;
+    }
+
+    .user_lv .on {
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_on.png) no-repeat 0 0;
+    }
+
+    .user_lv .off {
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_off.png) no-repeat 0 0;
+    }
+
+    .user_lv .end {
+        width: 25px;
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_end.png) no-repeat 0 0;
+    }
+
+    .lv_font_on {
+        color: #ffffff;
+    }
+
+    .lv_font_off {
+        color: #999;
+    }
+
+    .user_lv_info {
+        height: 50px;
+        width: 480px;
+        margin: 0 auto;
+    }
+
+    .user_lv_info ul {
+        margin: 0;
+        padding: 0px;
+    }
+
+    .user_lv_info li {
+        float: left;
+        height: 50px;
+        padding-top: 28px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .user_lv_info .on,
+    .user_lv_info .off {
+        width: 34px;
+    }
+
+    .user_lv_info .on {
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_on.png) no-repeat 0 0;
+    }
+
+    .user_lv_info .off {
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_off.png) no-repeat 0 0;
+    }
+
+    .user_lv_info .end {
+        width: 30px;
+        background: #ffffff url(../../Image/PaymentPageImage/lv_box_end.png) no-repeat 0 0;
+    }
+
+    .message_box {
+        width: 100%;
+        height: 100%;
+        background: #FFFFFF;
+    }
+
+    .message_title {
+        padding: 5px;
+        height: 24px;
+        line-height: 28px;
+        background-color: #CC3300;
+        font-weight: bold;
+        font-size: 14px;
+        color: #FFF;
+    }
+
+    .message_content {
+        padding: 20px;
+        line-height: 24px;
+        text-align: left;
+        color: #333;
+    }
+
+    .lightgray {
+        color: #CCCCCC;
+    }
+
+    .gray {
+        color: #999999;
+    }
+
+    .darkgray {
+        color: #666666;
+    }
+
+    .yellow {
+        color: #cc9933;
+    }
+
+    .black {
+        color: #000000;
+    }
+
+    .t10 {
+        font-size: 10px;
+    }
+
+    .t11 {
+        font-size: 11px;
+    }
+
+    .t12 {
+        font-size: 12px;
+    }
+
+    .t13 {
+        font-size: 13px;
+    }
+
+    .t14 {
+        font-size: 14px;
+    }
+
+    .t16 {
+        font-size: 16px;
+    }
+
+    .t24 {
+        font-size: 24px;
+    }
+
+    input {
+        outline: none;
+    }
+
+    a {
+        color: #333;
+    }
+
+    div.yellow {
+        margin: 3px;
+        TEXT-ALIGN: center;
+        padding: 7px;
+    }
+
+    div.yellow a {
+        border: #ccc 1px solid;
+        margin: 2px;
+        TEXT-DECORATION: none;
+        height: 20px;
+        line-height: 20px;
+        min-width: 20px;
+        width: 20px;
+        text-align: center;
+        display: inline-block;
+    }
+
+    div.yellow a:hover {
+        BORDER: #cc0000 1px solid;
+        COLOR: #000;
+        margin: 2px;
+    }
+
+    div.yellow a:active {
+        border: #f0f0f0 1px solid;
+        COLOR: #ffffff;
+        margin: 2px;
+        background: #F00;
+    }
+
+    div.yellow span.current {
+        border: #900 1px solid;
+        font-weight: bold;
+        COLOR: #fff;
+        background: #C00;
+        min-width: 20px;
+        height: 20px;
+        line-height: 20px;
+        display: inline-block;
+    }
+
+    div.yellow span.disabled {
+        border: #DBDBDB 1px solid;
+        margin: 2px;
+        color: #666666;
+        text-decoration: none;
+        height: 20px;
+        line-height: 20px;
+        width: 20px;
+        text-align: center;
+        display: inline-block;
+    }
+
+    button::-moz-focus-inner,
+    input[type="reset"]::-moz-focus-inner,
+    input[type="button"]::-moz-focus-inner,
+    input[type="submit"]::-moz-focus-inner,
+    input[type="file"] > input[type="button"]::-moz-focus-inner {
+        border: none;
+        padding: 0;
+        cursor: hand;
+    }
+
+    .money_refresh {
+        width: 24px;
+        height: 24px;
+        background: url(../images/refresh_money.png) no-repeat 0 0;
+        float: left;
+        margin-top: 5px;
+    }
+
+    .money_refresh:hover {
+        background: url(../images/refresh_money.png) no-repeat 0 -24px;
+    }*/
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer {
+  background: url(/Image/RankingPageImage/bgTop.png) top center no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0 auto;
+  width: 1000px;
+  /*blockquote,
+    q {
+        quotes: none;
+    }
+
+    blockquote:before,
+    blockquote:after,
+    q:before,
+    q:after {
+        content: '';
+        content: none;
+    }*/
+  /*table {
+        border-collapse: collapse;
+        border-spacing: 0;
+    }*/
+  /*.tnc {
+        font-family: tahoma;
+        font-size: 12px;
+        color: #3d3d3d;
+        line-height: 22px;
+        margin: 10px 0 10px 0;
+        background-color: #f6f6f6;
+        padding: 10px 40px 20px 10px;
+    }
+
+    .tnc_title {
+        font-size: 14px;
+        font-weight: bold;
+        padding: 5px;
+        border-bottom: 1px solid #eaeaea;
+        margin: 10px;
+    }
+
+    .tnc ul,
+    .tnc p {
+        margin-left: 40px;
+    }
+
+    .tnc li {
+        margin: 10px 10px 10px 30px;
+        color: #3d3d3d;
+        list-style-position: outside;
+    }
+
+    .tnc .xiaoxiezimu {
+        list-style: lower-alpha;
+    }
+
+    .tnc .daxiezimu {
+        list-style: upper-alpha;
+    }
+
+    .tnc .shuzi li {
+        list-style: decimal;
+    }
+
+    .tnc .luoma {
+        list-style: lower-roman;
+    }
+
+    .tnc .daxieluoma {
+        list-style: upper-roman;
+    }
+
+    .tnc .dian {
+        list-style: disc;
+    }
+
+    .tnc table {
+        color: #3d3d3d;
+        font-size: 12px;
+        margin: 10px;
+        border: 1px solid #d2d2d2;
+    }
+
+    .tnc table td {
+        padding: 5px;
+        color: #3d3d3d;
+        background: #f6f6f6;
+        border-bottom: 1px solid #d2d2d2;
+        text-align: center;
+    }
+
+    .tnc table td:hover {
+        background: #fafafa;
+        color: #333333;
+    }
+
+    .tnc table .sub_table td {
+        background: #d8d8d8;
+        color: #333333;
+        text-align: center;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .left {
+        text-align: left;
+    }
+
+    .right {
+        text-align: right;
+    }
+
+    .tnc .dark {
+        color: #8a8a8a;
+    }
+
+    .tnc a {
+        text-decoration: underline;
+        color: #C00;
+    }
+
+    .tnc a:hover {
+        text-decoration: underline;
+        color: #F00;
+    }
+
+    .tnc .red {
+        color: #C00;
+    }
+
+    .tnc .yellow {
+        color: #C90;
+    }
+
+    .tnc .b {
+        font-weight: bold;
+    }
+
+    .tnc .underline {
+        text-decoration: underline;
+    }
+
+    .white {
+        color: #CCC;
+    }
+
+    .white a {
+        color: #FF3;
+    }
+
+    .b {
+        font-weight: bold;
+    }
+
+    ul li {
+        list-style: none;
+        color: #c4c4c4;
+    }*/
+  /*img {
+        border: 0px;
+        text-align: center;
+    }*/
+  /* .contentbox td {
+       border-top-width: 0px;
+        border-right-width: 0px;
+        border-bottom-width: 1px;
+        border-left-width: 0px;
+        border-top-style: groove;
+        border-right-style: groove;
+        border-left-style: groove;
+        border-top-color: #EBEBEB;
+        border-right-color: #EBEBEB;
+        border-bottom-color: #EBEBEB;
+        border-left-color: #EBEBEB;
+        text-align: right;
+        color: #333333;
+        line-height: 20px !important;
+        font-weight: bold;
+        padding: 3px;*/
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer ol,
+#DPaymentGatewayContainer > #PaymentGatewayContainer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer .submit_button {
+  text-decoration: none;
+  text-align: center;
+  text-align: -webkit-center;
+  margin: 2px;
+  display: block;
+  width: 90px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #72021c;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  border-radius: 2px;
+  font-family: arial, helvetica, sans-serif;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.3);
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: #a90329;
+  background: -webkit-gradient(linear, left top, left bottom, from(#a90329), to(#6d0019));
+  background: -webkit-linear-gradient(top, #a90329, #6d0019);
+  background: -moz-linear-gradient(top, #a90329, #6d0019);
+  background: -ms-linear-gradient(top, #a90329, #6d0019);
+  background: -o-linear-gradient(top, #a90329, #6d0019);
+  background: linear-gradient(to bottom, #a90329, #6d0019);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer .submit_button:hover {
+  border: 1px solid #450111;
+  background-color: #77021d;
+  background: -webkit-gradient(linear, left top, left bottom, from(#77021d), to(#3a000d));
+  background: -webkit-linear-gradient(top, #77021d, #3a000d);
+  background: -moz-linear-gradient(top, #77021d, #3a000d);
+  background: -ms-linear-gradient(top, #77021d, #3a000d);
+  background: -o-linear-gradient(top, #77021d, #3a000d);
+  background: linear-gradient(to bottom, #77021d, #3a000d);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer .div_line {
+  height: 1px;
+  background-color: #ffffff;
+  line-height: 1px;
+  font-size: 1px;
+  width: 100%;
+  margin: 0 auto;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_title th {
+  background-color: #bbbbbb;
+  text-align: center;
+  border: 0;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_title td {
+  background-color: #bbbbbb;
+  text-align: center;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_title td:hover {
+  background-color: #acacac;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_data td {
+  text-align: center;
+  border: 0;
+  color: #000000;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer .clear {
+  clear: both;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer {
+  width: 100%;
+  min-height: 100px;
+  margin: 0 auto;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo {
+  position: relative;
+  min-height: 100px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo .itemLogo1 {
+  position: absolute;
+  left: 0;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo .itemLogo1 > img {
+  width: 100%;
+  max-width: 100px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo .itemLogo2 {
+  position: absolute;
+  right: 0;
+  color: #ffffff;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs {
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs a {
+  float: left;
+  position: relative;
+  padding: 0 40px;
+  height: 0;
+  line-height: 30px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #FFFFFF;
+  border-right: 30px solid transparent;
+  border-bottom: 30px solid #000000;
+  opacity: .3;
+  filter: alpha(opacity=30);
+  font-size: 14px;
+  font-family: "微软雅黑", tahoma;
+  font-weight: bold;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs a:hover,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs a:focus {
+  border-bottom-color: #2ac7e1;
+  opacity: 1;
+  filter: alpha(opacity=100);
+  outline: 0;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs a#current {
+  z-index: 3;
+  border-bottom-color: #3d3d3d;
+  opacity: 1;
+  filter: alpha(opacity=100);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content {
+  width: 100%;
+  background-color: #ddd;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox {
+  background-image: url(../../Image/PaymentPageImage/content_bg.gif);
+  width: 100%;
+  margin: 0 auto;
+  background-repeat: repeat-x;
+  padding: 10px;
+  text-align: left;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu {
+  height: 30px;
+  background-image: url(../../Image/PaymentPageImage/thirdbg.gif);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li {
+  float: left;
+  height: 28px;
+  background: #c3c3c3;
+  margin-right: 2px;
+  margin-top: 2px;
+  padding-left: 20px;
+  padding-right: 20px;
+  line-height: 30px;
+  color: #666666;
+  font-weight: bold;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li > a {
+  color: #666;
+  text-decoration: none;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li > a:hover {
+  color: #8C8C8C;
+  text-decoration: none;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li.on {
+  background-image: url(../../Image/PaymentPageImage/thirdmenu_on.gif);
+  color: #333;
+  margin-top: 0;
+  height: 30px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content {
+  min-height: 600px;
+  padding: 10px;
+  background: #EEEEEE;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td {
+  padding: 5px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(1) {
+  text-align: right;
+  min-width: 100px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(1) > span {
+  margin: 0;
+  display: normal;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) input[type='text'],
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) select {
+  width: 100%;
+  padding: 5px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content a.button {
+  color: #000000;
+  padding: 10px;
+  display: block;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content a.button:hover {
+  text-decoration: none;
+  color: #F00;
+  background: #FFD2D3;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div {
+  float: left;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance {
+  width: 100%;
+  max-width: 200px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header {
+  text-align: center;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div {
+  display: inline-block;
+  height: 20px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div > span,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div > span,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div > span,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div > span {
+  display: block;
+  float: left;
+  margin: 3px 0;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div > img,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div > img,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div > img,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div > img {
+  display: block;
+  cursor: pointer;
+  height: 20px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-top,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-top,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-top,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-top {
+  color: #FFFFFF;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  height: 8px;
+  padding: 0;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+  background: #a90329;
+  background: -moz-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, #a90329), color-stop(44%, #8f0222), color-stop(100%, #6d0019));
+  background: -webkit-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -o-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -ms-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: radial-gradient(ellipse at center, #a90329 0%, #8f0222 44%, #6d0019 100%);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-mid,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-mid,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-mid,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-mid {
+  border-left: 1px solid #A00101;
+  border-right: 1px solid #A00101;
+  color: #A00101;
+  font-size: 11px;
+  padding: 1px 0;
+  text-align: center;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-bottom,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-bottom,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-bottom,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-bottom {
+  height: 7px;
+  border-radius: 0px 0px 5px 5px;
+  -moz-border-radius: 0px 0px 5px 5px;
+  -webkit-border-radius: 0px 0px 5px 5px;
+  background: #a90329;
+  background: -moz-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, #a90329), color-stop(44%, #8f0222), color-stop(100%, #6d0019));
+  background: -webkit-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -o-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: -ms-radial-gradient(center, ellipse cover, #a90329 0%, #8f0222 44%, #6d0019 100%);
+  background: radial-gradient(ellipse at center, #a90329 0%, #8f0222 44%, #6d0019 100%);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .account,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .account,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .account,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .account {
+  color: #333333;
+  float: left;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  margin: 4px;
+  text-align: left;
+  width: 80px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .account2,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .account2,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .account2,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .account2 {
+  border-left: 1px dotted #999999;
+  float: left;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  margin: 4px 4px 4px 4px;
+  text-align: right;
+  width: 78px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent #bal-line,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent #bal-line,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent #bal-line,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent #bal-line {
+  border-top: 1px solid #CCCCCC;
+  clear: both;
+  height: 1px;
+  margin: 0 auto;
+  width: 95%;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent {
+  padding: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo {
+  background-color: #E6E6E6;
+  border: 1px solid #928f8f;
+  padding: 15px;
+  margin-top: 20px;
+  max-width: 400px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo > div > a,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo > div > a,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo > div > a,
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo > div > a {
+  text-decoration: none;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgwba .subtitle {
+  padding: 5px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+  color: #666;
+  border: #E8E8E8 solid 1px;
+  background-color: #F7F7F7;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgwba .subTitleReminder {
+  color: red;
+  font-size: 12px;
+  text-align: left;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv > form > table > tbody > tr > td:nth-child(2) input {
+  min-width: 250px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #MAropOuter {
+  display: none !important;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #aropOuter {
+  border: 1px solid #000000;
+  padding: 20px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #aropOuter #arop {
+  box-shadow: 3px 3px 3px #000;
+  border-radius: 4px;
+  text-align: center;
+  background: #0fa6d8;
+  display: block;
+  width: 230px;
+  height: 40px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 {
+  padding-left: 10px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div {
+  display: inline-block;
+  margin-left: 20px;
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > .submit_button.blue {
+  text-align: center;
+  text-align: -webkit-center;
+  min-width: 250px;
+  height: 50px;
+  font-size: 30px;
+  font-weight: bold;
+  border: 1px solid #25729a;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.3);
+  background-color: #3093c7;
+  background: -webkit-gradient(linear, left top, left bottom, from(#3093c7), to(#1c5a85));
+  background: -webkit-linear-gradient(top, #3093c7, #1c5a85);
+  background: -moz-linear-gradient(top, #3093c7, #1c5a85);
+  background: -ms-linear-gradient(top, #3093c7, #1c5a85);
+  background: -o-linear-gradient(top, #3093c7, #1c5a85);
+  background: linear-gradient(to bottom, #3093c7, #1c5a85);
+  filter: progid:DXImageTransform.Microsoft.gradient(GradientType=0, startColorstr=#3093c7, endColorstr=#1c5a85);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > .submit_button.blue:hover {
+  border: 1px solid #1c5675;
+  background-color: #26759e;
+  background: -webkit-gradient(linear, left top, left bottom, from(#26759e), to(#133d5b));
+  background: -webkit-linear-gradient(top, #26759e, #133d5b);
+  background: -moz-linear-gradient(top, #26759e, #133d5b);
+  background: -ms-linear-gradient(top, #26759e, #133d5b);
+  background: -o-linear-gradient(top, #26759e, #133d5b);
+  background: linear-gradient(to bottom, #26759e, #133d5b);
+  filter: progid:DXImageTransform.Microsoft.gradient(GradientType=0, startColorstr=#26759e, endColorstr=#133d5b);
+}
+#DPaymentGatewayContainer > #PaymentGatewayContainer > div.fadeLoading {
+  opacity: 0.5;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  position: fixed;
+}
+#shadeBox {
+  /*.btn-default {
+    background-color: #bbbbbb;
+    min-width: 35px;
+}*/
+  /*.pagination > .active > a {
+    background-color: #949FA9;
+    border-color: #949FA9;
+}*/
+}
+#shadeBox .qBox_shade,
+#shadeBox .qBox_layer {
+  position: fixed;
+  _position: absolute;
+}
+#shadeBox .qBox_shade {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+#shadeBox .qBox_layer {
+  top: 150px;
+  left: 50%;
+  height: auto;
+  width: 310px;
+  margin-left: -155px;
+}
+#shadeBox .qBox_border,
+#shadeBox .qBox_title,
+#shadeBox .qBox_title i,
+#shadeBox .qBox_page,
+#shadeBox .qBox_iframe,
+#shadeBox .qBox_title em,
+#shadeBox .qBox_close,
+#shadeBox .qBox_msgico,
+#shadeBox .qBox_moves {
+  position: absolute;
+}
+#shadeBox .qBox_border {
+  border-radius: 5px;
+}
+#shadeBox .qBox_title {
+  left: 0;
+  top: 0;
+}
+#shadeBox .qBox_main {
+  position: relative;
+  height: 100%;
+  _float: left;
+}
+#shadeBox .qBox_page {
+  top: 0;
+  left: 0;
+}
+#shadeBox .qBox_load {
+  background: url(../../Image/PaymentPageImage/qBox_loading0.gif) #ffffff center center no-repeat;
+}
+#shadeBox .qBox_loading {
+  display: block;
+  float: left;
+  text-decoration: none;
+  color: #FFF;
+  _float: none;
+}
+#shadeBox .xulayer_png32 {
+  background: url(../../Image/PaymentPageImage/qBox_ico0.png) no-repeat;
+}
+#shadeBox .qBox_moves {
+  border: 3px solid #666;
+  cursor: move;
+  background-color: rgba(255, 255, 255, 0.3);
+  background-color: #fff\9;
+  filter: alpha(opacity=50);
+}
+#shadeBox .qBox_msgico {
+  width: 32px;
+  height: 32px;
+  top: 52px;
+  left: 15px;
+  background: url(../../Image/PaymentPageImage/qBox_ico0.png) no-repeat;
+}
+#shadeBox .qBox_text {
+  padding-left: 55px;
+  float: left;
+  line-height: 25px;
+  word-break: break-all;
+  padding-right: 20px;
+  overflow: hidden;
+  font-size: 14px;
+}
+#shadeBox .qBox_msgtype0 {
+  background-position: -91px -38px;
+}
+#shadeBox .qBox_msgtype1 {
+  background-position: -128px -38px;
+}
+#shadeBox .qBox_msgtype2 {
+  background-position: -163px -38px;
+}
+#shadeBox .qBox_msgtype3 {
+  background-position: -91px -75px;
+}
+#shadeBox .qBox_msgtype4 {
+  background-position: -163px -75px;
+}
+#shadeBox .qBox_msgtype5 {
+  background-position: -163px -112px;
+}
+#shadeBox .qBox_msgtype6 {
+  background-position: -163px -148px;
+}
+#shadeBox .qBox_msgtype7 {
+  background-position: -128px -75px;
+}
+#shadeBox .qBox_msgtype8 {
+  background-position: -91px -6px;
+}
+#shadeBox .qBox_msgtype9 {
+  background-position: -129px -6px;
+}
+#shadeBox .qBox_msgtype10 {
+  background-position: -163px -6px;
+}
+#shadeBox .qBox_msgtype11 {
+  background-position: -206px -6px;
+}
+#shadeBox .qBox_msgtype12 {
+  background-position: -206px -44px;
+}
+#shadeBox .qBox_msgtype13 {
+  background-position: -206px -81px;
+}
+#shadeBox .qBox_msgtype14 {
+  background-position: -206px -122px;
+}
+#shadeBox .qBox_msgtype15 {
+  background-position: -206px -157px;
+}
+#shadeBox .qBox_loading_0 {
+  width: 60px;
+  height: 24px;
+  background: url(../../Image/PaymentPageImage/qBox_loading0.gif) no-repeat;
+}
+#shadeBox .qBox_loading_1 {
+  width: 37px;
+  height: 37px;
+  background: url(../../Image/PaymentPageImage/qBox_loading1.gif) no-repeat;
+}
+#shadeBox .qBox_loading_2,
+#shadeBox .qBox_msgtype16 {
+  width: 32px;
+  height: 32px;
+  background: url(../../Image/PaymentPageImage/qBox_loading2.gif) no-repeat;
+}
+#shadeBox .qBox_loading_3 {
+  width: 126px;
+  height: 22px;
+  background: url(../../Image/PaymentPageImage/qBox_loading3.gif) no-repeat;
+}
+#shadeBox .qBox_setwin {
+  position: absolute;
+  right: 10px;
+  *right: 0;
+  top: 10px;
+  font-size: 0;
+}
+#shadeBox .qBox_setwin a {
+  position: relative;
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  vertical-align: top;
+  width: 14px;
+  height: 14px;
+  margin-left: 10px;
+  font-size: 12px;
+  _overflow: hidden;
+}
+#shadeBox .qBox_setwin .qBox_min cite {
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  left: 0;
+  top: 50%;
+  margin-top: -1px;
+  background-color: #919191;
+  cursor: pointer;
+  _overflow: hidden;
+}
+#shadeBox .qBox_setwin .qBox_min:hover cite {
+  background-color: #2D93CA;
+}
+#shadeBox .qBox_setwin .qBox_max {
+  background-position: -6px -189px;
+}
+#shadeBox .qBox_setwin .qBox_max:hover {
+  background-position: -6px -206px;
+}
+#shadeBox .qBox_setwin .qBox_maxmin {
+  background-position: -29px -189px;
+}
+#shadeBox .qBox_setwin .qBox_maxmin:hover {
+  background-position: -29px -206px;
+}
+#shadeBox .qBox_setwin .qBox_close0 {
+  width: 14px;
+  height: 14px;
+  background-position: -31px -7px;
+  cursor: pointer;
+}
+#shadeBox .qBox_setwin .qBox_close0:hover {
+  background-position: -51px -7px;
+}
+#shadeBox .qBox_setwin .qBox_close1 {
+  position: absolute;
+  right: -28px;
+  top: -28px;
+  width: 30px;
+  height: 30px;
+  margin-left: 0;
+  background-position: -60px -195px;
+  *right: -18px;
+  _right: -15px;
+  _top: -23px;
+  _width: 14px;
+  _height: 14px;
+  _background-position: -31px -7px;
+}
+#shadeBox .qBox_setwin .qBox_close1:hover {
+  background-position: -91px -195px;
+  _background-position: -51px -7px;
+}
+#shadeBox .qBox_title {
+  width: 100%;
+  height: 35px;
+  line-height: 35px;
+  border-bottom: 1px solid #D5D5D5;
+  background: url(../../Image/PaymentPageImage/qBox_title0.png) #ebebeb repeat-x;
+  font-size: 14px;
+  color: #333;
+}
+#shadeBox .qBox_title em {
+  height: 20px;
+  line-height: 20px;
+  width: 60%;
+  top: 7px;
+  left: 10px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#shadeBox .qBox_botton a {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  background: url(../../Image/PaymentPageImage/qBox_ico0.png) repeat;
+  text-decoration: none;
+  color: #FFF;
+  font-size: 14px;
+  text-align: center;
+  font-weight: bold;
+  overflow: hidden;
+}
+#shadeBox .qBox_botton a:hover {
+  text-decoration: none;
+  color: #FFF;
+}
+#shadeBox .qBox_botton .qBox_botton1 {
+  width: 79px;
+  height: 32px;
+  line-height: 32px;
+  margin-left: -39px;
+  background-position: -6px -34px;
+}
+#shadeBox .qBox_botton1:hover {
+  background-position: -6px -72px;
+}
+#shadeBox .qBox_botton .qBox_botton2 {
+  margin-left: -76px;
+  width: 71px;
+  height: 29px;
+  line-height: 29px;
+  background-position: -5px -114px;
+}
+#shadeBox .qBox_botton2:hover {
+  background-position: -5px -146px;
+}
+#shadeBox .qBox_botton .qBox_botton3 {
+  width: 71px;
+  height: 29px;
+  line-height: 29px;
+  margin-left: 10px;
+  background-position: -81px -114px;
+}
+#shadeBox .qBox_botton3:hover {
+  background-position: -81px -146px;
+}
+#shadeBox .qBox_tips {
+  position: relative;
+  line-height: 20px;
+  min-width: 12px;
+  padding: 3px 30px 3px 10px;
+  font-size: 12px;
+  _float: left;
+  border-radius: 3px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+#shadeBox .qBox_tips i.layerTipsG {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-width: 8px;
+  border-color: transparent;
+  border-style: dashed;
+  *overflow: hidden;
+}
+#shadeBox .qBox_tips i.layerTipsT,
+#shadeBox .qBox_tips i.layerTipsB {
+  left: 5px;
+  border-right-style: solid;
+}
+#shadeBox .qBox_tips i.layerTipsT {
+  bottom: -8px;
+}
+#shadeBox .qBox_tips i.layerTipsB {
+  top: -8px;
+}
+#shadeBox .qBox_tips i.layerTipsR,
+#shadeBox .qBox_tips i.layerTipsL {
+  top: 1px;
+  border-bottom-style: solid;
+}
+#shadeBox .qBox_tips i.layerTipsR {
+  left: -8px;
+}
+#shadeBox .qBox_tips i.layerTipsL {
+  right: -8px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer {
+  width: 100%;
+  min-width: 320px;
+  font-size: 14px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer .submit_button {
+  text-decoration: none;
+  text-align: center;
+  padding: 5px;
+  width: 100%;
+  margin: 2px;
+  display: block;
+  cursor: pointer;
+  border: 1px solid #72021c;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  border-radius: 2px;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.3);
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: #a90329;
+  background: -webkit-gradient(linear, left top, left bottom, from(#a90329), to(#6d0019));
+  background: -webkit-linear-gradient(top, #a90329, #6d0019);
+  background: -moz-linear-gradient(top, #a90329, #6d0019);
+  background: -ms-linear-gradient(top, #a90329, #6d0019);
+  background: -o-linear-gradient(top, #a90329, #6d0019);
+  background: linear-gradient(to bottom, #a90329, #6d0019);
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer .submit_button:hover {
+  border: 1px solid #450111;
+  background-color: #77021d;
+  background: -webkit-gradient(linear, left top, left bottom, from(#77021d), to(#3a000d));
+  background: -webkit-linear-gradient(top, #77021d, #3a000d);
+  background: -moz-linear-gradient(top, #77021d, #3a000d);
+  background: -ms-linear-gradient(top, #77021d, #3a000d);
+  background: -o-linear-gradient(top, #77021d, #3a000d);
+  background: linear-gradient(to bottom, #77021d, #3a000d);
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer .div_line {
+  display: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_title th {
+  background-color: #555;
+  text-align: center;
+  border-radius: 0;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer #tblHistory.table .tr_data td {
+  background-color: #a9a9a9;
+  color: #000000;
+  text-align: center;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header {
+  display: inline-block;
+  width: 100%;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > div {
+  display: inline-block;
+  float: left;
+  height: 110px;
+  text-align: center;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo {
+  width: 100px;
+  text-align: right;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo .itemLogo1 > img {
+  margin-top: 20px;
+  width: 100%;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemLogo .itemLogo2 {
+  display: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu {
+  width: 220px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs {
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs > li {
+  margin: 0 2px;
+  display: inline-block;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs > li > a {
+  text-align: center;
+  background-color: #511b64;
+  color: #fff;
+  display: block;
+  padding: 5px;
+  min-width: 80px;
+  float: left;
+  border-radius: 5px;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs > li > a:hover,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs > li > a:focus {
+  color: #E4A630;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Header > .topContainer > .itemMenu #tabs > li > a#current {
+  background-color: #E4A630;
+  color: #000000;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content {
+  padding: 5px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu {
+  padding: 0 10px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul {
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li {
+  display: inline-block;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li > a {
+  text-align: center;
+  background-color: #511b64;
+  color: #fff;
+  display: block;
+  padding: 5px;
+  min-width: 80px;
+  float: left;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li > a:hover {
+  color: #E4A630;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .thirdmenu > ul > li.on > a {
+  background-color: #E4A630;
+  color: #000000;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content {
+  padding: 10px;
+  min-height: 586px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table {
+  width: 100%;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr {
+  /*&:nth-child(odd) {
+                                td {
+                                    background: #b257d2;
+                                }
+                            }
+
+                            &:nth-child(even) {
+                                td {
+                                    background: #d19ae4;
+                                }
+                            }*/
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td {
+  padding: 5px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(1) {
+  min-width: 100px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(1) > span {
+  display: block;
+  float: right;
+  color: #fde5ff;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) {
+  /*> label {
+                                        > input[type=radio] {
+                                            width: auto;
+                                        }
+                                    }*/
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) input[type='text'],
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) input[type='password'],
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content table tr td:nth-child(2) select {
+  width: 100%;
+  padding: 5px;
+  color: #fde5ff;
+  border: 1px solid #511b64;
+  border-radius: 2px;
+  background-color: #17081f;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content a.button {
+  margin: 5px 0;
+  padding: 10px;
+  background-color: #511b64;
+  color: #ffffff;
+  display: block;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content a.button:hover {
+  color: #E4A630;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff {
+  width: 100%;
+  display: table;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance {
+  display: table-footer-group;
+  margin: 0 auto;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent {
+  padding: 10px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header {
+  text-align: center;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div {
+  display: inline-block;
+  height: 20px;
+  color: #E4A630;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div > span,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div > span,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div > span,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div > span {
+  display: block;
+  float: left;
+  margin: 3px 0;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent > .balance-header > div > img,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent > .balance-header > div > img,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent > .balance-header > div > img,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent > .balance-header > div > img {
+  display: block;
+  cursor: pointer;
+  height: 20px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-top,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-top,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-top,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-top {
+  height: 30px;
+  border-radius: 5px 5px 0px 0px;
+  -moz-border-radius: 5px 5px 0px 0px;
+  -webkit-border-radius: 5px 5px 0px 0px;
+  background-color: #511b64;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-mid,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-mid,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-mid,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-mid {
+  border-left: 1px solid #511b64;
+  border-right: 1px solid #511b64;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-mid .account,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-mid .account,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-mid .account,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-mid .account,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-mid .account2 {
+  background-color: #000000;
+  width: 50%;
+  color: #ffffff;
+  border: 1px solid #511b64;
+  float: left;
+  padding: 5px 10px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-mid .account2,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-mid .account2 {
+  text-align: right;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent .balance-bottom,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent .balance-bottom,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent .balance-bottom,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent .balance-bottom {
+  height: 7px;
+  border-radius: 0px 0px 5px 5px;
+  -moz-border-radius: 0px 0px 5px 5px;
+  -webkit-border-radius: 0px 0px 5px 5px;
+  background-color: #511b64;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div#balance > #balanceContent #bal-line,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div#balance > #balanceContent #bal-line,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div#balance > #balanceContent #bal-line,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div#balance > #balanceContent #bal-line {
+  clear: both;
+  height: 1px;
+  margin: 0 auto;
+  width: 100%%;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent {
+  display: table-header-group;
+  padding: 5px;
+  width: 100%;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo {
+  background-color: #000;
+  color: #E4A630;
+  border: 1px solid #928f8f;
+  padding: 15px;
+  margin-top: 20px;
+  max-width: 400px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo #hiddenP,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo #hiddenP,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo #hiddenP,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo #hiddenP {
+  display: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo > div > a,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo > div > a,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo > div > a,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo > div > a {
+  text-decoration: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgtt > div.rightContent .pgttInfo > div > p,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgww > div.rightContent .pgttInfo > div > p,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo > div.rightContent .pgttInfo > div > p,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoff > div.rightContent .pgttInfo > div > p {
+  color: #ffffff;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo table tr td > label#lbl_CEB {
+  display: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdo table tr td > label > img {
+  width: 150px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgpd .pgpdItem2 {
+  color: #E4A630;
+  text-align: center;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgwba .subtitle {
+  color: #E4A630;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgwba .subTitleReminder {
+  color: red;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv {
+  position: relative;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv > form > table > tbody > tr > td:nth-child(3) {
+  display: none;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #MAropOuter li,
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #MAropOuter p {
+  color: #E4A630;
+  font-size: 14px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv #MAropOuter a > p {
+  color: red;
+  display: inline;
+  font-size: 25px;
+  font-weight: bold;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 {
+  text-align: center;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > img {
+  max-height: 40px;
+  margin: 0 auto;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > .submit_button {
+  max-width: 240px;
+  padding: 10px 0;
+  margin: 0 auto;
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > .submit_button.blue {
+  border: 1px solid #25729a;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.3);
+  background-color: #3093c7;
+  background: -webkit-gradient(linear, left top, left bottom, from(#3093c7), to(#1c5a85));
+  background: -webkit-linear-gradient(top, #3093c7, #1c5a85);
+  background: -moz-linear-gradient(top, #3093c7, #1c5a85);
+  background: -ms-linear-gradient(top, #3093c7, #1c5a85);
+  background: -o-linear-gradient(top, #3093c7, #1c5a85);
+  background: linear-gradient(to bottom, #3093c7, #1c5a85);
+  filter: progid:DXImageTransform.Microsoft.gradient(GradientType=0, startColorstr=#3093c7, endColorstr=#1c5a85);
+}
+#MPaymentGatewayContainer > #PaymentGatewayContainer > .Content .contentbox > .content #pgdoffv .pgdoffvItem1 > div > .submit_button.blue:hover {
+  border: 1px solid #1c5675;
+  background-color: #26759e;
+  background: -webkit-gradient(linear, left top, left bottom, from(#26759e), to(#133d5b));
+  background: -webkit-linear-gradient(top, #26759e, #133d5b);
+  background: -moz-linear-gradient(top, #26759e, #133d5b);
+  background: -ms-linear-gradient(top, #26759e, #133d5b);
+  background: -o-linear-gradient(top, #26759e, #133d5b);
+  background: linear-gradient(to bottom, #26759e, #133d5b);
+  filter: progid:DXImageTransform.Microsoft.gradient(GradientType=0, startColorstr=#26759e, endColorstr=#133d5b);
+}
+/*# sourceMappingURL=PaymentPageCSS.css.map */

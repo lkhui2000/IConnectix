@@ -1,0 +1,35 @@
+﻿.dd-validator-summary {
+  color: #d9534f;
+  font-family: Trebuchet MS, Arial, sans-serif;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  padding: 20px;
+  background-color: #f5d2d1;
+}
+.dd-validator-summary ul {
+  margin-left: 10px;
+  padding: 0;
+}
+.dd-validator-summary ul li {
+  margin: 0 10px;
+  padding: 0;
+}
+.dd-validator {
+  color: transparent;
+  font-family: Trebuchet MS, Arial, sans-serif;
+  font-size: 1.0em;
+  margin-bottom: 10px;
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin-left: 5px;
+}
+.dd-validator:after {
+  content: "\f06a";
+  margin-left: -10px;
+  color: #d9534f;
+}
+/*# sourceMappingURL=validators.css.map */

@@ -1,0 +1,23 @@
+﻿@import "../FontAwesome/less/mixins.less";
+@import "../FontAwesome/less/variables.less";
+
+@import "variables.less";
+@import "mixins.less";
+
+
+
+
+.dd-validator-summary{
+    
+    @dd-validator-summary-bgcolor: lighten(@dd-color-danger, 31%);
+
+    color: @dd-color-danger; font-family: @dd-fontFamily; font-size: 1.2em; margin-bottom: 10px;
+    padding:20px; background-color:@dd-validator-summary-bgcolor; 
+    ul { margin-left: 10px; padding: 0;
+        li { margin: 0 10px; padding: 0; }
+    }
+}
+.dd-validator { color: transparent; font-family: @dd-fontFamily; font-size: 1.0em; margin-bottom: 10px;
+                .fa-icon(); margin-left:5px; 
+                &:after{ content:@fa-var-exclamation-circle; margin-left:-10px; color:@dd-color-danger;}
+}

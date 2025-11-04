@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace IConnectix.GameCenter.Loggging
+{
+
+    public static class LoggerManager
+    {
+        private static ILogger logger; 
+        public static ILogger Logger { 
+            get{
+                if (logger == null || logger is DummyLogger)
+                {
+                    logger = DependencyFactory.Resolve<ILogger>();
+                    if (logger == null)
+                        logger = new DummyLogger();
+                }
+                return logger;
+            }
+            set {
+                logger = value;
+            } 
+        }
+
+    }
+    public interface ILogger
+    {
+        void LogError(Exception e, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1);
+
+        void LogInfo(string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1);
+
+        void LogWarn(Object obj, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1);
+
+        void LogTrace(Object target, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1);
+
+    }
+}

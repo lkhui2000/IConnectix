@@ -1,0 +1,46 @@
+﻿<div class="divOverlay"><!-- Place at bottom of page --></div>
+
+<script>
+    $body = $("body");
+
+    $(document).on({
+        ajaxStart: function () { $body.addClass("overlayLoading"); },
+        ajaxStop: function () { $body.removeClass("overlayLoading"); },
+        submit: function () { $body.addClass("overlayLoading"); },
+        ajaxComplete: function () { $body.removeClass("overlayLoading"); }
+    });
+
+    function fadeInOverLay() {
+        $body.addClass("overlayLoading");
+    }
+
+    function fadeOutOverLay() {
+        $body.removeClass("overlayLoading");
+    }
+
+    function setTimeOutRemoveOverlay() {
+        if ($body.hasClass("overlayLoading"))
+            $body.removeClass("overlayLoading");
+    }
+</script>
+
+<style>
+    .divOverlay {
+        display: none;
+        position: fixed;
+        z-index: 3001;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba( 255, 255, 255, .5 ) url('../../Image/GeneralImage/loading_icon.gif') 50% 50% no-repeat;
+    }
+
+    body.overlayLoading {
+        overflow: hidden;
+    }
+
+        body.overlayLoading .divOverlay {
+            display: block;
+        }
+</style>

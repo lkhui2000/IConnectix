@@ -1,0 +1,6 @@
+﻿CREATE TABLE [ibc].[APIUrl] (
+    [Code] NVARCHAR (20)  NOT NULL,
+    [Url]  NVARCHAR (200) NOT NULL,
+    CONSTRAINT [PK_APIUrl] PRIMARY KEY CLUSTERED ([Code] ASC)
+);
+

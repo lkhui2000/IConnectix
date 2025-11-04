@@ -1,0 +1,546 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F384035D-5829-48B5-BCD9-E78F6B1226DF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IConnectix.GameCenter</RootNamespace>
+    <AssemblyName>GameCenter</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac">
+      <HintPath>..\packages\Autofac.3.5.2\lib\net40\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Configuration">
+      <HintPath>..\packages\Autofac.Configuration.3.3.0\lib\net40\Autofac.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Extras.DynamicProxy2, Version=3.0.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Autofac.Extras.DynamicProxy2.3.0.7\lib\net40\Autofac.Extras.DynamicProxy2.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.Mvc, Version=3.3.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Autofac.Mvc5.3.3.4\lib\net45\Autofac.Integration.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac.Integration.Web">
+      <HintPath>..\packages\Autofac.Web.3.2.0\lib\net40\Autofac.Integration.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Castle.Core.3.3.3\lib\net45\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonLibrary.IPServices">
+      <HintPath>..\..\..\Builds\CommonLibraries\CommonLibrary.IPServices.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonLibrary.IPservices.Taobao">
+      <HintPath>..\..\..\Builds\CommonLibraries\CommonLibrary.IPservices.Taobao.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonLibrary.Logging">
+      <HintPath>..\..\..\Builds\CommonLibraries\CommonLibrary.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonLibrary.Logging.NLog">
+      <HintPath>..\..\..\Builds\CommonLibraries\CommonLibrary.Logging.NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonLibrary.Mailling">
+      <HintPath>..\..\..\Builds\CommonLibraries\CommonLibrary.Mailling.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\NLog.4.0.1\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ContentManager.cs" />
+    <Compile Include="DataModels\Adjustment.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\AdjustmentStatus.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Bank.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\BetHistory.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Currency.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Deposit.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DepositAccount.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DepositBankAccount.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DepositMethod.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\DepositStatus.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Fee.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\IP.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\IPAction.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\IPRecord.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Language.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Member.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberBalance.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberBalanceTransaction.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberBankAccount.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberMessage.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberPaymentAccountOption.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberSession.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberTransfer.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MemberTransferStatus.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Message.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\MVC\MemberBankAccountModelBinder.cs" />
+    <Compile Include="DataModels\MVC\MemberModelBinder.cs" />
+    <Compile Include="DataModels\MVC\VendorAccountModelBinder.cs" />
+    <Compile Include="DataModels\Nation.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Partial\AdjustmentStatus.cs" />
+    <Compile Include="DataModels\Partial\Currency.cs" />
+    <Compile Include="DataModels\Partial\DepositBankAccount.cs" />
+    <Compile Include="DataModels\Partial\DepositMethod.cs" />
+    <Compile Include="DataModels\Partial\DepositStatus.cs" />
+    <Compile Include="DataModels\Partial\IP.cs" />
+    <Compile Include="DataModels\Partial\IPRecord.cs" />
+    <Compile Include="DataModels\Partial\Language.cs" />
+    <Compile Include="DataModels\Partial\MemberBalanceTransaction.cs" />
+    <Compile Include="DataModels\Partial\MemberBankAccount.cs" />
+    <Compile Include="DataModels\Partial\MemberMessage.cs" />
+    <Compile Include="DataModels\Partial\PaymentChecking.cs" />
+    <Compile Include="DataModels\Payment.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentAccount.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentAccountBankCurrency.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentAccountFee.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentFundOutAmountChecking.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentFundOutCheckResult.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentProvider.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentStatus.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\PaymentType.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\RefTable.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Site.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\SiteDomain.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\SiteMessage.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\SitePaymentAccountOption.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Tag.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Template.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\TemplateType.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Timezone.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\TransferDirection.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\Vendor.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\VendorAccount.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\VendorAccountCurrent.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\VendorAccountTransfer.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\VendorActionStatus.cs">
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Content\IContentComposer.cs" />
+    <Compile Include="Extensions\ControllerExtensions.cs" />
+    <Compile Include="GameListing\IGameListingProvider.cs" />
+    <Compile Include="IAdjustmentRepository.cs" />
+    <Compile Include="IBetHistoryRepository.cs" />
+    <Compile Include="IMemberMultipleLoginPreventerRepository.cs" />
+    <Compile Include="Interceptors\GameVendorAccountProviderExceptionInterceptor.cs" />
+    <Compile Include="IOfflineDepositRepository.cs" />
+    <Compile Include="IIPRepository.cs" />
+    <Compile Include="IPKeeper.cs" />
+    <Compile Include="MemberActionTracer.cs" />
+    <Compile Include="MessageManager.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\AmountFundOutChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\EligibleStakesChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\MemberAccountBalancesChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\MemberBankAccountChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\MemberBetHistorySummaryChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\MemberMainBalanceChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutCheckers\ReliableWithdrawerFundOutChecker.cs" />
+    <Compile Include="PaymentGateway\FundOutSubmission.cs" />
+    <Compile Include="PaymentGateway\IFundOutResponder.cs" />
+    <Compile Include="PaymentGateway\IFundOutChecker.cs" />
+    <Compile Include="PaymentGateway\IFundOutSubmitter.cs" />
+    <Compile Include="PaymentGateway\MVC\Controllers\FundOutPaymentController.cs" />
+    <Compile Include="PaymentGateway\MVC\Controllers\FundInPaymentController.cs" />
+    <Compile Include="PaymentGateway\Repositories\MemberMultipleLoginPreventerRepository.cs" />
+    <Compile Include="PaymentGateway\RouteHandlers\FundOutBackResponseRouteHandler.cs" />
+    <Compile Include="PaymentGateway\RouteHandlers\FundOutFrontResponseRouteHandler.cs" />
+    <Compile Include="PaymentGateway\Repositories\AdjustmentRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\BetHistoryRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\ContentTemplateRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\IPRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\MessageRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\OfflineDepositRepository.cs" />
+    <Compile Include="Resources\GameVendorAccountExceptionProxyResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameVendorAccountExceptionProxyResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\PaymentManagerErrorMessageResource.zh-cn.Designer.cs">
+      <DependentUpon>PaymentManagerErrorMessageResource.zh-cn.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\PaymentManagerErrorMessageResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PaymentManagerErrorMessageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Result.cs" />
+    <Compile Include="DataModelExtensions.cs" />
+    <Compile Include="DataModels\GameCenterModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCenterModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\GameCenterModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCenterModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\GameCenterModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCenterModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DataModels\IAuditable.cs" />
+    <Compile Include="DataModels\Partial\Bank.cs" />
+    <Compile Include="DataModels\Partial\Fee.cs" />
+    <Compile Include="DataModels\Partial\GameCenterDBContext.cs" />
+    <Compile Include="DataModels\Partial\Member.cs" />
+    <Compile Include="DataModels\Partial\MemberTransfer.cs" />
+    <Compile Include="DataModels\Partial\MemberTransferStatus.cs" />
+    <Compile Include="DataModels\Partial\Payment.cs" />
+    <Compile Include="DataModels\Partial\PaymentStatus.cs" />
+    <Compile Include="DataModels\Partial\PaymentType.cs" />
+    <Compile Include="DataModels\Partial\RefTable.cs" />
+    <Compile Include="DataModels\Partial\TransferDirection.cs" />
+    <Compile Include="DataModels\Partial\VendorAccountCurrent.cs" />
+    <Compile Include="DataModels\Partial\VendorAccountTransfer.cs" />
+    <Compile Include="DataModels\Partial\VendorActionStatus.cs" />
+    <Compile Include="DependencyFactory.cs" />
+    <Compile Include="Extensions\ActionResultExtensions.cs" />
+    <Compile Include="Extensions\DbValidationErrorExtensions.cs" />
+    <None Include="Extensions\LogExtensions.cs.exclude" />
+    <Compile Include="Extensions\ObjectExtensions.cs" />
+    <Compile Include="IMemberBalanceRepository.cs" />
+    <Compile Include="IMemberManager.cs" />
+    <Compile Include="IMemberRepository.cs" />
+    <Compile Include="IPaymentRepository.cs" />
+    <Compile Include="ISiteCoordinator.cs" />
+    <Compile Include="ISiteDataStore.cs" />
+    <Compile Include="ISiteRepository.cs" />
+    <Compile Include="ITransferRepository.cs" />
+    <Compile Include="IVendorAccountCurrentRepository.cs" />
+    <Compile Include="IVendorAccountRepository.cs" />
+    <None Include="Loggging\DummyLogger.cs.exclude" />
+    <None Include="Loggging\ILogger.cs.exclude" />
+    <None Include="Loggging\NLogLogger.cs.exclude" />
+    <Compile Include="MemberManager.cs" />
+    <Compile Include="PaymentGateway\RouteHandlers\FundInBackResponseRouteHandler.cs" />
+    <Compile Include="PaymentGateway\RouteHandlers\FundInFrontResponseRouteHandler.cs" />
+    <Compile Include="PaymentManager.cs" />
+    <Compile Include="PaymentGateway\IFundInResponder.cs" />
+    <Compile Include="PaymentGateway\IFundInSubmitter.cs" />
+    <Compile Include="PaymentGateway\IPaymentAccountIntegrator.cs" />
+    <Compile Include="PaymentGateway\IPaymentAccountIntegratorProvider.cs" />
+    <Compile Include="PaymentGateway\ResponseResult.cs" />
+    <Compile Include="PaymentGateway\SubmissionResult.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PaymentGateway\FundInSubmission.cs" />
+    <Compile Include="PaymentGateway\Repositories\MemberBalanceRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\MemberRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\MemberTransferRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\PaymentRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\SiteRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\VendorAccountCurrentRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\VendorAccountTransferRepository.cs" />
+    <Compile Include="PaymentGateway\Repositories\VendorAccountRepository.cs" />
+    <Compile Include="Resources\CommonErrorMessageResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CommonErrorMessageResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\TransferManagerResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TransferManagerResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RouterManager.cs" />
+    <Compile Include="Security\MVC\MemberMultipleLoginPreventerFilter.cs" />
+    <Compile Include="SiteManager.cs" />
+    <Compile Include="StartupManager.cs" />
+    <Compile Include="TransferManager.cs" />
+    <Compile Include="VendorAccountManager.cs" />
+    <Compile Include="Vendors\GameVendorActionResult.cs" />
+    <Compile Include="Vendors\Host\HostVendorAccountProvider.cs" />
+    <Compile Include="Vendors\Host\MainGameVendorAccount.cs" />
+    <Compile Include="Vendors\IGameVendorAccount.cs" />
+    <Compile Include="Vendors\IGameVendorAccountProvider.cs" />
+    <Compile Include="Vendors\GameVendorMember.cs" />
+    <Compile Include="Vendors\IGameVendorSiteGuider.cs" />
+    <Compile Include="Vendors\MVC\Controllers\GameVendorAccessController.cs" />
+    <Compile Include="Vendors\RouteHandllers\GameVendorAnonymousAccessRouteHandler.cs" />
+    <Compile Include="Vendors\RouteHandllers\GameVendorHomeAccessRouteHandler.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="DataModels\GameCenterModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>GameCenterModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="DataModels\GameCenterModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GameCenterModel.edmx</DependentUpon>
+      <LastGenOutput>GameCenterModel.Context.cs</LastGenOutput>
+    </None>
+    <None Include="DataModels\GameCenterModel.edmx.diagram">
+      <DependentUpon>GameCenterModel.edmx</DependentUpon>
+    </None>
+    <None Include="DataModels\GameCenterModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GameCenterModel.edmx</DependentUpon>
+      <LastGenOutput>GameCenterModel.cs</LastGenOutput>
+    </None>
+    <None Include="NLog.config" />
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommonLibrary\CommonLibrary.csproj">
+      <Project>{ace29c83-0ed0-4ca2-940e-9d4f3ee6a58e}</Project>
+      <Name>CommonLibrary</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CommonErrorMessageResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommonErrorMessageResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\GameVendorAccountExceptionProxyResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>GameVendorAccountExceptionProxyResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\PaymentManagerErrorMessageResource.zh-cn.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentManagerErrorMessageResource.zh-cn.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\PaymentManagerErrorMessageResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PaymentManagerErrorMessageResource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\TransferManagerResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>TransferManagerResource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Services\CommonErrorMessageResource.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="PaymentGateway\OfflinePayment\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+
+set destPath=$(SolutionDir)..\..\Builds\GameCenter\
+set destFile=%25destPath%25$(TargetFileName)
+set sourFile=$(TargetDir)$(TargetFileName)
+if $(ConfigurationName) == Release (
+
+  echo Build "Release" Update to Source Control
+  if exist %25destFile%25 (
+    "$(DevEnvDir)tf" get %25destFile%25 /force
+    "$(DevEnvDir)tf" checkout /lock:none %25destFile%25
+    echo Replace File: %25sourFile%25
+    copy %25sourFile%25 %25destPath%25
+  ) else (
+    if not exist %25destPath%25 ( 
+      echo Create Path: %25destPath%25 
+      mkdir %25destPath%25 
+    )
+    echo Copy %25sourFile%25 to %25destPath%25
+    copy %25sourFile%25 %25destPath%25 /Y
+    "$(DevEnvDir)tf" add %25destFile%25 /lock:checkin /noprompt
+  )
+
+  "$(DevEnvDir)tf" checkin %25destFile%25 /noprompt /force /comment:"File($(TargetFileName)) released, moved and checked in automatically."
+)
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

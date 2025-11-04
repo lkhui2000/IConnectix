@@ -1,0 +1,468 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessPaymentProviderIntegration" xml:space="preserve">
+    <value>Access Integrations</value>
+    <comment>Access Integration</comment>
+  </data>
+  <data name="AdminSite.Admin" xml:space="preserve">
+    <value>Administration</value>
+    <comment>Administration</comment>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>Payment Management</value>
+    <comment>Payment Management</comment>
+  </data>
+  <data name="PaymentProviders" xml:space="preserve">
+    <value>Payment Providers</value>
+    <comment>Payment Providers</comment>
+  </data>
+  <data name="Support" xml:space="preserve">
+    <value>System Support</value>
+    <comment>System Support</comment>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Users Management</value>
+    <comment>Users Management</comment>
+  </data>
+  <data name="ViewCreateEditDeletePaymentProvider" xml:space="preserve">
+    <value>View | Create | Edit | Delete Payment Providers</value>
+    <comment>View | Create | Edit | Delete Payment Providers</comment>
+  </data>
+  <data name="ViewCreateEditUsers" xml:space="preserve">
+    <value>View | Create | Edit Users</value>
+    <comment>View | Create | Edit Users</comment>
+  </data>
+  <data name="ViewEditDeleteErrorList" xml:space="preserve">
+    <value>View | Edit | Delete Error list.</value>
+    <comment>View | Edit | Delete Error list.</comment>
+  </data>
+  <data name="ViewModelsTablesPage" xml:space="preserve">
+    <value>View All Models Tables List</value>
+    <comment>View All Models Tables List</comment>
+  </data>
+  <data name="ViewUsers" xml:space="preserve">
+    <value>View Users</value>
+    <comment>View Users Only</comment>
+  </data>
+  <data name="AccessVendorIntegration" xml:space="preserve">
+    <value>Access Integrations</value>
+    <comment>Access Integrations</comment>
+  </data>
+  <data name="ViewCreateEditDeleteVendor" xml:space="preserve">
+    <value>View | Create | Edit | Delete Vendor Providers</value>
+    <comment>View | Create | Edit | Delete Vendor Providers</comment>
+  </data>
+  <data name="ViewCreateEditDeleteSettingTypes" xml:space="preserve">
+    <value>View | Create | Edit | Delete SettingTypes</value>
+    <comment>View | Create | Edit | Delete SettingTypes</comment>
+  </data>
+  <data name="EditSpecialColumn" xml:space="preserve">
+    <value>Edit Special Column</value>
+    <comment>Edit Special Column</comment>
+  </data>
+  <data name="ViewSpecialColumn" xml:space="preserve">
+    <value>View Special Column</value>
+    <comment>View Special Column</comment>
+  </data>
+  <data name="EditMemberFields" xml:space="preserve">
+    <value>Edit Member Info</value>
+    <comment>Edit Member Info</comment>
+  </data>
+  <data name="AddEditDeleteAccount" xml:space="preserve">
+    <value>Create | Edit Vendor Account</value>
+    <comment>Create | Edit Vendor Account</comment>
+  </data>
+  <data name="ResetUserPassword" xml:space="preserve">
+    <value>Reset User Password</value>
+    <comment>Reset User Password</comment>
+  </data>
+  <data name="ApproveRejectOfflineDeposit" xml:space="preserve">
+    <value>Approve | Reject Offline Deposit</value>
+    <comment>Approve | Reject Offline Deposit</comment>
+  </data>
+  <data name="CreateOfflineDeposit" xml:space="preserve">
+    <value>Create Offline Deposit</value>
+    <comment>Create Offline Deposit</comment>
+  </data>
+  <data name="OfflineDeposit" xml:space="preserve">
+    <value>Offline Deposits</value>
+    <comment>Offline Deposits</comment>
+  </data>
+  <data name="ViewOfflineDeposit" xml:space="preserve">
+    <value>View Offline Deposits</value>
+    <comment>View Offline Deposit</comment>
+  </data>
+  <data name="Character" xml:space="preserve">
+    <value>Characters Management</value>
+    <comment>Characters Management</comment>
+  </data>
+  <data name="ViewCharacter" xml:space="preserve">
+    <value>View Characters</value>
+    <comment>View Characters</comment>
+  </data>
+  <data name="ViewCreateEditDeleteCharacter" xml:space="preserve">
+    <value>View | Create | Edit | Delete Characters</value>
+    <comment>View | Create | Edit | Delete Characters</comment>
+  </data>
+  <data name="ViewEditCharacter" xml:space="preserve">
+    <value>View | Edit Characters</value>
+    <comment>View Edit Characters</comment>
+  </data>
+  <data name="ViewTraces" xml:space="preserve">
+    <value>View Action Traces</value>
+    <comment>View Action Traces</comment>
+  </data>
+  <data name="ManageBonus" xml:space="preserve">
+    <value>Manage Bonus</value>
+    <comment>Manage Bonus</comment>
+  </data>
+  <data name="ManageRanks" xml:space="preserve">
+    <value>Manage Ranks</value>
+    <comment>Manage Ranks</comment>
+  </data>
+  <data name="AfterApproveRejectFundInPayment" xml:space="preserve">
+    <value>Approve | Reject Deposits (even in finalize status)</value>
+    <comment>Approve | Reject Deposits (even in finalize status)</comment>
+  </data>
+  <data name="AfterApproveRejectFundOutPayment" xml:space="preserve">
+    <value>Approve | Reject Withdraws (even in finalize status)</value>
+    <comment>Approve | Reject Withdraws (even in finalize status)</comment>
+  </data>
+  <data name="ApproveRejectFundInPayment" xml:space="preserve">
+    <value>Approve | Reject Deposits</value>
+    <comment>Approve | Reject Deposits</comment>
+  </data>
+  <data name="ApproveRejectFundOutPayment" xml:space="preserve">
+    <value>Approve | Reject Withdraws</value>
+    <comment>Approve | Reject Withdraws</comment>
+  </data>
+  <data name="FundInPayment" xml:space="preserve">
+    <value>Deposits</value>
+    <comment>Deposits</comment>
+  </data>
+  <data name="FundOutBankAccount" xml:space="preserve">
+    <value>Bank Accounts</value>
+    <comment>Bank Accounts</comment>
+  </data>
+  <data name="FundOutPayment" xml:space="preserve">
+    <value>Withdraws</value>
+    <comment>Withdraws</comment>
+  </data>
+  <data name="ViewCreateEditFundOutBankAccounts" xml:space="preserve">
+    <value>View | Create | Edit Bank Accounts</value>
+    <comment>View | Create | Edit Bank Accounts</comment>
+  </data>
+  <data name="ViewFundOutBankAccounts" xml:space="preserve">
+    <value>View Bank Accounts</value>
+    <comment>View Bank Accounts</comment>
+  </data>
+  <data name="Adjustment" xml:space="preserve">
+    <value>Adjustment Management</value>
+    <comment>Adjustment Management</comment>
+  </data>
+  <data name="ApproveRejectAdjustment" xml:space="preserve">
+    <value>Approve | Reject Adjustments</value>
+    <comment>Approve | Reject Adjustments</comment>
+  </data>
+  <data name="CreateAdjustment" xml:space="preserve">
+    <value>Create Adjustments</value>
+    <comment>Create Adjustments</comment>
+  </data>
+  <data name="ViewCreateEditDeletePaymentAccount" xml:space="preserve">
+    <value>View | Create | Edit | Delete Payment Accounts</value>
+    <comment>View | Create | Edit | Delete Payment Accounts</comment>
+  </data>
+  <data name="EditMemberIsTester" xml:space="preserve">
+    <value>Define member as Tester  </value>
+    <comment>Define member as Tester</comment>
+  </data>
+  <data name="EditMemberEmail" xml:space="preserve">
+    <value>Edit Member Email</value>
+    <comment>Edit Member Email</comment>
+  </data>
+  <data name="ViewAdjustment" xml:space="preserve">
+    <value>View Adjustments</value>
+    <comment>View Adjustments</comment>
+  </data>
+  <data name="EditMemberAffiliateCode" xml:space="preserve">
+    <value>Edit Member's Affiliate Code</value>
+    <comment>Edit Member's Affiliate Code</comment>
+  </data>
+  <data name="BetHistory" xml:space="preserve">
+    <value>Bets History</value>
+    <comment>Bets History</comment>
+  </data>
+  <data name="MemberBalanceTransaction" xml:space="preserve">
+    <value>Balance Tracks</value>
+    <comment>Balance Tracks</comment>
+  </data>
+  <data name="MemberTransfer" xml:space="preserve">
+    <value>Transfers </value>
+    <comment>Transfers</comment>
+  </data>
+  <data name="Rebate" xml:space="preserve">
+    <value>Rebates</value>
+    <comment>Rebates</comment>
+  </data>
+  <data name="ViewBetHistory" xml:space="preserve">
+    <value>View Bets History</value>
+    <comment>View Bets History</comment>
+  </data>
+  <data name="ViewCreateEditRebate" xml:space="preserve">
+    <value>View | Create | Edit Rebates</value>
+    <comment>View | Create | Edit Rebates</comment>
+  </data>
+  <data name="ViewFundInPayment" xml:space="preserve">
+    <value>View Deposits</value>
+    <comment>View Deposits</comment>
+  </data>
+  <data name="ViewFundOutPayment" xml:space="preserve">
+    <value>View Withdraws</value>
+    <comment>View Withdraws</comment>
+  </data>
+  <data name="ViewMember" xml:space="preserve">
+    <value>View Members</value>
+    <comment>View Members</comment>
+  </data>
+  <data name="ViewMemberActionTrace" xml:space="preserve">
+    <value>View Member Action Traces</value>
+    <comment>View Member Action Traces</comment>
+  </data>
+  <data name="ViewMemberBalanceTransaction" xml:space="preserve">
+    <value>View Balance Tracks</value>
+    <comment>View Balance Tracks</comment>
+  </data>
+  <data name="ViewMemberBankAccount" xml:space="preserve">
+    <value>View Member Bank Accounts</value>
+    <comment>View Member Bank Accounts</comment>
+  </data>
+  <data name="ViewMemberTransfer" xml:space="preserve">
+    <value>View Transfers</value>
+    <comment>View Transfers</comment>
+  </data>
+  <data name="ViewRebate" xml:space="preserve">
+    <value>View Rebates</value>
+    <comment>View Rebates</comment>
+  </data>
+  <data name="PaymentFundOutAmountChecking" xml:space="preserve">
+    <value>Withdraws Amount Checking</value>
+    <comment>Withdraws Amount Checking</comment>
+  </data>
+  <data name="Site" xml:space="preserve">
+    <value>Gaming Sites</value>
+    <comment>Gaming Sites</comment>
+  </data>
+  <data name="SiteDomain" xml:space="preserve">
+    <value>Site Domains</value>
+    <comment>Site Domains</comment>
+  </data>
+  <data name="SiteMessage" xml:space="preserve">
+    <value>Site Messages</value>
+    <comment>Site Messages</comment>
+  </data>
+  <data name="SitePaymentAccountOption" xml:space="preserve">
+    <value>Payment Account Options</value>
+    <comment>Payment Account Options</comment>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Tags</comment>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Templates</value>
+    <comment>Templates</comment>
+  </data>
+  <data name="ViewCreateEditDeletePaymentFundOutAmountChecking" xml:space="preserve">
+    <value>View | Create | Edit | Delete Withdraws Checking</value>
+    <comment>View | Create | Edit | Delete Withdraws Checking</comment>
+  </data>
+  <data name="ViewCreateEditDeleteSite" xml:space="preserve">
+    <value>View | Create | Edit | Delete Site</value>
+    <comment>View | Create | Edit | Delete Site</comment>
+  </data>
+  <data name="ViewCreateEditDeleteSiteDomain" xml:space="preserve">
+    <value>View | Create | Edit | Delete Site Domains</value>
+    <comment>View | Create | Edit | Delete Site Domains</comment>
+  </data>
+  <data name="ViewCreateEditDeleteSiteMessage" xml:space="preserve">
+    <value>View | Create | Edit | Delete Site Messages</value>
+    <comment>View | Create | Edit | Delete Site Messages</comment>
+  </data>
+  <data name="ViewCreateEditDeleteSitePaymentAccountOption" xml:space="preserve">
+    <value>View | Create | Edit | Delete Options</value>
+    <comment>View | Create | Edit | Delete Options</comment>
+  </data>
+  <data name="ViewCreateEditDeleteTag" xml:space="preserve">
+    <value>View | Create | Edit | Delete Tags</value>
+    <comment>View | Create | Edit | Delete Tags</comment>
+  </data>
+  <data name="ViewCreateEditDeleteTemplate" xml:space="preserve">
+    <value>View | Create | Edit | Delete Templates</value>
+    <comment>View | Create | Edit | Delete Templates</comment>
+  </data>
+  <data name="ViewEditSite" xml:space="preserve">
+    <value>View | Edit Site</value>
+    <comment>View | Edit Site</comment>
+  </data>
+  <data name="ViewEditTemplate" xml:space="preserve">
+    <value>View | Edit Templates</value>
+    <comment>View | Edit Templates</comment>
+  </data>
+  <data name="ViewPaymentFundOutAmountChecking" xml:space="preserve">
+    <value>View Withdraws Amount Checking</value>
+    <comment>View Withdraws Amount Checking</comment>
+  </data>
+  <data name="ViewSite" xml:space="preserve">
+    <value>View Sites</value>
+    <comment>View Sites</comment>
+  </data>
+  <data name="ViewSiteDomain" xml:space="preserve">
+    <value>View Site Domains</value>
+    <comment>View Site Domains</comment>
+  </data>
+  <data name="ViewSiteMessage" xml:space="preserve">
+    <value>View Site Messages</value>
+    <comment>View Site Messages</comment>
+  </data>
+  <data name="ViewSitePaymentAccountOption" xml:space="preserve">
+    <value>View Options</value>
+    <comment>View Options</comment>
+  </data>
+  <data name="ViewTag" xml:space="preserve">
+    <value>View Tags</value>
+    <comment>View Tags</comment>
+  </data>
+  <data name="ViewTemplate" xml:space="preserve">
+    <value>View Templates</value>
+    <comment>View Templates</comment>
+  </data>
+  <data name="ViewEditSettingTypes" xml:space="preserve">
+    <value>View | Edit Setting Types</value>
+    <comment>View | Edit Setting Types</comment>
+  </data>
+  <data name="ViewSettings" xml:space="preserve">
+    <value>View Settings</value>
+    <comment>View Settings</comment>
+  </data>
+  <data name="SiteProperties" xml:space="preserve">
+    <value>Properties</value>
+    <comment>Properties</comment>
+  </data>
+</root>

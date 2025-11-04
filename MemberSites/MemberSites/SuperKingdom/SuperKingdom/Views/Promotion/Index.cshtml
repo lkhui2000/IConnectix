@@ -1,0 +1,86 @@
+﻿@using LocalResourse = SuperKingdom.Views.Promotion.Resource.HeaderNavigationResource_cshtml;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_PromotionEvent;
+}
+<body class="bodyPromotion">
+    <div id="PromotionIndexPageOuter">
+        <div id="PromotionIndexPage">
+            <div class="row">
+                <div class="promoTitle">
+                    <img src="../../Image/PromotionPageImage/promotionTitle.png" alt="" />
+                </div>
+            </div>
+            <div class="row">
+                <div>
+                    @{Html.RenderAction("HeaderNavigation", "Promotion");}
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div>
+                    @{
+                        if (ViewBag.target == "CASINO")
+                        {
+                            Html.RenderAction("GDPromotion", "Promotion");
+                        }
+                        else if (ViewBag.target == "SP")
+                        {
+                            Html.RenderAction("SPPromotion", "Promotion");
+                        }
+                        else if (ViewBag.target == "ALL")
+                        {
+                            Html.RenderAction("SPPromotion", "Promotion");
+                            
+                            Html.RenderAction("GDPromotion", "Promotion");
+
+                            Html.RenderAction("SLOTPromotion", "Promotion");
+
+                            Html.RenderAction("OTHPromotion", "Promotion");
+
+                            Html.RenderAction("DWPromotion", "Promotion");
+
+                        }
+                        else if (ViewBag.target == "DW")
+                        {
+                            Html.RenderAction("DWPromotion", "Promotion");
+                        }
+                        else if (ViewBag.target == "OTH")
+                        {
+                            Html.RenderAction("OTHPromotion", "Promotion");
+                        }
+                        else if (ViewBag.target == "KENO")
+                        {
+                            Html.RenderAction("KENOPromotion", "Promotion");
+                        }
+                        else if (ViewBag.target == "SLOT")
+                        {
+                            Html.RenderAction("SLOTPromotion", "Promotion");
+                        }
+                        else
+                        {
+                            <script>
+                                window.location = "/";
+                            </script>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        <div id="PromoBgBottom">
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#target" + '@ViewBag.target').addClass("active");
+
+            $('[data-countdown]').each(function () {
+                var $this = $(this), finalDate = $(this).data('countdown');
+                $this.countdown(finalDate, function (event) {
+                    $this.html(event.strftime('%D &nbsp; %H &nbsp; %M'));
+                });
+            });
+        });
+
+    </script>
+</body>

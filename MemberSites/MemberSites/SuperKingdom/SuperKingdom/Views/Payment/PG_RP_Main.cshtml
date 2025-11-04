@@ -1,0 +1,63 @@
+﻿@using VendorCommonResource = SuperKingdom.Resources.VendorAccountNameSiteMappingResource;
+@using LocalResources = SuperKingdom.Models.Resources.PaymentViewModelResource;
+@using SuperKingdom.Classes;
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "RoyaltyPayout", menuID = (int)EnumValue.MenuID.PG_RP_Main }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgrpmain">
+            <a id="mainForm:j_id3" class="button" onclick="menuClick('@((int)EnumValue.MenuID.PG_RP_Main)')" name="mainForm:j_id3" href="javascript:void(0);">刷新列表</a>
+            @if (ViewBag.History != null)
+            {
+                if (ViewBag.History.Count > 0)
+                {
+                    <table id="tblHistory">
+                        <thead>
+                            <tr class="tr_title">
+                                <th>
+                                    <span class="table_title">账户</span>
+                                </th>
+                                <th>
+                                    <span class="table_title">(RMB)总金额</span>
+                                </th>
+                                @*<th>
+                                        <span class="table_title">进度</span>
+                                    </th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.History)
+                            {
+                                <tr class="tr_data">
+                                    <td>
+                                        @(String.IsNullOrEmpty(VendorCommonResource.ResourceManager.GetString(item.VendorName)) ? item.VendorName : VendorCommonResource.ResourceManager.GetString(item.VendorName))
+                                    </td>
+                                    <td>
+                                        ¥@item.WalletAmount
+                                    </td>
+                                    @*<td>-</td>*@
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <script>
+                        $('#tblHistory').bootstrapTable({
+                            pagination: false
+                        });
+                    </script>
+                }
+                else
+                {
+                    <div style="text-align:center;color:red;">没有记录</div>
+                }
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        </div>
+    </div>
+</div>

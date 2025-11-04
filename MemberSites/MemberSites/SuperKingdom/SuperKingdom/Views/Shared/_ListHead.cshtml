@@ -1,0 +1,9 @@
+﻿
+
+
+@foreach(var p in this.ViewData.ModelMetadata.Properties.Where(x=>x.ShowForDisplay).OrderBy(x=>x.Order)){
+
+    <th>
+        @(p.DisplayName ?? p.PropertyName)
+    </th>   
+}

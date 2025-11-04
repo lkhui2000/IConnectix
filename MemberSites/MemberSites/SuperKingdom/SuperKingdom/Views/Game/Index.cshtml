@@ -1,0 +1,12 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using LocalResource = SuperKingdom.Views.Game.Resources.GameResources_cshtml;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+}
+
+<div class="slotContainer container-fluid">
+    <div>
+        @{Html.RenderAction("GameShareTab", "Game");}
+    </div>
+</div>

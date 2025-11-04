@@ -1,0 +1,41 @@
+﻿//using IConnectix.GameCenter.Loggging;
+using IConnectix.CommonLibrary.Logging;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Web;
+
+using IConnectix.CommonLibrary.Extensions;
+
+namespace IConnectix.GameCenter.Extensions
+{
+    public static class LogExtensions
+    {
+        public static void LogIt(this Exception e, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            LogManager.Instance.Logger.LogError(e, message, source, refTableName, refID, skipFrames + 1);
+        }
+
+        public static void LogInfo(this string message, string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            LogManager.Instance.Logger.LogInfo(message, source, refTableName, refID, skipFrames + 1);
+        }
+
+        public static void TraceMe(this object o, string message, string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            LogManager.Instance.Logger.LogTrace(o, message, source, refTableName, refID, skipFrames + 1);
+        }
+
+        public static void WarnIt(this object o, string message, string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            LogManager.Instance.Logger.LogWarn(o, message, source, refTableName, refID, skipFrames + 1);
+        }
+
+        public static void WarnIt(this string message, string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            LogManager.Instance.Logger.LogWarn(null, message, source, refTableName, refID, skipFrames + 1);
+        }
+
+    }
+}

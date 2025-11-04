@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNet.Identity
+<div class="topContainer">
+    <div class="itemLogo">
+        <div class="itemLogo1">
+            <img src="~/Image/GeneralImage/brandLogo.png"/>
+        </div>
+        <div id="welcomeMsg" class="itemLogo2">您好,会员 @Html.Raw(User.Identity.GetUserName()) 欢迎回来！</div>
+    </div>
+    <div class="itemMenu">
+        <ul id="tabs">
+            <li><a href="/Payment/PaymentGateway?tab=Deposit" name="#tabDeposit">存款</a></li>
+            <li><a href="/Payment/PaymentGateway?tab=Withdrawal" name="#tabWithdrawal">提款</a></li>
+            <li><a href="/Payment/PaymentGateway?tab=Transfer" name="#tabTransfer">资金转账</a></li>
+            <li><a href="/Payment/PaymentGateway?tab=History" name="#tabHistory">交易记录</a></li>
+            <li><a href="/Payment/PaymentGateway?tab=Profile" name="#tabProfile">我的账户</a></li>
+            <li><a href="/Payment/PaymentGateway?tab=RoyaltyPayout" name="#tabRoyaltyPayout">主账户</a></li>
+        </ul>
+    </div>
+    @*<div class="topline clear"></div>*@
+</div>

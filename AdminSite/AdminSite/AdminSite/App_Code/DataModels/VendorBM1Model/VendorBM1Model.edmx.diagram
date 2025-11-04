@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="95e0b0bd96c24f92a14c02e52001d75d" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="VendorBM1Model.BM1APILog" Width="1.5" PointX="5.25" PointY="21.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Balance" Width="1.5" PointX="5.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1BetHistory_Lottery" Width="1.5" PointX="5.25" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1BetResult" Width="1.5" PointX="3" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Currency" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Error_List" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1GameProvider" Width="1.5" PointX="3" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1GameProviderDomainPrefix" Width="1.5" PointX="5.25" PointY="18.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1LogReturnException" Width="1.5" PointX="5.25" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Member" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1ProductLottery" Width="1.5" PointX="8.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Transfer" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1TransferType" Width="1.5" PointX="6" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="VendorBM1Model.FK_APILog_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Balance_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Balance_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_BetHistory_Lottery_BetResult" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_BetHistory_Lottery_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_BetHistory_Lottery_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_BetHistory_Lottery_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_LogReturnException_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Transfer_Error_List" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_GameProviderDomainPrefix_GameProvider" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Transfer_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorBM1Model.FK_Transfer_TransferType" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VendorBM1Model.BM1Account" Width="1.5" PointX="0.75" PointY="9.25" />
+        <AssociationConnector Association="VendorBM1Model.FK_GameProvider_Account" />
+        <AssociationConnector Association="VendorBM1Model.FK_Member_Account" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

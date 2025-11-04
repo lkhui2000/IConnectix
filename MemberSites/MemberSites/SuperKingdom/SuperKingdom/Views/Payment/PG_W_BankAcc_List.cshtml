@@ -1,0 +1,45 @@
+﻿@model IEnumerable<SuperKingdom.Models.PG_W_BankAcc_ListViewModel>
+
+<table id="tblHistory">
+    <thead>
+        <tr class="tr_title">
+            <th>
+                <span class="table_title">所属银行</span>
+            </th>
+            <th>
+                <span class="table_title">账户名</span>
+            </th>
+            <th>
+                <span class="table_title">账户号码</span>
+            </th>
+            <th>
+                <span class="table_title">开户行地址</span>
+            </th>
+            <th>
+                <span class="table_title">状态</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="tr_data">
+                <td>@item.BankName</td>
+                <td>@item.AccountName</td>
+                <td>@item.AccountNumber</td>
+                <td>@item.Address</td>
+                <td>
+                    @item.Status
+                </td>
+                @*<td>
+                        <a href="javascript:void(0)" style="color:blue" onclick="dounbinding(448940)">解绑</a>
+                    </td>*@
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+    $('#tblHistory').bootstrapTable({
+        pagination: false
+    });
+</script>

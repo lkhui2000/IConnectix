@@ -1,0 +1,125 @@
+﻿@model SuperKingdom.Models.PG_D_OnlineModel
+@using SuperKingdom.Classes;
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "Deposit", menuID = (int)EnumValue.MenuID.PG_D_Online }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <div id="pgdo">
+            <div id="balance">
+                <div id="balanceContent">
+                    <div class="balance-header">
+                        <div>
+                            <span>您的余额</span>
+                            <span id="bal-head"></span>
+                        </div>
+                        <div>
+                            <img onclick="reloadWalletList(); reloadMainWallet();" src="~/Image/PaymentPageImage/cashier-refresh.jpg" id="refreshbalance" name="refreshbalance">
+                        </div>
+                    </div>
+                    <br>
+                    <div class="balance-top">&nbsp;</div>
+                    <div class="balance-mid" id="WalletList">
+                    </div>
+                    <div class="balance-bottom"></div>
+                    <br>
+                    <div class="balance-top">&nbsp;</div>
+                    <div class="balance-mid">
+                        <div class="account"><strong>最小存款额</strong></div>
+                        <div class="account2"><strong>100</strong></div>
+                        <div id="bal-line"></div>
+                        <div class="account"><strong>最大存款额</strong></div>
+                        <div class="account2"><strong>50000</strong></div>
+                        <div id="bal-line"></div>
+                        <div class="fix"> </div>
+                    </div>
+                    <div class="balance-bottom"></div>
+                    <p>&nbsp;</p>
+                </div>
+                @*<div>
+                        <div class="button_line float_left">
+                            <input type="button" value="今日救援" id="helpbonusbtn1" class="submit_button">
+                            <input type="button" value="请稍等" id="pleasewaitbtn1" class="submit_button" style="display: none;">
+                        </div>
+                        <div class="button_line float_right">
+                            <input type="button" value="昨日救援" id="helpbonusbtn2" class="submit_button">
+                            <input type="button" value="请稍等.." id="pleasewaitbtn2" class="submit_button" style="display: none;">
+                        </div>
+                        <div class="button_line">
+                            <input type="button" value="首存优惠" id="depositbonusbtn2" class="submit_button">
+                            <input type="button" value="请稍等..." id="depositwaitbtn2" class="submit_button" style="display: none;">
+                        </div>
+                    </div>*@
+            </div>
+            <div class="rightContent">
+                <div id="divReturnMsg" style="display:none"></div>
+                @using (Html.BeginForm((string)ViewBag.ActionName, (string)ViewBag.ControllerName, FormMethod.Post, new { target = "_blank", id = "depositForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <table>
+                        <tr>
+                            <td></td>
+                            <td>@Html.ValidationMessageFor(model => model.BankCode, null, new { @class = "text-danger" })</td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align:top">@Html.LabelFor(model => model.BankCode):</td>
+                            <td>
+                                @foreach (var bank in (IEnumerable<SelectListItem>)ViewBag.Banks)
+                                {
+                                    <label id="lbl_@(bank.Value)">
+                                        @Html.RadioButtonFor(model => model.BankCode, bank.Value)
+                                        <img src="~/Image/PaymentPageImage/bank/@(bank.Value).gif" title="@bank.Text" style="vertical-align:middle;">
+                                    </label>
+                                }
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>@Html.LabelFor(model => model.Amount):</td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Amount)
+                                @Html.ValidationMessageFor(model => model.Amount, null, new { @class = "text-danger" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>
+                                <input type="hidden" value="Pay365" name="paymentProviderCode"/>
+                                <input id="depositBtn" class="submit_button" type="button" onclick="submit_online()" value="存款" name="depositBtn">
+                            </td>
+                        </tr>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(function () {
+        //allow the validation framework to re-prase the DOM
+        $.validator.unobtrusive.parse($('form'));
+        reloadWalletList();
+        reloadMainWallet();
+        $("#depositForm").submit(function () {
+            if ($(this).valid()) {
+                return true;
+            }
+            else {
+                return false;
+            }
+        });
+    });
+    function reloadWalletList() {
+        $("#WalletList").load('@Url.Action("PaymentWalletList", "Payment")');
+    }
+    function reloadMainWallet() {
+        $("#bal-head").load('@Url.Action("GetAvailableBalance", "Balance")');
+    }
+    function submit_online() {
+        $("#depositForm").submit();
+        $("#Amount").val("");
+        setTimeout("setTimeOutRemoveOverlay()", 3000);
+    }
+</script>

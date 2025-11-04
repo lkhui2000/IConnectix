@@ -1,0 +1,5 @@
+﻿CREATE SCHEMA [p365]
+    AUTHORIZATION [dbo];
+
+
+

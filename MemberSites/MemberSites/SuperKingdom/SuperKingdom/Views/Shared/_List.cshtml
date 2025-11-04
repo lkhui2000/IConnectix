@@ -1,0 +1,44 @@
+﻿@{
+    var metaData = this.ViewData.ModelMetadata;
+    var modelType = this.ViewData.ModelMetadata.ModelType;
+    var properties = this.ViewData.ModelMetadata.Properties;
+
+    
+    var enumerableType = typeof(IEnumerable<dynamic>);
+    var isIEnumerableGenericType = enumerableType.IsAssignableFrom(metaData.ModelType);
+
+    var itemType = metaData.ModelType.GetGenericArguments()[0];        
+    //metaData.Properties.First().DisplayName
+
+
+    
+}
+
+@{
+
+        <div>
+            <h4> @metaData.DisplayName </h4>
+            <hr />
+            <table class="table table-bordered">
+                
+                <thead>
+                    <tr>
+                        @Html.Partial("_ListHead", (object)this.Model[0])
+                    </tr>
+                </thead>
+                <tbody>
+                        @{
+                            foreach (var item in this.Model)
+                            {
+                                <tr>
+                                    @Html.Partial("_ListItem", (object)item)
+                                </tr>
+                            }
+                        }
+                </tbody>
+            </table>
+        </div>
+
+}
+
+

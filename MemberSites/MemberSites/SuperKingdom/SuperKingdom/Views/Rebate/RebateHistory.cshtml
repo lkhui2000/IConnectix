@@ -1,0 +1,76 @@
+﻿@model IEnumerable<IConnectix.GameCenter.Ranking.DataModel.Get_Rebate_Settle_DateRange_ByMemberID_Result>
+
+@using LocalResourse = SuperKingdom.Views.Rebate.Resources.RebateResource;
+@{
+    Layout = null;
+}
+
+@if (Model != null)
+{
+    if (Model.Count() > 0)
+    {
+        <table id="tableMemberRebateHistory">
+            <thead>
+                <tr>
+                    <th data-sortable="true" style="color:black">
+                        @*@Html.DisplayNameFor(model => model.AppliedDate)*@
+                        @LocalResourse.lbl_Title_RebateAppliedDate
+                    </th>
+                    <th style="color:black">
+                        @*@Html.DisplayNameFor(model => model.ExpiredDate)*@
+                        @LocalResourse.lbl_Title_RebateDateRange
+                    </th>
+                    <th style="color:black">
+                        @*@Html.DisplayNameFor(model => model.BonusGiven)*@
+                        @LocalResourse.lbl_Title_RebateAmount
+                    </th>
+                    <th>
+                        @*@Html.DisplayNameFor(model => model.Status)*@
+                        @*@LocalResourse.*@
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(x => item.RebateDateApplied)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.RebateAmount)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.RebateClaimID)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(x => item.RebateDateRange)
+                        </td>
+
+                        @*<td>
+                                @if (item.IsCancelable == true)
+                                {
+                                    <button class="btn btn-default btn-block" onclick="cancelBonus(@item.PlayerBonusID)">@LocalResourse.btn_cancelBonus</button>
+                                }
+                            </td>*@
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <script>
+            $('#tableMemberRebateHistory').bootstrapTable({
+                pagination: true,
+                pageSize: 10
+            });
+        </script>
+    }
+    else
+    {
+        <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+    }
+}
+else
+{
+    <div style="text-align:center;color:red;">@LocalResourse.lbl_RecordNotFound</div>
+}

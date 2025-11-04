@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9a1405dc62184426bc658465d15db89b" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="VendorASGModel.ASGAccount" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.APICall" Width="1.5" PointX="8.25" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.APIMethod" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.APIUrl" Width="1.5" PointX="3" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.CheckBalance" Width="1.5" PointX="10.5" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.Currency" Width="1.5" PointX="3.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.ASGErrorLog" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.Member" Width="1.5" PointX="6" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VendorASGModel.Transfer" Width="1.5" PointX="13.5" PointY="4.5" IsExpanded="true" />
+        <AssociationConnector Association="VendorASGModel.FK_APIUrl_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_Member_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_APICall_APIMethod" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_APICall_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_CheckBalance_APICall" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_Transfer_APICall" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_APIUrl_APIMethod" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_CheckBalance_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="VendorASGModel.FK_Transfer_Member" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VendorASGModel.BetHistory" Width="1.5" PointX="8.25" PointY="8.375" />
+        <EntityTypeShape EntityType="VendorASGModel.BetStatu" Width="1.5" PointX="6" PointY="10.25" />
+        <AssociationConnector Association="VendorASGModel.FK_BetHistory_Account" />
+        <AssociationConnector Association="VendorASGModel.FK_BetHistory_BetStatus" />
+        <AssociationConnector Association="VendorASGModel.FK_BetHistory_Member" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

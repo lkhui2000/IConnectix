@@ -1,0 +1,41 @@
+﻿@*@model IEnumerable<SuperKingdom.Models.GameViewModel>
+
+@{
+    ViewBag.Title = "Games";
+}
+
+<h2>Games</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.VendorAccountName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VendorAccountSiteName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.VendorAccountAccessURL)
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.VendorAccountName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.VendorAccountSiteName)
+        </td>
+        <td>
+            <a href="@item.VendorAccountAccessURL" target="_blank">@item.VendorAccountAccessURL</a>
+            
+            
+        </td>
+    </tr>
+}
+
+</table>*@

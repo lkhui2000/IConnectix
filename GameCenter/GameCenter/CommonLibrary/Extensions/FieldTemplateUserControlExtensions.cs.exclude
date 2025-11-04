@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.DynamicData;
+
+namespace IConnectix.CommonLibrary.Extensions
+{
+    
+    [Obsolete("This attribute is obsolete and been moved to IConnectix.CommonLibrary.DynamicData.FieldTemplateUserControlExtensions, kindly use the latest moved.")]
+    public static class FieldTemplateUserControlExtensions
+    {
+
+        [Obsolete("This attribute is obsolete and been moved to IConnectix.CommonLibrary.DynamicData.FieldTemplateUserControlExtensions.GetUIHintParameters, kindly use the latest moved.")]
+        public static IDictionary<string, object> GetUIHintParameters(this FieldTemplateUserControl uc)
+        {
+            var hint = uc.Column.Attributes.OfType<UIHintAttribute>().FirstOrDefault();
+            if (hint != null)
+                return hint.ControlParameters;
+            return null;
+        }
+
+
+        [Obsolete("This attribute is obsolete and been moved to IConnectix.CommonLibrary.DynamicData.FieldTemplateUserControlExtensions.GetUIHintParameter, kindly use the latest moved.")]
+        public static T GetUIHintParameter<T>(this FieldTemplateUserControl uc, string key)
+        {
+            var dic = uc.GetUIHintParameters();
+            if (dic == null || !dic.ContainsKey(key))
+                return default(T);
+            return (T)dic[key];
+        }
+
+
+        [Obsolete("This attribute is obsolete and been moved to IConnectix.CommonLibrary.DynamicData.FieldTemplateUserControlExtensions.GetColumnAttribute, kindly use the latest moved.")]
+        public static T GetColumnAttribute<T>(this FieldTemplateUserControl uc)
+        {
+            return uc.Column.Attributes.OfType<T>().FirstOrDefault();
+        }
+
+    }
+}

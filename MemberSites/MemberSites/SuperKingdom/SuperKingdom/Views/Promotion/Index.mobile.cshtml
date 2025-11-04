@@ -1,0 +1,32 @@
+﻿@using LocalResourse = SuperKingdom.Views.Promotion.Resource.HeaderNavigationResource_cshtml;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_PromotionEvent;
+}
+<div id="PromotionMobileIndex">
+    <div id="PromotionIndexPageOuter">
+        <div class="pageSubTitle">
+            <div>
+                <img src="../../Image/GeneralImage/brandLogo.png" alt=""/>
+            </div>
+            <div>精选促销</div>
+        </div>
+        <div id="PromotionIndexPage">
+            <div class="row">
+                <div>
+                    @{
+                        Html.RenderAction("SPPromotion", "Promotion");
+
+                        Html.RenderAction("GDPromotion", "Promotion");
+
+                        Html.RenderAction("SLOTPromotion", "Promotion");
+
+                        Html.RenderAction("OTHPromotion", "Promotion");
+
+                        Html.RenderAction("DWPromotion", "Promotion");
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

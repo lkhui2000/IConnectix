@@ -1,0 +1,148 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    Layout = null;
+}
+
+<div class="mGHeader">
+    <img src="../../Image/MViewPageImage/mview_BrandLogo.png" alt=""/>
+</div>
+<div id="MGameContainer">
+    @if (Request.IsAuthenticated)
+    {
+        <div>
+            <a href="@ViewData["gameIBC"]" target="_blank">
+                <span>
+                    <i class="mIcon mSport"></i>
+                    <span>SB体育</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a href="@ViewData["gameW88LiveDealer"]" target="_blank">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>W88真人娱乐场</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a href="@ViewData["gameAGLiveDealer"]" target="_blank">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>AG真人娱乐场</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a href="@ViewData["gamePTRNG"]" target="_blank">
+                <span>
+                    <i class="mIcon mSlot2"></i>
+                    <span>PT老虎机</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a href="@ViewData["gameAGCasino"]" target="_blank">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>AG真人娱乐场</span>
+                    <span>(手机版)</span>
+                </span>
+            </a>
+        </div>
+    }
+    else
+    {
+        <div>
+            <a onclick="popupRequireLogin()">
+                <span>
+                    <i class="mIcon mSport"></i>
+                    <span>SB体育</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a onclick="popupRequireLogin()">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>W88真人娱乐场</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a onclick="popupRequireLogin()">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>AG真人娱乐场</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a onclick="popupRequireLogin()">
+                <span>
+                    <i class="mIcon mSlot2"></i>
+                    <span>PT老虎机</span>
+                    <span>(下载版)</span>
+                </span>
+            </a>
+        </div>
+        <div>
+            <a onclick="popupRequireLogin()">
+                <span>
+                    <i class="mIcon mCasino"></i>
+                    <span>AG真人娱乐场</span>
+                    <span>(手机版)</span>
+                </span>
+            </a>
+        </div>
+    }
+    <div>
+        <a href="/Game/AG">
+            <span>
+                <i class="mIcon mSlot"></i>
+                <span>AG老虎机</span>
+                <span>(手机版)</span>
+            </span>
+        </a>
+    </div>
+    <div>
+        <a href="/Game/BS">
+            <span>
+                <i class="mIcon mSlot"></i>
+                <span>W88老虎机</span>
+                <span>(手机版)</span>
+            </span>
+        </a>
+    </div>
+    <div>
+        <a href="/Ranking/RankingGuide">
+            <span>
+                <i class="mIcon mRanking"></i>
+                <span>升官手册</span>
+            </span>
+        </a>
+    </div>
+    <div>
+        <a href="/Promotion">
+            <span>
+                <i class="mIcon mPromotion"></i>
+                <span>优惠</span>
+            </span>
+        </a>
+    </div>
+    <div>
+        <a href="@ViewData["liveChatUrl"]" target="_blank">
+            <span>
+                <i class="mIcon mLiveChat"></i>
+                <span>在线客服</span>
+            </span>
+        </a>
+    </div>
+</div>

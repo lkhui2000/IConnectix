@@ -1,0 +1,109 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Anonymous.master.cs" Inherits="Anonymous" %>
+
+<%@ Register Src="~/UserControls/SideMenu.ascx" TagPrefix="uc1" TagName="SideMenu" %>
+<%@ Register Src="~/UserControls/LanguageSelector.ascx" TagPrefix="uc1" TagName="LanguageSelector" %>
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <link href="~/Styles/FontAwesome/css/font-awesome.css" rel="stylesheet" runat="server" />
+    <link href="~/Styles/Bootstrap/css/bootstrap.css" rel="stylesheet" runat="server" />
+    <!--
+    <link href="~/Content/Bootstrap/customs/custom-theme.less" rel="stylesheet" runat="server"/>
+    -->
+    <link href="~/Styles/Site/Site.css" rel="stylesheet" runat="server" />
+
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="anonymous">
+    <form runat="server">
+        <asp:ScriptManager runat="server" EnablePartialRendering="true">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see http://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="respond" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+        <%: Scripts.Render("~/bundles/bootstrap") %>
+        <%: Scripts.Render("~/bundles/jquery.cookie") %>
+        <%: Scripts.Render("~/bundles/jquery.blockui") %>
+        <%: Scripts.Render("~/bundles/jquery.colorbox") %>
+
+        <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+        </asp:ContentPlaceHolder>
+
+        <div class=" site-header dd-header navbar navbar-inverse navbar-fixed-top">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".site-sideMenu">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" runat="server" href="~/" id="lnkHome">Game Center Admin
+                        <asp:Literal ID="litHeaderName" runat="server"></asp:Literal>
+                    </a>
+                </div>
+
+                <div class="navbar-collapse collapse">
+                    <!--
+                    <ul class="nav navbar-nav">
+                        <li><a runat="server" href="~/">Home</a></li>
+                        <li><a runat="server" href="~/About.aspx">About</a></li>
+                        <li><a runat="server" href="~/Contact.aspx">Contact</a></li>
+                    </ul>
+                        -->
+
+                    <ul class="nav navbar-nav navbar-right">
+                        <uc1:LanguageSelector runat="server" ID="LanguageSelector" />
+                        <li><a runat="server" href="~/Account/Login.aspx" id="lnkLogin">
+                            <span class="fa fa-sign-in"></span> Sign In
+                        </a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="site-content dd-content">
+            <div class="container-fluid ">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <hr />
+            <footer class="site-footer">
+                <div class="container-fluid">
+                    <asp:Label ID="lblTest" runat="server" Text=""></asp:Label>
+                    <p class=" text-right">&copy; <%: DateTime.Now.Year %> - Game Center Admin </p>
+                </div>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>

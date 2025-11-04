@@ -1,0 +1,2564 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="VendorW88Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MerchID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MerchPwd" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Active" Type="bit" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="WalletDomain" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+          <Property Name="RegisterURL" Type="nvarchar(max)" />
+          <Property Name="RegisterInput" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="APILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Method" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MsgSent" Type="nvarchar(max)" />
+          <Property Name="MsgReceived" Type="nvarchar(max)" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="ErrorID" Type="bigint" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Balance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="BetHistoryLiveCasino">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="PlayerHand" Type="nvarchar" MaxLength="100" />
+          <Property Name="Platform" Type="nvarchar" MaxLength="100" />
+          <Property Name="GameCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="GameID" Type="nvarchar" MaxLength="20" />
+          <Property Name="LuckyNum" Type="nvarchar" MaxLength="20" />
+          <Property Name="GameResult" Type="nvarchar" MaxLength="200" />
+          <Property Name="WalletBalance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="WinLoseAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BetAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="100" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="IsDeleted" Type="int" Nullable="false" />
+          <Property Name="TableID" Type="nvarchar" MaxLength="20" />
+          <Property Name="BetID" Type="nvarchar" MaxLength="20" />
+          <Property Name="BundleID" Type="nvarchar" MaxLength="20" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="VersionKey" Type="bigint" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="BetHistorySlots">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WalletBalance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="WinLoseAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BetAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GameType" Type="nvarchar" MaxLength="100" />
+          <Property Name="TransactionDate" Type="datetime" />
+          <Property Name="TransactionID" Type="nvarchar" MaxLength="100" />
+          <Property Name="GameName" Type="nvarchar" MaxLength="200" />
+          <Property Name="Platform" Type="nvarchar" MaxLength="100" />
+          <Property Name="ReturnAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ChangesAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="EndBalanceAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="JackpotCon" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="JackpotWin" Type="decimal" Precision="18" Scale="4" />
+          <Property Name="TrxID" Type="nvarchar(max)" />
+          <Property Name="AccountID" Type="bigint" />
+          <Property Name="GameProviderID" Type="bigint" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsDeleted" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="VersionKey" Type="bigint" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="BetHistorySportsBook">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RowID" Type="int" />
+          <Property Name="AgentID" Type="int" />
+          <Property Name="CustomerID" Type="int" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" />
+          <Property Name="BetID" Type="int" />
+          <Property Name="BetTypeID" Type="bigint" />
+          <Property Name="LineID" Type="int" />
+          <Property Name="LineTypeID" Type="bigint" />
+          <Property Name="RowTypeID" Type="int" />
+          <Property Name="SportTypeID" Type="bigint" />
+          <Property Name="LeagueID" Type="bigint" />
+          <Property Name="BetDate" Type="datetime" />
+          <Property Name="SettledTime" Type="datetime" />
+          <Property Name="HomeTeam" Type="nvarchar" MaxLength="255" />
+          <Property Name="AwayTeam" Type="nvarchar" MaxLength="255" />
+          <Property Name="YourBet" Type="nvarchar" MaxLength="255" />
+          <Property Name="Stake" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Odds" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ProfitLoss" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Points" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Bonus" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Score" Type="nvarchar" MaxLength="10" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsForEvent" Type="nvarchar" MaxLength="50" />
+          <Property Name="EventTypeID" Type="bigint" />
+          <Property Name="MasterEventID" Type="int" />
+          <Property Name="QAEventName" Type="nvarchar" MaxLength="255" />
+          <Property Name="EventDate" Type="datetime" />
+          <Property Name="OrderID" Type="int" />
+          <Property Name="TeamMappingID" Type="bigint" />
+          <Property Name="LiveScore1" Type="int" />
+          <Property Name="LiveScore2" Type="int" />
+          <Property Name="CommonStatusID" Type="int" />
+          <Property Name="WebProviderID" Type="bigint" />
+          <Property Name="DomainID" Type="nvarchar" MaxLength="50" />
+          <Property Name="StateID" Type="int" />
+          <Property Name="BetStateID" Type="int" />
+          <Property Name="RelatedToID" Type="int" />
+          <Property Name="IsChildRecord" Type="bit" />
+          <Property Name="ParentID" Type="bigint" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="LocalVersionKey" Type="timestamp" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="BetsDomain">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Domain" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsUsed" Type="int" Nullable="false" />
+          <Property Name="LogsPath" Type="nvarchar" MaxLength="200" />
+          <Property Name="Password" Type="nvarchar" MaxLength="20" />
+          <Property Name="RegisterInput" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="BetType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="16" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomGameList">
+          <Key>
+            <PropertyRef Name="GameListID" />
+            <PropertyRef Name="CustomGameTypeID" />
+          </Key>
+          <Property Name="GameListID" Type="bigint" Nullable="false" />
+          <Property Name="CustomGameTypeID" Type="bigint" Nullable="false" />
+          <Property Name="Sequence" Type="int" />
+        </EntityType>
+        <EntityType Name="CustomGameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Code" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Error">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="GameList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="200" />
+          <Property Name="Name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="MapName" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Names" Type="nvarchar(max)" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="GID" Type="nvarchar" MaxLength="200" />
+          <Property Name="TypeCode" Type="nvarchar" MaxLength="200" />
+          <Property Name="IsDeleted" Type="bit" />
+          <Property Name="IsEnabled" Type="bit" />
+          <Property Name="GameTypeID" Type="bigint" Nullable="false" />
+          <Property Name="GameProviderID" Type="bigint" Nullable="false" />
+          <Property Name="JackpotGroupID" Type="bigint" />
+          <Property Name="IsMobileGame" Type="bit" />
+          <Property Name="IOSCode" Type="nvarchar" MaxLength="200" />
+          <Property Name="AndriodCode" Type="nvarchar" MaxLength="200" />
+          <Property Name="WinPhoneCode" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="GameProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" />
+          <Property Name="WebDomain" Type="nvarchar(max)" />
+          <Property Name="MobileDomain" Type="nvarchar(max)" />
+          <Property Name="MiniDomain" Type="nvarchar(max)" />
+          <Property Name="WebFunDomain" Type="nvarchar(max)" />
+          <Property Name="MobileFunDomain" Type="nvarchar(max)" />
+          <Property Name="AccountID" Type="bigint" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="JackpotURL" Type="nvarchar(max)" />
+          <Property Name="IsEnabled" Type="bit" />
+          <Property Name="IsMobileEnabled" Type="bit" />
+          <Property Name="StartDate" Type="datetime" />
+          <Property Name="EndDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="GameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Jackpot">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" />
+          <Property Name="Contribution" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TimeStamp" Type="nvarchar(max)" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="RMBAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="MYRAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="THBAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="USDAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="INRAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="JPYAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="IDRAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="VNDAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="KRWAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="UUSAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="AUDAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="GPIAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="HKDAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="EURAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="JackpotGroupID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="JackpotGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+          <Property Name="MapCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="SBID" Type="nvarchar" MaxLength="10" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="League">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="LineType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="RefMemID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FullName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gender" Type="int" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="DateOfBirth" Type="datetime" />
+          <Property Name="SiteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsTester" Type="int" Nullable="false" />
+          <Property Name="IsLocked" Type="int" Nullable="false" />
+          <Property Name="LastLoginIP" Type="nvarchar" MaxLength="16" />
+          <Property Name="AuthenticationToken" Type="nvarchar" MaxLength="50" />
+          <Property Name="AuthenticationDate" Type="datetime" />
+          <Property Name="AccountID" Type="bigint" Nullable="false" />
+          <Property Name="CountryID" Type="bigint" Nullable="false" />
+          <Property Name="CurrencyID" Type="bigint" Nullable="false" />
+          <Property Name="LanguageID" Type="bigint" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="OddsStyleID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="OddsStyle">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="SiteMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SportType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TeamMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RefID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="BeforeAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AfterAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ExchangeRate" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TrxID" Type="bigint" />
+          <Property Name="MemberID" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ErrorID" Type="bigint" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="WebProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="fk_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Api_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Api_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="APILog" Type="Self.APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Bal_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Bal_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Balance" Type="Self.Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_CGameType">
+          <End Role="CustomGameType" Type="Self.CustomGameType" Multiplicity="1" />
+          <End Role="CustomGameList" Type="Self.CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomGameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="CustomGameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_CGL_GameList">
+          <End Role="GameList" Type="Self.GameList" Multiplicity="1" />
+          <End Role="CustomGameList" Type="Self.CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="GameListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Country">
+          <End Role="Country" Type="Self.Country" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_GameProvider">
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="1" />
+          <End Role="GameList" Type="Self.GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_GameType">
+          <End Role="GameType" Type="Self.GameType" Multiplicity="1" />
+          <End Role="GameList" Type="Self.GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_JackpotGroup">
+          <End Role="JackpotGroup" Type="Self.JackpotGroup" Multiplicity="0..1" />
+          <End Role="GameList" Type="Self.GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JackpotGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="JackpotGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GP_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="1" />
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameProvider">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_J_JackpotGroup">
+          <End Role="JackpotGroup" Type="Self.JackpotGroup" Multiplicity="1" />
+          <End Role="Jackpot" Type="Self.Jackpot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JackpotGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Jackpot">
+              <PropertyRef Name="JackpotGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Language">
+          <End Role="Language" Type="Self.Language" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_LC_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="1" />
+          <End Role="BetHistoryLiveCasino" Type="Self.BetHistoryLiveCasino" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistoryLiveCasino">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_LC_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistoryLiveCasino" Type="Self.BetHistoryLiveCasino" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistoryLiveCasino">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_OddsStyle">
+          <End Role="OddsStyle" Type="Self.OddsStyle" Multiplicity="1" />
+          <End Role="Member" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OddsStyle">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="OddsStyleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_S_Account">
+          <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+          <End Role="BetHistorySlots" Type="Self.BetHistorySlots" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlots">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_S_GameProvider">
+          <End Role="GameProvider" Type="Self.GameProvider" Multiplicity="0..1" />
+          <End Role="BetHistorySlots" Type="Self.BetHistorySlots" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlots">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_S_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistorySlots" Type="Self.BetHistorySlots" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlots">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_BetType">
+          <End Role="BetType" Type="Self.BetType" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="BetTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_EventType">
+          <End Role="EventType" Type="Self.EventType" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="EventTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_League">
+          <End Role="League" Type="Self.League" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="League">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="LeagueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_LineType">
+          <End Role="LineType" Type="Self.LineType" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LineType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="LineTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_ParentBet">
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook1" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetHistorySportsBook">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook1">
+              <PropertyRef Name="ParentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_SportType">
+          <End Role="SportType" Type="Self.SportType" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SportType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="SportTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_TeamMapping">
+          <End Role="TeamMapping" Type="Self.TeamMapping" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TeamMapping">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="TeamMappingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_WebProvider">
+          <End Role="WebProvider" Type="Self.WebProvider" Multiplicity="0..1" />
+          <End Role="BetHistorySportsBook" Type="Self.BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WebProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="WebProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Tr_Error">
+          <End Role="Error" Type="Self.Error" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Tr_Member">
+          <End Role="Member" Type="Self.Member" Multiplicity="1" />
+          <End Role="Transfer" Type="Self.Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="VendorW88ModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="API" EntityType="Self.API" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="APILog" EntityType="Self.APILog" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Balance" EntityType="Self.Balance" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="BetHistoryLiveCasino" EntityType="Self.BetHistoryLiveCasino" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="BetHistorySlots" EntityType="Self.BetHistorySlots" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="BetHistorySportsBook" EntityType="Self.BetHistorySportsBook" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="BetsDomain" EntityType="Self.BetsDomain" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="BetType" EntityType="Self.BetType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Country" EntityType="Self.Country" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="CustomGameList" EntityType="Self.CustomGameList" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="CustomGameType" EntityType="Self.CustomGameType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Error" EntityType="Self.Error" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="EventType" EntityType="Self.EventType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="GameList" EntityType="Self.GameList" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="GameProvider" EntityType="Self.GameProvider" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="GameType" EntityType="Self.GameType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Jackpot" EntityType="Self.Jackpot" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="JackpotGroup" EntityType="Self.JackpotGroup" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Language" EntityType="Self.Language" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="League" EntityType="Self.League" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="LineType" EntityType="Self.LineType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Member" EntityType="Self.Member" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="OddsStyle" EntityType="Self.OddsStyle" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="SiteMapping" EntityType="Self.SiteMapping" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="SportType" EntityType="Self.SportType" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="TeamMapping" EntityType="Self.TeamMapping" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="Transfer" EntityType="Self.Transfer" Schema="gp" store:Type="Tables" />
+          <EntitySet Name="WebProvider" EntityType="Self.WebProvider" Schema="gp" store:Type="Tables" />
+          <AssociationSet Name="fk_Account" Association="Self.fk_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Api_Error" Association="Self.fk_Api_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Api_Member" Association="Self.fk_Api_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="APILog" EntitySet="APILog" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Bal_Error" Association="Self.fk_Bal_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Bal_Member" Association="Self.fk_Bal_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Balance" EntitySet="Balance" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_CGameType" Association="Self.fk_CGL_CGameType">
+            <End Role="CustomGameType" EntitySet="CustomGameType" />
+            <End Role="CustomGameList" EntitySet="CustomGameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_CGL_GameList" Association="Self.fk_CGL_GameList">
+            <End Role="GameList" EntitySet="GameList" />
+            <End Role="CustomGameList" EntitySet="CustomGameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Country" Association="Self.fk_Country">
+            <End Role="Country" EntitySet="Country" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="Self.fk_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Error" Association="Self.fk_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_GameProvider" Association="Self.fk_GL_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProvider" />
+            <End Role="GameList" EntitySet="GameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_GameType" Association="Self.fk_GL_GameType">
+            <End Role="GameType" EntitySet="GameType" />
+            <End Role="GameList" EntitySet="GameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_JackpotGroup" Association="Self.fk_GL_JackpotGroup">
+            <End Role="JackpotGroup" EntitySet="JackpotGroup" />
+            <End Role="GameList" EntitySet="GameList" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GP_Account" Association="Self.fk_GP_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="GameProvider" EntitySet="GameProvider" />
+          </AssociationSet>
+          <AssociationSet Name="fk_J_JackpotGroup" Association="Self.fk_J_JackpotGroup">
+            <End Role="JackpotGroup" EntitySet="JackpotGroup" />
+            <End Role="Jackpot" EntitySet="Jackpot" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Language" Association="Self.fk_Language">
+            <End Role="Language" EntitySet="Language" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_LC_Currency" Association="Self.fk_LC_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="BetHistoryLiveCasino" EntitySet="BetHistoryLiveCasino" />
+          </AssociationSet>
+          <AssociationSet Name="fk_LC_Member" Association="Self.fk_LC_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistoryLiveCasino" EntitySet="BetHistoryLiveCasino" />
+          </AssociationSet>
+          <AssociationSet Name="fk_OddsStyle" Association="Self.fk_OddsStyle">
+            <End Role="OddsStyle" EntitySet="OddsStyle" />
+            <End Role="Member" EntitySet="Member" />
+          </AssociationSet>
+          <AssociationSet Name="fk_S_Account" Association="Self.fk_S_Account">
+            <End Role="Account" EntitySet="Account" />
+            <End Role="BetHistorySlots" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <AssociationSet Name="fk_S_GameProvider" Association="Self.fk_S_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProvider" />
+            <End Role="BetHistorySlots" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <AssociationSet Name="fk_S_Member" Association="Self.fk_S_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistorySlots" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_BetType" Association="Self.fk_SB_BetType">
+            <End Role="BetType" EntitySet="BetType" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_EventType" Association="Self.fk_SB_EventType">
+            <End Role="EventType" EntitySet="EventType" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_League" Association="Self.fk_SB_League">
+            <End Role="League" EntitySet="League" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_LineType" Association="Self.fk_SB_LineType">
+            <End Role="LineType" EntitySet="LineType" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_Member" Association="Self.fk_SB_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_ParentBet" Association="Self.fk_SB_ParentBet">
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+            <End Role="BetHistorySportsBook1" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_SportType" Association="Self.fk_SB_SportType">
+            <End Role="SportType" EntitySet="SportType" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_TeamMapping" Association="Self.fk_SB_TeamMapping">
+            <End Role="TeamMapping" EntitySet="TeamMapping" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_WebProvider" Association="Self.fk_SB_WebProvider">
+            <End Role="WebProvider" EntitySet="WebProvider" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBook" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Tr_Error" Association="Self.fk_Tr_Error">
+            <End Role="Error" EntitySet="Error" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Tr_Member" Association="Self.fk_Tr_Member">
+            <End Role="Member" EntitySet="Member" />
+            <End Role="Transfer" EntitySet="Transfer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="VendorW88Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Balance">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_Bal_Member" FromRole="Balance" ToRole="Member" />
+          <NavigationProperty Name="Error" Relationship="VendorW88Model.fk_Bal_Error" FromRole="Balance" ToRole="Error" />
+        </EntityType>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_Country" FromRole="Country" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="W88Currency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="16" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistoryLiveCasinoes" Relationship="VendorW88Model.fk_LC_Currency" FromRole="W88Currency" ToRole="BetHistoryLiveCasino" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_Currency" FromRole="W88Currency" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="GameProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WebDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MobileDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MiniDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="WebFunDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MobileFunDomain" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountID" Type="Int64" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="JackpotURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySlots" Relationship="VendorW88Model.fk_S_GameProvider" FromRole="GameProvider" ToRole="BetHistorySlot" />
+          <NavigationProperty Name="Account" Relationship="VendorW88Model.fk_GP_Account" FromRole="GameProvider" ToRole="Account" />
+          <Property Name="IsEnabled" Type="Boolean" />
+          <Property Name="IsMobileEnabled" Type="Boolean" />
+          <NavigationProperty Name="GameLists" Relationship="VendorW88Model.fk_GL_GameProvider" FromRole="GameProvider" ToRole="GameList" />
+          <Property Name="StartDate" Type="DateTime" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Language">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MapCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SBID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_Language" FromRole="Language" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="OddsStyle">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_OddsStyle" FromRole="OddsStyle" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="W88SiteMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Transfer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RefID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="BeforeAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AfterAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ExchangeRate" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TrxID" Type="Int64" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_Tr_Member" FromRole="Transfer" ToRole="Member" />
+          <NavigationProperty Name="Error" Relationship="VendorW88Model.fk_Tr_Error" FromRole="Transfer" ToRole="Error" />
+        </EntityType>
+        <EntityContainer Name="VendorW88DataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Balances" EntityType="Self.Balance" />
+          <EntitySet Name="Countries" EntityType="Self.Country" />
+          <EntitySet Name="W88Currency" EntityType="VendorW88Model.W88Currency" />
+          <EntitySet Name="GameProviders" EntityType="Self.GameProvider" />
+          <EntitySet Name="Languages" EntityType="Self.Language" />
+          <EntitySet Name="OddsStyles" EntityType="Self.OddsStyle" />
+          <EntitySet Name="W88SiteMapping" EntityType="VendorW88Model.W88SiteMapping" />
+          <EntitySet Name="Transfers" EntityType="Self.Transfer" />
+          <EntitySet Name="BetHistoryLiveCasinoes" EntityType="VendorW88Model.BetHistoryLiveCasino" />
+          <EntitySet Name="BetsDomains" EntityType="VendorW88Model.BetsDomain" />
+          <AssociationSet Name="fk_LC_Currency" Association="VendorW88Model.fk_LC_Currency">
+            <End Role="W88Currency" EntitySet="W88Currency" />
+            <End Role="BetHistoryLiveCasino" EntitySet="BetHistoryLiveCasinoes" />
+          </AssociationSet>
+          <EntitySet Name="APILogs" EntityType="VendorW88Model.APILog" />
+          <EntitySet Name="Members" EntityType="VendorW88Model.Member" />
+          <AssociationSet Name="fk_Api_Member" Association="VendorW88Model.fk_Api_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="APILog" EntitySet="APILogs" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Bal_Member" Association="VendorW88Model.fk_Bal_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="Balance" EntitySet="Balances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_LC_Member" Association="VendorW88Model.fk_LC_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="BetHistoryLiveCasino" EntitySet="BetHistoryLiveCasinoes" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Country" Association="VendorW88Model.fk_Country">
+            <End Role="Country" EntitySet="Countries" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Currency" Association="VendorW88Model.fk_Currency">
+            <End Role="W88Currency" EntitySet="W88Currency" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Language" Association="VendorW88Model.fk_Language">
+            <End Role="Language" EntitySet="Languages" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_OddsStyle" Association="VendorW88Model.fk_OddsStyle">
+            <End Role="OddsStyle" EntitySet="OddsStyles" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Tr_Member" Association="VendorW88Model.fk_Tr_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          <EntitySet Name="Jackpots" EntityType="VendorW88Model.Jackpot" />
+          <EntitySet Name="JackpotGroups" EntityType="VendorW88Model.JackpotGroup" />
+          <AssociationSet Name="fk_J_JackpotGroup" Association="VendorW88Model.fk_J_JackpotGroup">
+            <End Role="JackpotGroup" EntitySet="JackpotGroups" />
+            <End Role="Jackpot" EntitySet="Jackpots" />
+          </AssociationSet>
+          <EntitySet Name="GameTypes" EntityType="VendorW88Model.GameType" />
+          <EntitySet Name="BetHistorySlots" EntityType="VendorW88Model.BetHistorySlot" />
+          <AssociationSet Name="fk_S_GameProvider" Association="VendorW88Model.fk_S_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProviders" />
+            <End Role="BetHistorySlot" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <AssociationSet Name="fk_S_Member" Association="VendorW88Model.fk_S_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="BetHistorySlot" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <EntitySet Name="CustomGameLists" EntityType="VendorW88Model.CustomGameList" />
+          <EntitySet Name="CustomGameTypes" EntityType="VendorW88Model.CustomGameType" />
+          <AssociationSet Name="fk_CGL_CGameType" Association="VendorW88Model.fk_CGL_CGameType">
+            <End Role="CustomGameType" EntitySet="CustomGameTypes" />
+            <End Role="CustomGameList" EntitySet="CustomGameLists" />
+          </AssociationSet>
+          <EntitySet Name="Accounts" EntityType="VendorW88Model.Account" />
+          <AssociationSet Name="fk_Account" Association="VendorW88Model.fk_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GP_Account" Association="VendorW88Model.fk_GP_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="GameProvider" EntitySet="GameProviders" />
+          </AssociationSet>
+          <AssociationSet Name="fk_S_Account" Association="VendorW88Model.fk_S_Account">
+            <End Role="Account" EntitySet="Accounts" />
+            <End Role="BetHistorySlot" EntitySet="BetHistorySlots" />
+          </AssociationSet>
+          <EntitySet Name="BetTypes" EntityType="VendorW88Model.BetType" />
+          <EntitySet Name="EventTypes" EntityType="VendorW88Model.EventType" />
+          <EntitySet Name="Leagues" EntityType="VendorW88Model.League" />
+          <EntitySet Name="LineTypes" EntityType="VendorW88Model.LineType" />
+          <EntitySet Name="SportTypes" EntityType="VendorW88Model.SportType" />
+          <EntitySet Name="TeamMappings" EntityType="VendorW88Model.TeamMapping" />
+          <EntitySet Name="WebProviders" EntityType="VendorW88Model.WebProvider" />
+          <EntitySet Name="BetHistorySportsBooks" EntityType="VendorW88Model.BetHistorySportsBook" />
+          <AssociationSet Name="fk_SB_BetType" Association="VendorW88Model.fk_SB_BetType">
+            <End Role="BetType" EntitySet="BetTypes" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_EventType" Association="VendorW88Model.fk_SB_EventType">
+            <End Role="EventType" EntitySet="EventTypes" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_League" Association="VendorW88Model.fk_SB_League">
+            <End Role="League" EntitySet="Leagues" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_LineType" Association="VendorW88Model.fk_SB_LineType">
+            <End Role="LineType" EntitySet="LineTypes" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_Member" Association="VendorW88Model.fk_SB_Member">
+            <End Role="Member" EntitySet="Members" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_ParentBet" Association="VendorW88Model.fk_SB_ParentBet">
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+            <End Role="BetHistorySportsBook1" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_SportType" Association="VendorW88Model.fk_SB_SportType">
+            <End Role="SportType" EntitySet="SportTypes" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_TeamMapping" Association="VendorW88Model.fk_SB_TeamMapping">
+            <End Role="TeamMapping" EntitySet="TeamMappings" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SB_WebProvider" Association="VendorW88Model.fk_SB_WebProvider">
+            <End Role="WebProvider" EntitySet="WebProviders" />
+            <End Role="BetHistorySportsBook" EntitySet="BetHistorySportsBooks" />
+          </AssociationSet>
+          <EntitySet Name="APIs" EntityType="VendorW88Model.API" />
+          <EntitySet Name="GameLists" EntityType="VendorW88Model.GameList" />
+          <AssociationSet Name="fk_CGL_GameList" Association="VendorW88Model.fk_CGL_GameList">
+            <End Role="GameList" EntitySet="GameLists" />
+            <End Role="CustomGameList" EntitySet="CustomGameLists" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_GameProvider" Association="VendorW88Model.fk_GL_GameProvider">
+            <End Role="GameProvider" EntitySet="GameProviders" />
+            <End Role="GameList" EntitySet="GameLists" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_GameType" Association="VendorW88Model.fk_GL_GameType">
+            <End Role="GameType" EntitySet="GameTypes" />
+            <End Role="GameList" EntitySet="GameLists" />
+          </AssociationSet>
+          <AssociationSet Name="fk_GL_JackpotGroup" Association="VendorW88Model.fk_GL_JackpotGroup">
+            <End Role="JackpotGroup" EntitySet="JackpotGroups" />
+            <End Role="GameList" EntitySet="GameLists" />
+          </AssociationSet>
+          <EntitySet Name="Errors" EntityType="VendorW88Model.Error" />
+          <AssociationSet Name="fk_Api_Error" Association="VendorW88Model.fk_Api_Error">
+            <End Role="Error" EntitySet="Errors" />
+            <End Role="APILog" EntitySet="APILogs" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Bal_Error" Association="VendorW88Model.fk_Bal_Error">
+            <End Role="Error" EntitySet="Errors" />
+            <End Role="Balance" EntitySet="Balances" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Error" Association="VendorW88Model.fk_Error">
+            <End Role="Error" EntitySet="Errors" />
+            <End Role="Member" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="fk_Tr_Error" Association="VendorW88Model.fk_Tr_Error">
+            <End Role="Error" EntitySet="Errors" />
+            <End Role="Transfer" EntitySet="Transfers" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="BetHistoryLiveCasino">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="PlayerHand" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Platform" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GameCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="GameID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LuckyNum" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="GameResult" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WalletBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="WinLoseAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BetAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GameType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Int32" Nullable="false" />
+          <Property Name="TableID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BetID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BundleID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VersionKey" Type="Int64" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Currency" Relationship="VendorW88Model.fk_LC_Currency" FromRole="BetHistoryLiveCasino" ToRole="W88Currency" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_LC_Member" FromRole="BetHistoryLiveCasino" ToRole="Member" />
+        </EntityType>
+        <EntityType Name="BetsDomain">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Domain" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsUsed" Type="Int32" Nullable="false" />
+          <Property Name="LogsPath" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterInput" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="fk_LC_Currency">
+          <End Type="VendorW88Model.W88Currency" Role="W88Currency" Multiplicity="1" />
+          <End Type="VendorW88Model.BetHistoryLiveCasino" Role="BetHistoryLiveCasino" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="W88Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistoryLiveCasino">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="APILog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Method" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MsgSent" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MsgReceived" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ErrorID" Type="Int64" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_Api_Member" FromRole="APILog" ToRole="Member" />
+          <NavigationProperty Name="Error" Relationship="VendorW88Model.fk_Api_Error" FromRole="APILog" ToRole="Error" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RefMemID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DateOfBirth" Type="DateTime" Precision="3" />
+          <Property Name="SiteName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsTester" Type="Int32" Nullable="false" />
+          <Property Name="IsLocked" Type="Int32" Nullable="false" />
+          <Property Name="LastLoginIP" Type="String" MaxLength="16" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticationToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AuthenticationDate" Type="DateTime" Precision="3" />
+          <Property Name="AccountID" Type="Int64" Nullable="false" />
+          <Property Name="CountryID" Type="Int64" Nullable="false" />
+          <Property Name="CurrencyID" Type="Int64" Nullable="false" />
+          <Property Name="LanguageID" Type="Int64" Nullable="false" />
+          <Property Name="ErrorID" Type="Int64" Nullable="false" />
+          <Property Name="OddsStyleID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APILogs" Relationship="VendorW88Model.fk_Api_Member" FromRole="Member" ToRole="APILog" />
+          <NavigationProperty Name="Balances" Relationship="VendorW88Model.fk_Bal_Member" FromRole="Member" ToRole="Balance" />
+          <NavigationProperty Name="BetHistoryLiveCasinoes" Relationship="VendorW88Model.fk_LC_Member" FromRole="Member" ToRole="BetHistoryLiveCasino" />
+          <NavigationProperty Name="Country" Relationship="VendorW88Model.fk_Country" FromRole="Member" ToRole="Country" />
+          <NavigationProperty Name="Currency" Relationship="VendorW88Model.fk_Currency" FromRole="Member" ToRole="W88Currency" />
+          <NavigationProperty Name="Language" Relationship="VendorW88Model.fk_Language" FromRole="Member" ToRole="Language" />
+          <NavigationProperty Name="OddsStyle" Relationship="VendorW88Model.fk_OddsStyle" FromRole="Member" ToRole="OddsStyle" />
+          <NavigationProperty Name="Transfers" Relationship="VendorW88Model.fk_Tr_Member" FromRole="Member" ToRole="Transfer" />
+          <NavigationProperty Name="BetHistorySlots" Relationship="VendorW88Model.fk_S_Member" FromRole="Member" ToRole="BetHistorySlot" />
+          <NavigationProperty Name="Account" Relationship="VendorW88Model.fk_Account" FromRole="Member" ToRole="Account" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_Member" FromRole="Member" ToRole="BetHistorySportsBook" />
+          <NavigationProperty Name="Error" Relationship="VendorW88Model.fk_Error" FromRole="Member" ToRole="Error" />
+        </EntityType>
+        <Association Name="fk_Api_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="0..1" />
+          <End Type="VendorW88Model.APILog" Role="APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Bal_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorW88Model.Balance" Role="Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_LC_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistoryLiveCasino" Role="BetHistoryLiveCasino" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistoryLiveCasino">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Country">
+          <End Type="VendorW88Model.Country" Role="Country" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Currency">
+          <End Type="VendorW88Model.W88Currency" Role="W88Currency" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="W88Currency">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="CurrencyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Language">
+          <End Type="VendorW88Model.Language" Role="Language" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Language">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_OddsStyle">
+          <End Type="VendorW88Model.OddsStyle" Role="OddsStyle" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OddsStyle">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="OddsStyleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Tr_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="1" />
+          <End Type="VendorW88Model.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Jackpot">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Contribution" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TimeStamp" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="RMBAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="MYRAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="THBAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="USDAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="INRAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="JPYAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="IDRAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="VNDAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="KRWAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="UUSAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="AUDAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="GPIAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="HKDAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="EURAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="JackpotGroupID" Type="Int64" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="JackpotGroup" Relationship="VendorW88Model.fk_J_JackpotGroup" FromRole="Jackpot" ToRole="JackpotGroup" />
+        </EntityType>
+        <EntityType Name="JackpotGroup">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Jackpots" Relationship="VendorW88Model.fk_J_JackpotGroup" FromRole="JackpotGroup" ToRole="Jackpot" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GameLists" Relationship="VendorW88Model.fk_GL_JackpotGroup" FromRole="JackpotGroup" ToRole="GameList" />
+        </EntityType>
+        <Association Name="fk_J_JackpotGroup">
+          <End Type="VendorW88Model.JackpotGroup" Role="JackpotGroup" Multiplicity="1" />
+          <End Type="VendorW88Model.Jackpot" Role="Jackpot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JackpotGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Jackpot">
+              <PropertyRef Name="JackpotGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="GameLists" Relationship="VendorW88Model.fk_GL_GameType" FromRole="GameType" ToRole="GameList" />
+        </EntityType>
+        <EntityType Name="BetHistorySlot">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WalletBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="WinLoseAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BetAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GameType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+          <Property Name="TransactionID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GameName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Platform" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ReturnAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="JackpotCon" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="JackpotWin" Type="Decimal" Precision="18" Scale="4" />
+          <Property Name="TrxID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AccountID" Type="Int64" />
+          <Property Name="GameProviderID" Type="Int64" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VersionKey" Type="Int64" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="GameProvider" Relationship="VendorW88Model.fk_S_GameProvider" FromRole="BetHistorySlot" ToRole="GameProvider" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_S_Member" FromRole="BetHistorySlot" ToRole="Member" />
+          <Property Name="ChangesAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="EndBalanceAmount" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Account" Relationship="VendorW88Model.fk_S_Account" FromRole="BetHistorySlot" ToRole="Account" />
+        </EntityType>
+        <Association Name="fk_S_GameProvider">
+          <End Type="VendorW88Model.GameProvider" Role="GameProvider" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySlot" Role="BetHistorySlot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlot">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_S_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySlot" Role="BetHistorySlot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlot">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CustomGameList">
+          <Key>
+            <PropertyRef Name="GameListID" />
+            <PropertyRef Name="CustomGameTypeID" />
+          </Key>
+          <Property Name="GameListID" Type="Int64" Nullable="false" />
+          <Property Name="CustomGameTypeID" Type="Int64" Nullable="false" />
+          <Property Name="Sequence" Type="Int32" />
+          <NavigationProperty Name="CustomGameType" Relationship="VendorW88Model.fk_CGL_CGameType" FromRole="CustomGameList" ToRole="CustomGameType" />
+          <NavigationProperty Name="GameList" Relationship="VendorW88Model.fk_CGL_GameList" FromRole="CustomGameList" ToRole="GameList" />
+        </EntityType>
+        <EntityType Name="CustomGameType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomGameLists" Relationship="VendorW88Model.fk_CGL_CGameType" FromRole="CustomGameType" ToRole="CustomGameList" />
+        </EntityType>
+        <Association Name="fk_CGL_CGameType">
+          <End Type="VendorW88Model.CustomGameType" Role="CustomGameType" Multiplicity="1" />
+          <End Type="VendorW88Model.CustomGameList" Role="CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomGameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="CustomGameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MerchID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MerchPwd" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="WalletDomain" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_Account" FromRole="Account" ToRole="Member" />
+          <NavigationProperty Name="GameProviders" Relationship="VendorW88Model.fk_GP_Account" FromRole="Account" ToRole="GameProvider" />
+          <NavigationProperty Name="BetHistorySlots" Relationship="VendorW88Model.fk_S_Account" FromRole="Account" ToRole="BetHistorySlot" />
+        </EntityType>
+        <Association Name="fk_Account">
+          <End Type="VendorW88Model.Account" Role="Account" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GP_Account">
+          <End Type="VendorW88Model.Account" Role="Account" Multiplicity="1" />
+          <End Type="VendorW88Model.GameProvider" Role="GameProvider" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameProvider">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_S_Account">
+          <End Type="VendorW88Model.Account" Role="Account" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySlot" Role="BetHistorySlot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySlot">
+              <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="BetType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_BetType" FromRole="BetType" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="EventType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_EventType" FromRole="EventType" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="League">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_League" FromRole="League" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="LineType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_LineType" FromRole="LineType" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="SportType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_SportType" FromRole="SportType" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="TeamMapping">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_TeamMapping" FromRole="TeamMapping" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="WebProvider">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetHistorySportsBooks" Relationship="VendorW88Model.fk_SB_WebProvider" FromRole="WebProvider" ToRole="BetHistorySportsBook" />
+        </EntityType>
+        <EntityType Name="BetHistorySportsBook">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RowID" Type="Int32" />
+          <Property Name="AgentID" Type="Int32" />
+          <Property Name="CustomerID" Type="Int32" />
+          <Property Name="MemberID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BetID" Type="Int32" />
+          <Property Name="BetTypeID" Type="Int64" />
+          <Property Name="LineID" Type="Int32" />
+          <Property Name="LineTypeID" Type="Int64" />
+          <Property Name="RowTypeID" Type="Int32" />
+          <Property Name="SportTypeID" Type="Int64" />
+          <Property Name="LeagueID" Type="Int64" />
+          <Property Name="BetDate" Type="DateTime" Precision="3" />
+          <Property Name="SettledTime" Type="DateTime" Precision="3" />
+          <Property Name="HomeTeam" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="AwayTeam" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="YourBet" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Stake" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Odds" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ProfitLoss" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Points" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Bonus" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Score" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsForEvent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EventTypeID" Type="Int64" />
+          <Property Name="MasterEventID" Type="Int32" />
+          <Property Name="QAEventName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="EventDate" Type="DateTime" Precision="3" />
+          <Property Name="OrderID" Type="Int32" />
+          <Property Name="TeamMappingID" Type="Int64" />
+          <Property Name="LiveScore1" Type="Int32" />
+          <Property Name="LiveScore2" Type="Int32" />
+          <Property Name="CommonStatusID" Type="Int32" />
+          <Property Name="WebProviderID" Type="Int64" />
+          <Property Name="DomainID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StateID" Type="Int32" />
+          <Property Name="BetStateID" Type="Int32" />
+          <Property Name="RelatedToID" Type="Int32" />
+          <Property Name="IsChildRecord" Type="Boolean" />
+          <Property Name="ParentID" Type="Int64" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BetType" Relationship="VendorW88Model.fk_SB_BetType" FromRole="BetHistorySportsBook" ToRole="BetType" />
+          <NavigationProperty Name="EventType" Relationship="VendorW88Model.fk_SB_EventType" FromRole="BetHistorySportsBook" ToRole="EventType" />
+          <NavigationProperty Name="League" Relationship="VendorW88Model.fk_SB_League" FromRole="BetHistorySportsBook" ToRole="League" />
+          <NavigationProperty Name="LineType" Relationship="VendorW88Model.fk_SB_LineType" FromRole="BetHistorySportsBook" ToRole="LineType" />
+          <NavigationProperty Name="Member" Relationship="VendorW88Model.fk_SB_Member" FromRole="BetHistorySportsBook" ToRole="Member" />
+          <NavigationProperty Name="BetHistorySportsBook1" Relationship="VendorW88Model.fk_SB_ParentBet" FromRole="BetHistorySportsBook" ToRole="BetHistorySportsBook1" />
+          <NavigationProperty Name="BetHistorySportsBook2" Relationship="VendorW88Model.fk_SB_ParentBet" FromRole="BetHistorySportsBook1" ToRole="BetHistorySportsBook" />
+          <NavigationProperty Name="SportType" Relationship="VendorW88Model.fk_SB_SportType" FromRole="BetHistorySportsBook" ToRole="SportType" />
+          <NavigationProperty Name="TeamMapping" Relationship="VendorW88Model.fk_SB_TeamMapping" FromRole="BetHistorySportsBook" ToRole="TeamMapping" />
+          <NavigationProperty Name="WebProvider" Relationship="VendorW88Model.fk_SB_WebProvider" FromRole="BetHistorySportsBook" ToRole="WebProvider" />
+          <Property Name="LocalVersionKey" Type="Binary" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <Association Name="fk_SB_BetType">
+          <End Type="VendorW88Model.BetType" Role="BetType" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="BetTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_EventType">
+          <End Type="VendorW88Model.EventType" Role="EventType" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EventType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="EventTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_League">
+          <End Type="VendorW88Model.League" Role="League" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="League">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="LeagueID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_LineType">
+          <End Type="VendorW88Model.LineType" Role="LineType" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LineType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="LineTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_Member">
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="MemberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_ParentBet">
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BetHistorySportsBook">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook1">
+              <PropertyRef Name="ParentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_SportType">
+          <End Type="VendorW88Model.SportType" Role="SportType" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SportType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="SportTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_TeamMapping">
+          <End Type="VendorW88Model.TeamMapping" Role="TeamMapping" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TeamMapping">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="TeamMappingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SB_WebProvider">
+          <End Type="VendorW88Model.WebProvider" Role="WebProvider" Multiplicity="0..1" />
+          <End Type="VendorW88Model.BetHistorySportsBook" Role="BetHistorySportsBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WebProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BetHistorySportsBook">
+              <PropertyRef Name="WebProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="API">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RegisterInput" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="GameList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MapName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Names" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GID" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TypeCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <Property Name="IsEnabled" Type="Boolean" />
+          <Property Name="GameTypeID" Type="Int64" Nullable="false" />
+          <Property Name="GameProviderID" Type="Int64" Nullable="false" />
+          <Property Name="JackpotGroupID" Type="Int64" />
+          <Property Name="IsMobileGame" Type="Boolean" />
+          <Property Name="IOSCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AndriodCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WinPhoneCode" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomGameLists" Relationship="VendorW88Model.fk_CGL_GameList" FromRole="GameList" ToRole="CustomGameList" />
+          <NavigationProperty Name="GameProvider" Relationship="VendorW88Model.fk_GL_GameProvider" FromRole="GameList" ToRole="GameProvider" />
+          <NavigationProperty Name="GameType" Relationship="VendorW88Model.fk_GL_GameType" FromRole="GameList" ToRole="GameType" />
+          <NavigationProperty Name="JackpotGroup" Relationship="VendorW88Model.fk_GL_JackpotGroup" FromRole="GameList" ToRole="JackpotGroup" />
+        </EntityType>
+        <Association Name="fk_CGL_GameList">
+          <End Type="VendorW88Model.GameList" Role="GameList" Multiplicity="1" />
+          <End Type="VendorW88Model.CustomGameList" Role="CustomGameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameList">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomGameList">
+              <PropertyRef Name="GameListID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_GameProvider">
+          <End Type="VendorW88Model.GameProvider" Role="GameProvider" Multiplicity="1" />
+          <End Type="VendorW88Model.GameList" Role="GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameProvider">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameProviderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_GameType">
+          <End Type="VendorW88Model.GameType" Role="GameType" Multiplicity="1" />
+          <End Type="VendorW88Model.GameList" Role="GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GameType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="GameTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_GL_JackpotGroup">
+          <End Type="VendorW88Model.JackpotGroup" Role="JackpotGroup" Multiplicity="0..1" />
+          <End Type="VendorW88Model.GameList" Role="GameList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JackpotGroup">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="GameList">
+              <PropertyRef Name="JackpotGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Error">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="APILogs" Relationship="VendorW88Model.fk_Api_Error" FromRole="Error" ToRole="APILog" />
+          <NavigationProperty Name="Balances" Relationship="VendorW88Model.fk_Bal_Error" FromRole="Error" ToRole="Balance" />
+          <NavigationProperty Name="Members" Relationship="VendorW88Model.fk_Error" FromRole="Error" ToRole="Member" />
+          <NavigationProperty Name="Transfers" Relationship="VendorW88Model.fk_Tr_Error" FromRole="Error" ToRole="Transfer" />
+        </EntityType>
+        <Association Name="fk_Api_Error">
+          <End Type="VendorW88Model.Error" Role="Error" Multiplicity="0..1" />
+          <End Type="VendorW88Model.APILog" Role="APILog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="APILog">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Bal_Error">
+          <End Type="VendorW88Model.Error" Role="Error" Multiplicity="1" />
+          <End Type="VendorW88Model.Balance" Role="Balance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Balance">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Error">
+          <End Type="VendorW88Model.Error" Role="Error" Multiplicity="1" />
+          <End Type="VendorW88Model.Member" Role="Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Member">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_Tr_Error">
+          <End Type="VendorW88Model.Error" Role="Error" Multiplicity="1" />
+          <End Type="VendorW88Model.Transfer" Role="Transfer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Error">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Transfer">
+              <PropertyRef Name="ErrorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="VendorW88ModelStoreContainer" CdmEntityContainer="VendorW88DataContext">
+          <EntitySetMapping Name="Balances">
+            <EntityTypeMapping TypeName="VendorW88Model.Balance">
+              <MappingFragment StoreEntitySet="Balance">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="VendorW88Model.Country">
+              <MappingFragment StoreEntitySet="Country">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88Currency">
+            <EntityTypeMapping TypeName="VendorW88Model.W88Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameProviders">
+            <EntityTypeMapping TypeName="VendorW88Model.GameProvider">
+              <MappingFragment StoreEntitySet="GameProvider">
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="IsMobileEnabled" ColumnName="IsMobileEnabled" />
+                <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+                <ScalarProperty Name="JackpotURL" ColumnName="JackpotURL" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="WebDomain" ColumnName="WebDomain" />
+                <ScalarProperty Name="MobileDomain" ColumnName="MobileDomain" />
+                <ScalarProperty Name="MiniDomain" ColumnName="MiniDomain" />
+                <ScalarProperty Name="WebFunDomain" ColumnName="WebFunDomain" />
+                <ScalarProperty Name="MobileFunDomain" ColumnName="MobileFunDomain" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Languages">
+            <EntityTypeMapping TypeName="VendorW88Model.Language">
+              <MappingFragment StoreEntitySet="Language">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MapCode" ColumnName="MapCode" />
+                <ScalarProperty Name="SBID" ColumnName="SBID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OddsStyles">
+            <EntityTypeMapping TypeName="VendorW88Model.OddsStyle">
+              <MappingFragment StoreEntitySet="OddsStyle">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="W88SiteMapping">
+            <EntityTypeMapping TypeName="VendorW88Model.W88SiteMapping">
+              <MappingFragment StoreEntitySet="SiteMapping">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Transfers">
+            <EntityTypeMapping TypeName="VendorW88Model.Transfer">
+              <MappingFragment StoreEntitySet="Transfer">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RefID" ColumnName="RefID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="BeforeAmount" ColumnName="BeforeAmount" />
+                <ScalarProperty Name="AfterAmount" ColumnName="AfterAmount" />
+                <ScalarProperty Name="ExchangeRate" ColumnName="ExchangeRate" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetHistoryLiveCasinoes">
+            <EntityTypeMapping TypeName="VendorW88Model.BetHistoryLiveCasino">
+              <MappingFragment StoreEntitySet="BetHistoryLiveCasino">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="VersionKey" ColumnName="VersionKey" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="BundleID" ColumnName="BundleID" />
+                <ScalarProperty Name="BetID" ColumnName="BetID" />
+                <ScalarProperty Name="TableID" ColumnName="TableID" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="BetAmount" ColumnName="BetAmount" />
+                <ScalarProperty Name="WinLoseAmount" ColumnName="WinLoseAmount" />
+                <ScalarProperty Name="WalletBalance" ColumnName="WalletBalance" />
+                <ScalarProperty Name="GameResult" ColumnName="GameResult" />
+                <ScalarProperty Name="LuckyNum" ColumnName="LuckyNum" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="GameCode" ColumnName="GameCode" />
+                <ScalarProperty Name="Platform" ColumnName="Platform" />
+                <ScalarProperty Name="PlayerHand" ColumnName="PlayerHand" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetsDomains">
+            <EntityTypeMapping TypeName="VendorW88Model.BetsDomain">
+              <MappingFragment StoreEntitySet="BetsDomain">
+                <ScalarProperty Name="RegisterInput" ColumnName="RegisterInput" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="LogsPath" ColumnName="LogsPath" />
+                <ScalarProperty Name="IsUsed" ColumnName="IsUsed" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Domain" ColumnName="Domain" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="APILogs">
+            <EntityTypeMapping TypeName="VendorW88Model.APILog">
+              <MappingFragment StoreEntitySet="APILog">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="MsgReceived" ColumnName="MsgReceived" />
+                <ScalarProperty Name="MsgSent" ColumnName="MsgSent" />
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Members">
+            <EntityTypeMapping TypeName="VendorW88Model.Member">
+              <MappingFragment StoreEntitySet="Member">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="OddsStyleID" ColumnName="OddsStyleID" />
+                <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="CurrencyID" ColumnName="CurrencyID" />
+                <ScalarProperty Name="CountryID" ColumnName="CountryID" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+                <ScalarProperty Name="AuthenticationDate" ColumnName="AuthenticationDate" />
+                <ScalarProperty Name="AuthenticationToken" ColumnName="AuthenticationToken" />
+                <ScalarProperty Name="LastLoginIP" ColumnName="LastLoginIP" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="IsTester" ColumnName="IsTester" />
+                <ScalarProperty Name="SiteName" ColumnName="SiteName" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="RefMemID" ColumnName="RefMemID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Jackpots">
+            <EntityTypeMapping TypeName="VendorW88Model.Jackpot">
+              <MappingFragment StoreEntitySet="Jackpot">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="JackpotGroupID" ColumnName="JackpotGroupID" />
+                <ScalarProperty Name="EURAmount" ColumnName="EURAmount" />
+                <ScalarProperty Name="HKDAmount" ColumnName="HKDAmount" />
+                <ScalarProperty Name="GPIAmount" ColumnName="GPIAmount" />
+                <ScalarProperty Name="AUDAmount" ColumnName="AUDAmount" />
+                <ScalarProperty Name="UUSAmount" ColumnName="UUSAmount" />
+                <ScalarProperty Name="KRWAmount" ColumnName="KRWAmount" />
+                <ScalarProperty Name="VNDAmount" ColumnName="VNDAmount" />
+                <ScalarProperty Name="IDRAmount" ColumnName="IDRAmount" />
+                <ScalarProperty Name="JPYAmount" ColumnName="JPYAmount" />
+                <ScalarProperty Name="INRAmount" ColumnName="INRAmount" />
+                <ScalarProperty Name="USDAmount" ColumnName="USDAmount" />
+                <ScalarProperty Name="THBAmount" ColumnName="THBAmount" />
+                <ScalarProperty Name="MYRAmount" ColumnName="MYRAmount" />
+                <ScalarProperty Name="RMBAmount" ColumnName="RMBAmount" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="TimeStamp" ColumnName="TimeStamp" />
+                <ScalarProperty Name="Contribution" ColumnName="Contribution" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JackpotGroups">
+            <EntityTypeMapping TypeName="VendorW88Model.JackpotGroup">
+              <MappingFragment StoreEntitySet="JackpotGroup">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.GameType">
+              <MappingFragment StoreEntitySet="GameType">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetHistorySlots">
+            <EntityTypeMapping TypeName="VendorW88Model.BetHistorySlot">
+              <MappingFragment StoreEntitySet="BetHistorySlots">
+                <ScalarProperty Name="EndBalanceAmount" ColumnName="EndBalanceAmount" />
+                <ScalarProperty Name="ChangesAmount" ColumnName="ChangesAmount" />
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="VersionKey" ColumnName="VersionKey" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="GameProviderID" ColumnName="GameProviderID" />
+                <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+                <ScalarProperty Name="JackpotWin" ColumnName="JackpotWin" />
+                <ScalarProperty Name="JackpotCon" ColumnName="JackpotCon" />
+                <ScalarProperty Name="ReturnAmount" ColumnName="ReturnAmount" />
+                <ScalarProperty Name="Platform" ColumnName="Platform" />
+                <ScalarProperty Name="GameName" ColumnName="GameName" />
+                <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="GameType" ColumnName="GameType" />
+                <ScalarProperty Name="BetAmount" ColumnName="BetAmount" />
+                <ScalarProperty Name="WinLoseAmount" ColumnName="WinLoseAmount" />
+                <ScalarProperty Name="WalletBalance" ColumnName="WalletBalance" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomGameLists">
+            <EntityTypeMapping TypeName="VendorW88Model.CustomGameList">
+              <MappingFragment StoreEntitySet="CustomGameList">
+                <ScalarProperty Name="Sequence" ColumnName="Sequence" />
+                <ScalarProperty Name="CustomGameTypeID" ColumnName="CustomGameTypeID" />
+                <ScalarProperty Name="GameListID" ColumnName="GameListID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomGameTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.CustomGameType">
+              <MappingFragment StoreEntitySet="CustomGameType">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="VendorW88Model.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="WalletDomain" ColumnName="WalletDomain" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="MerchPwd" ColumnName="MerchPwd" />
+                <ScalarProperty Name="MerchID" ColumnName="MerchID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.BetType">
+              <MappingFragment StoreEntitySet="BetType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.EventType">
+              <MappingFragment StoreEntitySet="EventType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Leagues">
+            <EntityTypeMapping TypeName="VendorW88Model.League">
+              <MappingFragment StoreEntitySet="League">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LineTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.LineType">
+              <MappingFragment StoreEntitySet="LineType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SportTypes">
+            <EntityTypeMapping TypeName="VendorW88Model.SportType">
+              <MappingFragment StoreEntitySet="SportType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TeamMappings">
+            <EntityTypeMapping TypeName="VendorW88Model.TeamMapping">
+              <MappingFragment StoreEntitySet="TeamMapping">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WebProviders">
+            <EntityTypeMapping TypeName="VendorW88Model.WebProvider">
+              <MappingFragment StoreEntitySet="WebProvider">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BetHistorySportsBooks">
+            <EntityTypeMapping TypeName="VendorW88Model.BetHistorySportsBook">
+              <MappingFragment StoreEntitySet="BetHistorySportsBook">
+                <ScalarProperty Name="LocalVersionKey" ColumnName="LocalVersionKey" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+                <ScalarProperty Name="IsChildRecord" ColumnName="IsChildRecord" />
+                <ScalarProperty Name="RelatedToID" ColumnName="RelatedToID" />
+                <ScalarProperty Name="BetStateID" ColumnName="BetStateID" />
+                <ScalarProperty Name="StateID" ColumnName="StateID" />
+                <ScalarProperty Name="DomainID" ColumnName="DomainID" />
+                <ScalarProperty Name="WebProviderID" ColumnName="WebProviderID" />
+                <ScalarProperty Name="CommonStatusID" ColumnName="CommonStatusID" />
+                <ScalarProperty Name="LiveScore2" ColumnName="LiveScore2" />
+                <ScalarProperty Name="LiveScore1" ColumnName="LiveScore1" />
+                <ScalarProperty Name="TeamMappingID" ColumnName="TeamMappingID" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="EventDate" ColumnName="EventDate" />
+                <ScalarProperty Name="QAEventName" ColumnName="QAEventName" />
+                <ScalarProperty Name="MasterEventID" ColumnName="MasterEventID" />
+                <ScalarProperty Name="EventTypeID" ColumnName="EventTypeID" />
+                <ScalarProperty Name="IsForEvent" ColumnName="IsForEvent" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="Bonus" ColumnName="Bonus" />
+                <ScalarProperty Name="Points" ColumnName="Points" />
+                <ScalarProperty Name="ProfitLoss" ColumnName="ProfitLoss" />
+                <ScalarProperty Name="Odds" ColumnName="Odds" />
+                <ScalarProperty Name="Stake" ColumnName="Stake" />
+                <ScalarProperty Name="YourBet" ColumnName="YourBet" />
+                <ScalarProperty Name="AwayTeam" ColumnName="AwayTeam" />
+                <ScalarProperty Name="HomeTeam" ColumnName="HomeTeam" />
+                <ScalarProperty Name="SettledTime" ColumnName="SettledTime" />
+                <ScalarProperty Name="BetDate" ColumnName="BetDate" />
+                <ScalarProperty Name="LeagueID" ColumnName="LeagueID" />
+                <ScalarProperty Name="SportTypeID" ColumnName="SportTypeID" />
+                <ScalarProperty Name="RowTypeID" ColumnName="RowTypeID" />
+                <ScalarProperty Name="LineTypeID" ColumnName="LineTypeID" />
+                <ScalarProperty Name="LineID" ColumnName="LineID" />
+                <ScalarProperty Name="BetTypeID" ColumnName="BetTypeID" />
+                <ScalarProperty Name="BetID" ColumnName="BetID" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="AgentID" ColumnName="AgentID" />
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="APIs">
+            <EntityTypeMapping TypeName="VendorW88Model.API">
+              <MappingFragment StoreEntitySet="API">
+                <ScalarProperty Name="RegisterInput" ColumnName="RegisterInput" />
+                <ScalarProperty Name="RegisterURL" ColumnName="RegisterURL" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameLists">
+            <EntityTypeMapping TypeName="VendorW88Model.GameList">
+              <MappingFragment StoreEntitySet="GameList">
+                <ScalarProperty Name="WinPhoneCode" ColumnName="WinPhoneCode" />
+                <ScalarProperty Name="AndriodCode" ColumnName="AndriodCode" />
+                <ScalarProperty Name="IOSCode" ColumnName="IOSCode" />
+                <ScalarProperty Name="IsMobileGame" ColumnName="IsMobileGame" />
+                <ScalarProperty Name="JackpotGroupID" ColumnName="JackpotGroupID" />
+                <ScalarProperty Name="GameProviderID" ColumnName="GameProviderID" />
+                <ScalarProperty Name="GameTypeID" ColumnName="GameTypeID" />
+                <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="TypeCode" ColumnName="TypeCode" />
+                <ScalarProperty Name="GID" ColumnName="GID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Names" ColumnName="Names" />
+                <ScalarProperty Name="MapName" ColumnName="MapName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Errors">
+            <EntityTypeMapping TypeName="VendorW88Model.Error">
+              <MappingFragment StoreEntitySet="Error">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

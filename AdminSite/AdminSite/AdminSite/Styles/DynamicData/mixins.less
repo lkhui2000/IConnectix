@@ -1,0 +1,5 @@
+﻿.loop(@index:1, @step:1, @max:6, @rules) when (@index <= @max)
+{
+    @rules();
+    .loop(@index + @step, @step, @max, @rules);
+}

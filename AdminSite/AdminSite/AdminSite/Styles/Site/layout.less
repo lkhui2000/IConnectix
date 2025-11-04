@@ -1,0 +1,66 @@
+﻿
+
+@import "../Bootstrap/less/variables.less";
+@import "../Bootstrap/customs/variables.less";
+
+@import "variables.less";
+
+@sideMenu-width: @site-sideMenu-width;
+@sideMenu-height: @site-sideMenu-height;
+
+
+
+body {
+    background-image: url(@site-body-backgroundImage);
+    margin-top: 50px;
+    padding-bottom: 20px;
+
+    @media(min-width: @screen-sm-min){
+        margin-top: 50px;
+        padding-bottom: 20px;
+    }
+}
+
+.site-header{
+
+}
+
+.site-sideMenu {
+
+    @media(min-width: @screen-sm-min){
+        z-index:10; padding:0; 
+
+        // overwrite bootstrap.css > &.navbar-collapse.collapse
+        &.navbar-collapse.collapse{
+            height:@sideMenu-height !important; 
+        }
+        position: fixed; width:@sideMenu-width; 
+    }
+
+    &.navbar-collapse{
+        padding:0;
+    }
+    
+}
+
+body{
+    &.anonymous{
+        .site-content {
+            padding-left:0;
+        }
+    }
+    .site-content {
+        padding-top:@grid-gutter-width/2;
+        @media(min-width: @screen-sm-min){
+            padding-left:@sideMenu-width;
+            &.remove-sideMenu-space{
+                padding-left:0;
+            }
+        }
+    }
+}
+
+
+
+
+

@@ -1,0 +1,59 @@
+﻿
+
+
+
+
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "History", menuID = 17 }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content">
+        <a id="mainForm:j_id3" class="button" onclick="window.location.href=&#39;ucdepositRecord&#39;" name="mainForm:j_id3" href="http://www.tb518.com/customer/ucdepositRecord#">刷新列表</a>
+        <table width="700" cellspacing="0" cellpadding="0" border="0" align="center">
+            <tr class="tr_title">
+                <td>
+                    <span class="table_title">邀请编号</span>
+                </td>
+                <td>
+                    <span class="table_title">被邀请人</span>
+                </td>
+
+                <td>
+                    <span class="table_title">名字</span>
+                </td>
+
+                <td>
+                    <span class="table_title">邀请邮箱</span>
+                </td>
+                <td>
+                    <span class="table_title">邀请时间</span>
+                </td>
+                <td>
+                    <span class="table_title">审核状态</span>
+                </td>
+            </tr>
+            <tr class="tr_data">
+                <td>I65345</td>
+                <td>老大财</td>
+                <td>无名氏</td>
+                <td>dacai@gmail.com</td>
+                <td>2015-08-20 16:00:00</td>
+                <td>成功</td>
+            </tr>
+        </table>
+        <table cellspacing="0">
+            <tr>
+                <td align="right" nowrap="true">
+                    <div style="padding-right:30px; padding-top:6px;width: 700px">
+                        总计 0 个记录, 分为 0 页, 当前第 0 页<span id="tPages"> </span>
+                        转至
+                        <input onkeypress="return keepKeyNum(this,event);" type="TEXT" id="iGotoPage" name="iGotoPage" size="6">页 <input type="button" onclick="                                    javascript:goPage( document.getElementById(&#39;iGotoPage&#39;).value );return false;" class="button" value="GO">
+                    </div>
+                </td>
+            </tr>
+        </table>
+        </span>
+    </div>
+</div>

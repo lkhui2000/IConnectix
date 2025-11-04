@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Web;
+using DynamicData;
+
+namespace SiteMapProviders.PaymentProviderSiteMapSubscribers
+{
+
+    [Export("Offline", typeof(IPaymentProviderIntegrationSiteMapSubscriber))]
+    public class OfflineSiteMapSubscriber : IPaymentProviderIntegrationSiteMapSubscriber
+    {
+        
+        public SimpleSiteMap GetIntegrationSiteMap()
+        {
+            //PaymentPay365
+            var model = Global.MetaModels["PaymentOffline"];
+
+            var sitemap = new SimpleSiteMap()
+            {
+                Title = "Integration",
+                URL = model.GetTablesListPath(),
+                Childs = new List<SimpleSiteMap>()
+            };
+            model.VisibleTables.ToList().ForEach(x => {
+                sitemap.Childs.Add(new SimpleSiteMap()
+                {
+                    Title = x.DisplayName,
+                    URL = x.ListActionPath
+                });
+            });
+            return sitemap;
+        }
+    }
+}
+

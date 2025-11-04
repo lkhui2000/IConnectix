@@ -1,0 +1,22 @@
+﻿@inherits SuperKingdom.Views.Shared._LanguagePartial
+
+@{
+    Layout = null;
+}
+
+<li class="dropdown">
+    <a href="" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><img src="~/Image/LanguageImage/zh-cn.png"/></a>
+    @*<ul class="dropdown-menu" role="menu">
+        @foreach (var i in Languages)
+        {
+            if (i.Code.ToLower() != "en-us") { 
+            string a = "/Image/LanguageImage/" + i.Code.ToLower() + ".png";
+                <li class='@(i.Selected?"active":"")'>
+                    <a href="@i.URI">
+                        <img src='@a' />
+                    </a>
+                </li>
+            }
+        }
+    </ul>*@
+</li>

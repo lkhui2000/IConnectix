@@ -1,0 +1,104 @@
+﻿@using LocalResourse = SuperKingdom.Views.Shared.Resources._MainNavigationBar_cshtml;
+
+<div class="naviProgress">
+    <a href="/Member/RankingProgress">
+        <ul class="nav navbar-nav">
+            <li>
+                <div class="meterBar red nostripes"><span id="depositProgressBar" style="width:0%"></span><div id="depositProgressValue" class="barMeterText">0%</div></div>
+            </li>
+            <li>
+                <div class="meterBar red nostripes"><span id="turnoverProgressBar" style="width:0%"></span><div id="turnoverProgressValue" class="barMeterText">0%</div></div>
+            </li>
+            <li>
+                <div class="meterBar red nostripes"><span id="maintainanceProgressBar" style="width:0%"></span><div id="maintainanceProgressValue" class="barMeterText">0%</div></div>
+            </li>
+            <li>
+                <div class="meterBar red nostripes"><span id="bettingProgressBar" style="width:0%"></span><div id="bettingProgressValue" class="barMeterText">0%</div></div>
+            </li>
+        </ul>
+    </a>
+</div>
+<div class="naviProgressTitle">
+    <a href="/Member/RankingProgress">
+        <ul class="nav navbar-nav">
+            <li>
+                存款余额
+            </li>
+            <li>
+                有效投注
+            </li>
+            <li>
+                为官天数
+            </li>
+            <li>
+                每月投注数量
+            </li>
+        </ul>
+    </a>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        AllProgressBar(@(ViewData["Deposit_Percentage"]), @(ViewData["Turnover_Percentage"]), @(ViewData["Maintainance_Percentage"]),@(ViewData["Betting_Percentage"]));
+
+    });
+    function AllProgressBar(Deposit_percentage,ValidBet_percentage,Maintainance_percentage,Betting_percentage){
+        $("#depositProgressBar").animate({
+            width: "+=" + Deposit_percentage + "%"
+        }, 3000, function () {
+            // Animation complete.
+        });
+        $("#turnoverProgressBar").animate({
+            width: "+=" + ValidBet_percentage + "%"
+        }, 3000, function () {
+            // Animation complete.
+        });
+        $("#maintainanceProgressBar").animate({
+            width: "+=" + Maintainance_percentage + "%"
+        }, 3000, function () {
+            // Animation complete.
+        });
+
+        $("#bettingProgressBar").animate({
+            width: "+=" + Betting_percentage + "%"
+        }, 3000, function () {
+            // Animation complete.
+        });
+
+        $({ Value: 0 }).animate({ Value: Deposit_percentage }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#depositProgressValue').text(Math.round(this.Value)+"%");
+            }
+        });
+
+        $({ Value: 0 }).animate({ Value: ValidBet_percentage }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#turnoverProgressValue').text(Math.round(this.Value) + "%");
+            }
+        });
+
+        $({ Value: 0 }).animate({ Value: Maintainance_percentage }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#maintainanceProgressValue').text(Math.round(this.Value) + "%");
+            }
+        });
+
+        $({ Value: 0 }).animate({ Value: Betting_percentage }, {
+            duration: 3000,
+            easing: 'swing', // can be anything
+            step: function () { // called on every step
+                // Update the element's text with rounded-up value:
+                $('#bettingProgressValue').text(Math.round(this.Value) + "%");
+            }
+        });
+    }
+</script>

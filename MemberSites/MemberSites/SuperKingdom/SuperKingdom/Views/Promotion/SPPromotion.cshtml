@@ -1,0 +1,86 @@
+﻿@{
+    Layout = null;
+}
+
+<div class="promotionContentInner">
+    <div class="CollapsePromotionContent">
+        <div class="cpHeader">
+            <div>
+                <a class="btn btn-default btn-block collapsed" role="button" data-toggle="collapse" href="#gdPromo">
+                    体育20%转账红利
+                </a>
+                <p>发布于 2015-09-01</p>
+                <p>活动时间：2015年9月20日00:00:00 (GMT+8) 至2015年 10月31日 23:59:59 (GMT+8)。</p>
+            </div>
+            <table>
+                <tr>
+                    <td>
+                        <div class="promoIcon sport">
+                        </div>
+                    </td>
+                    <td>
+                        <p>体育20%转账红利</p>
+                        <p>发布于 2015-09-01</p>
+                        <p>活动时间：2015年9月20日00:00:00 (GMT+8) 至2015年 10月31日 23:59:59 (GMT+8)。</p>
+                    </td>
+                    <td>
+                        @if (!Request.IsAuthenticated)
+                        {
+                            <a href="/Account/Register" class="btn btn-default btnReg">立即注册</a>
+                        }
+                        <a class="btn btn-default btnInfo" role="button" data-toggle="collapse" href="#gdPromo">了解详情</a>
+                    </td>
+                    <td>
+                        <div class="bgflipClock">
+                            <div data-countdown="2015/11/01"></div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="collapse" id="gdPromo">
+            <p>
+                使用平台：SB 或 ASG 其中一平台。
+            </p>
+            <p>
+                活动对象：所有豪城会员。
+            </p>
+            <p>
+                活动奖金：转账金额*20%，最高红利金额 888 RMB。
+            </p>
+            <p>
+                活动要求：最低转账金额 100 RMB。
+            </p>
+            <p>
+                流水要求：10倍流水，(转账金额+红利奖金)*10。
+            </p>
+            <p>
+                例：
+                <ol style="list-style-type: none;">
+                    <li>转账金额= 1000 RMB</li>
+                    <li>所得红利 = 200 RMB</li>
+                    <li>投注要求 = (1,000 + 200) X 10= 12,000 RMB</li>
+                </ol>
+            </p>
+            <p>
+                活动名额：不限。
+            </p>
+
+            <p>申请次数：每个豪城账号只可申请1次。</p>
+            <p>红利申请：联系在线客服提供需要申请红利的体育平台，通过相关部门审核后，会员在转账到相应的体育平台时，根据提示选择即可。</p>
+            <p>红利领取：在成功申请红利后的30天内，完成流水要求后即可在“红利记录”页面的“领取红利”表格中点击“领取”获得红利。</p>
+            <p>
+                注意事项：
+                <ol style="list-style-type:lower-alpha;">
+                    <li>任何无风险投注/对冲/软件投注/不正规投注行为均不属有效投注，例如同时投注上、下盘或单、双或大、小球等。</li>
+                    <li>每一有效玩家、手机号码、电子邮箱、银行卡号、IP、电脑均不允许重复参加活动；如发现违规者，豪城有权取消会员参与活动的资格和收回会员在参与活动过程中产生的盈利。</li>
+                </ol>
+            </p>
+
+            <p>*本活动将不与返水活动共享。</p>
+            <p>*本活动需遵从豪城的一般规则。</p>
+        </div>
+    </div>
+    <div class="promoSpark">
+    </div>
+</div>

@@ -1,0 +1,144 @@
+﻿@using LocalResourse = SuperKingdom.Views.Error.Resources.ErrorResource;
+
+@{
+    Layout = "~/Views/Shared/_LayoutWithoutHeader.cshtml";
+
+    ViewBag.Title = LocalResourse.title_ServerError;
+}
+<body class="bodyError">
+    <div class="errorPage">
+        <div class="container-fluid">
+            <div class="row">
+                <table class="tableIcon">
+                    <tr>
+                        <td>
+                            <div style="text-align:center">
+                                <a href="/">
+                                    <img class="titleImg" src="~/Image/GeneralImage/brandLogo.png"/>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div>
+                                <div>
+                                    <h3>服务器内部错误</h3>
+                                </div>
+                                <div>
+                                    <p>
+                                        服务器遇到一个内部错误或配置错误，无法完成您的请求。
+                                    </p>
+                                    <p>
+                                        若有任何疑问，可联系我们的客服中心 <a href="mailto:@ViewBag.customerServiceEmail">@ViewBag.customerServiceEmail</a> 或 <a href="@ViewBag.liveChatUrl" target="_blank">"线上客服"</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div>
+                                <div>
+                                    <h3>SERVER INTERNAL ERROR</h3>
+                                </div>
+                                <div>
+                                    <p>
+                                        The server encountered and internal error of misconfiguration and was unable to complete your request.
+                                    </p>
+                                    <p>
+                                        if you have any queries, please contact our customer service at <a href="mailto:@ViewBag.customerServiceEmail">@ViewBag.customerServiceEmail</a> or click on <a href="@ViewBag.liveChatUrl" target="_blank">"Live Help"</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <hr/>
+            <div class="row text-center">
+                <div class="col-xs-6 col-sm-6 col-md-2">
+                    <table class="innerIcon">
+                        <tr>
+                            <td>
+                                <div>
+                                    <a href="@ViewBag.liveChatUrl" target="_blank">
+                                        <img src="~/Image/ErrorImage/LiveChat.png"/>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div><a href="@ViewBag.liveChatUrl" target="_blank">点击一下</a></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-2">
+                    <table class="innerIcon">
+                        <tr>
+                            <td>
+                                <div>
+                                    <img src="~/Image/ErrorImage/QQ.png"/>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div>@ViewBag.qqID</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-2">
+                    <table class="innerIcon">
+                        <tr>
+                            <td>
+                                <div>
+                                    <img src="~/Image/ErrorImage/WeChat.png"/>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div>@ViewBag.wechat</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-2">
+                    <table class="innerIcon">
+                        <tr>
+                            <td>
+                                <div>
+                                    <img src="~/Image/ErrorImage/Skype.png"/>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div>@ViewBag.skypeID</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-2">
+                    <table class="innerIcon">
+                        <tr>
+                            <td>
+                                <div>
+                                    <a href="mailto:@ViewBag.customerServiceEmail"><img src="~/Image/ErrorImage/Email.png" /></a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div>
+                                    <a href="mailto:@ViewBag.customerServiceEmail">@ViewBag.customerServiceEmail</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

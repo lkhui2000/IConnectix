@@ -1,0 +1,35 @@
+﻿@using LocalResourse = SuperKingdom.Views.Promotion.Resource.HeaderNavigationResource_cshtml
+
+@{
+    ViewBag.Title = "";
+}
+
+<div id="PromotionNavigationHeader">
+    <div class="row">
+        <div class="navItem">
+            <div id="targetSP">
+                <a href="/Promotion?target=SP">@LocalResourse.nav_Promotion_Sportbook</a>
+            </div>
+            <div id="targetCASINO">
+                <a href="/Promotion?target=CASINO">@LocalResourse.nav_Promotion_Casino</a>
+            </div>
+            <div id="targetSLOT">
+                <a href="/Promotion?target=SLOT">@LocalResourse.nav_Promotion_Game</a>
+            </div>
+            @*<div id="targetKENO">
+                <a href="/Promotion?target=KENO">@LocalResourse.nav_Promotion_Keno</a>
+            </div>*@
+            <div id="targetDW">
+                <a href="/Promotion?target=DW">@LocalResourse.nav_Promotion_DepositWithdrawal</a>
+            </div>
+            <div id="targetOTH">
+                <a href="/Promotion?target=OTH">@LocalResourse.nav_Promotion_Other</a>
+            </div>
+            <div id="targetALL">
+                <a href="/Promotion?target=ALL">@LocalResourse.nav_Promotion_All</a>
+            </div>
+        </div>
+        <div class="navItemSpark">
+        </div>
+    </div>
+</div>

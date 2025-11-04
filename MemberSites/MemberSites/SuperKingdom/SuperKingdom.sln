@@ -1,0 +1,90 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SuperKingdom", "SuperKingdom\SuperKingdom.csproj", "{14B7FCBF-4F0F-441C-BEEC-12772778EA64}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "GameCenterDB", "GameCenterDB\GameCenterDB.sqlproj", "{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "PaymentProvidersDB", "PaymentProvidersDB\PaymentProvidersDB.sqlproj", "{150C4E04-94BE-4223-966F-6AA40A4D5739}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "GameVendorsDB", "GameVendorsDB\GameVendorsDB.sqlproj", "{108A245A-119A-4235-95EF-B0E9C6AE71C7}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "GameCenterDB_AfterIntegrateBonus", "GameCenterDB_AfterIntegrateBonus\GameCenterDB_AfterIntegrateBonus.sqlproj", "{D9901681-CAC8-4719-9FB9-6D71BA5770E9}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://lkhui.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = SuperKingdom\\SuperKingdom.csproj
+		SccProjectName1 = SuperKingdom
+		SccLocalPath1 = SuperKingdom
+		SccProjectUniqueName2 = GameCenterDB\\GameCenterDB.sqlproj
+		SccProjectName2 = GameCenterDB
+		SccLocalPath2 = GameCenterDB
+		SccProjectUniqueName3 = PaymentProvidersDB\\PaymentProvidersDB.sqlproj
+		SccProjectName3 = PaymentProvidersDB
+		SccLocalPath3 = PaymentProvidersDB
+		SccProjectUniqueName4 = GameVendorsDB\\GameVendorsDB.sqlproj
+		SccProjectName4 = GameVendorsDB
+		SccLocalPath4 = GameVendorsDB
+		SccProjectUniqueName5 = GameCenterDB_AfterIntegrateBonus\\GameCenterDB_AfterIntegrateBonus.sqlproj
+		SccProjectName5 = GameCenterDB_AfterIntegrateBonus
+		SccLocalPath5 = GameCenterDB_AfterIntegrateBonus
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Dev|Any CPU = Dev|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Dev|Any CPU.ActiveCfg = Dev|Any CPU
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Dev|Any CPU.Build.0 = Dev|Any CPU
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14B7FCBF-4F0F-441C-BEEC-12772778EA64}.Release|Any CPU.Build.0 = Release|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Dev|Any CPU.ActiveCfg = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Dev|Any CPU.Build.0 = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Dev|Any CPU.Deploy.0 = Debug|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{296A8B80-A923-4DF0-BCE5-2D53FA8FDE30}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Dev|Any CPU.ActiveCfg = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Dev|Any CPU.Build.0 = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Dev|Any CPU.Deploy.0 = Debug|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Release|Any CPU.Build.0 = Release|Any CPU
+		{150C4E04-94BE-4223-966F-6AA40A4D5739}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Dev|Any CPU.ActiveCfg = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Dev|Any CPU.Build.0 = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Dev|Any CPU.Deploy.0 = Debug|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{108A245A-119A-4235-95EF-B0E9C6AE71C7}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Dev|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Dev|Any CPU.Build.0 = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Dev|Any CPU.Deploy.0 = Debug|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D9901681-CAC8-4719-9FB9-6D71BA5770E9}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

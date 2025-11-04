@@ -1,0 +1,568 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActiveMember" xml:space="preserve">
+    <value>活跃成员</value>
+    <comment>Active Member</comment>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>数额</value>
+    <comment>Amount</comment>
+  </data>
+  <data name="AmountPerMember" xml:space="preserve">
+    <value>单人数额</value>
+    <comment>Amount Per Member</comment>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>批准</value>
+    <comment>Approved</comment>
+  </data>
+  <data name="BalancePercent" xml:space="preserve">
+    <value>结余百分比</value>
+    <comment>BalancePercent</comment>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>代码</value>
+    <comment>Code</comment>
+  </data>
+  <data name="CompanyProfit" xml:space="preserve">
+    <value>公司盈利</value>
+    <comment>Company Profit</comment>
+  </data>
+  <data name="CreatedBy" xml:space="preserve">
+    <value>创建者</value>
+    <comment>Created By</comment>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>创建日期</value>
+    <comment>Created Date</comment>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>货币</value>
+    <comment>Currency</comment>
+  </data>
+  <data name="DateInRank" xml:space="preserve">
+    <value>最初取得阶级日期</value>
+    <comment>Date In Rank</comment>
+  </data>
+  <data name="DayInRank" xml:space="preserve">
+    <value>取得阶级日数</value>
+    <comment>Day In Rank</comment>
+  </data>
+  <data name="DepositAmount" xml:space="preserve">
+    <value>存款数额</value>
+    <comment>Deposit Amount</comment>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>编号</value>
+    <comment>ID</comment>
+  </data>
+  <data name="LosePercent" xml:space="preserve">
+    <value>输百分比</value>
+    <comment>Lose Percent</comment>
+  </data>
+  <data name="MaxChangePercent" xml:space="preserve">
+    <value>最大改变百分比</value>
+    <comment>Max Change Percent</comment>
+  </data>
+  <data name="MaxVariancePercent" xml:space="preserve">
+    <value>最大变动百分比</value>
+    <comment>Max Variance Percent</comment>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>会员</value>
+    <comment>Member</comment>
+  </data>
+  <data name="MinBetCount" xml:space="preserve">
+    <value>最小投注次数</value>
+    <comment>Minimum Bet Count</comment>
+  </data>
+  <data name="MinBetCountPerMonth" xml:space="preserve">
+    <value>最小投注次数（月）</value>
+    <comment>Minimum Bet Count (Month)</comment>
+  </data>
+  <data name="MinBetCountPerWeek" xml:space="preserve">
+    <value>最小投注次数（星期）</value>
+    <comment>Minimum Bet Count (week)</comment>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>默认名称</value>
+    <comment>Default Name</comment>
+  </data>
+  <data name="Names" xml:space="preserve">
+    <value>本土化名称</value>
+    <comment>Localize Names</comment>
+  </data>
+  <data name="PayoutDate" xml:space="preserve">
+    <value>赔付日期</value>
+    <comment>Payout Date</comment>
+  </data>
+  <data name="PayoutPercent" xml:space="preserve">
+    <value>赔付百分比</value>
+    <comment>Payout Percent</comment>
+  </data>
+  <data name="PeriodInDays" xml:space="preserve">
+    <value>达成日数</value>
+    <comment>Period</comment>
+  </data>
+  <data name="RainingDaysDetail" xml:space="preserve">
+    <value>救济金记录</value>
+    <comment>Raining Days Detail</comment>
+  </data>
+  <data name="RainingDaysSetting" xml:space="preserve">
+    <value>救济金设定</value>
+    <comment>Raining Days Setting</comment>
+  </data>
+  <data name="Randomizer" xml:space="preserve">
+    <value>随机数发生器</value>
+    <comment>Randomizer</comment>
+  </data>
+  <data name="Ranking" xml:space="preserve">
+    <value>阶级</value>
+    <comment>Ranking</comment>
+  </data>
+  <data name="RankMaintainSetting" xml:space="preserve">
+    <value>阶级日数（维持）</value>
+    <comment>Rank Maintain Setting</comment>
+  </data>
+  <data name="RankUpSetting" xml:space="preserve">
+    <value>阶级设定</value>
+    <comment>Rank Up Setting</comment>
+  </data>
+  <data name="ShareholderPayout" xml:space="preserve">
+    <value>股东派息</value>
+    <comment>Shareholder Payout</comment>
+  </data>
+  <data name="ShareholderPayoutDetail" xml:space="preserve">
+    <value>股东派息记录</value>
+    <comment>Shareholder Payout Detail</comment>
+  </data>
+  <data name="ShareholderPayoutGroup" xml:space="preserve">
+    <value>股东派息组合</value>
+    <comment>Shareholder Payout Group</comment>
+  </data>
+  <data name="ShareholderPayoutSetting" xml:space="preserve">
+    <value>股东派息设定</value>
+    <comment>Shareholder Payout Setting</comment>
+  </data>
+  <data name="Tier" xml:space="preserve">
+    <value>阶级</value>
+    <comment>Tier</comment>
+  </data>
+  <data name="Turnover" xml:space="preserve">
+    <value>营业额</value>
+    <comment>Turnover</comment>
+  </data>
+  <data name="UpdatedBy" xml:space="preserve">
+    <value>更新者</value>
+    <comment>Updated By</comment>
+  </data>
+  <data name="UpdatedDate" xml:space="preserve">
+    <value>更新日期</value>
+    <comment>Updated Date</comment>
+  </data>
+  <data name="WishCategory" xml:space="preserve">
+    <value>许愿池类别</value>
+    <comment>Wish Category</comment>
+  </data>
+  <data name="WishSetting" xml:space="preserve">
+    <value>许愿池设定</value>
+    <comment>Wish Setting</comment>
+  </data>
+  <data name="WishTierSetting" xml:space="preserve">
+    <value>许愿池阶级设定</value>
+    <comment>Wish Tier Setting</comment>
+  </data>
+  <data name="RankDownDT" xml:space="preserve">
+    <value>阶级降级日期</value>
+    <comment>RankDownDT</comment>
+  </data>
+  <data name="RankUpDT" xml:space="preserve">
+    <value>阶级日期</value>
+    <comment>RankUpDT</comment>
+  </data>
+  <data name="RegisterDT" xml:space="preserve">
+    <value>注册日期</value>
+    <comment>RegisterDT</comment>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>活跃</value>
+    <comment>Active</comment>
+  </data>
+  <data name="BetCountMonth" xml:space="preserve">
+    <value>投注次数（月）</value>
+    <comment>BetCountMonth</comment>
+  </data>
+  <data name="BetCountWeek" xml:space="preserve">
+    <value>投注次数（星期）</value>
+    <comment>BetCountWeek</comment>
+  </data>
+  <data name="DepositAmtLTD" xml:space="preserve">
+    <value>存款数额（累计）</value>
+    <comment>DepositAmtLTD</comment>
+  </data>
+  <data name="DepositAmtRTD" xml:space="preserve">
+    <value>存款数额（当前阶级）</value>
+    <comment>DepositAmtRTD</comment>
+  </data>
+  <data name="Maintain" xml:space="preserve">
+    <value>阶级保持</value>
+    <comment>Maintain</comment>
+  </data>
+  <data name="MemberID" xml:space="preserve">
+    <value>会员编号</value>
+    <comment>MemberID</comment>
+  </data>
+  <data name="MemberRanking" xml:space="preserve">
+    <value>会员阶级</value>
+    <comment>MemberRanking</comment>
+  </data>
+  <data name="ProfitPerc" xml:space="preserve">
+    <value>利润百分比</value>
+    <comment>ProfitPerc</comment>
+  </data>
+  <data name="RankChangeDT" xml:space="preserve">
+    <value>阶级改变日期</value>
+    <comment>RankChangeDT</comment>
+  </data>
+  <data name="RankingDaysLTD" xml:space="preserve">
+    <value>阶级日数（累计）</value>
+    <comment>RankingDaysLTD</comment>
+  </data>
+  <data name="RankingDaysRTD" xml:space="preserve">
+    <value>阶级日数（当前）</value>
+    <comment>RankingDaysRTD</comment>
+  </data>
+  <data name="TurnoverAmtLTD" xml:space="preserve">
+    <value>营业额（累计）</value>
+    <comment>TurnoverAmtLTD</comment>
+  </data>
+  <data name="TurnoverAmtRTD" xml:space="preserve">
+    <value>营业额（当前阶级）</value>
+    <comment>TurnoverAmtRTD</comment>
+  </data>
+  <data name="WinLossLTD" xml:space="preserve">
+    <value>输赢（累计）</value>
+    <comment>WinLossLTD</comment>
+  </data>
+  <data name="WinLossRTD" xml:space="preserve">
+    <value>输赢（当前阶级）</value>
+    <comment>WinLossRTD</comment>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>注解</value>
+    <comment>Description</comment>
+  </data>
+  <data name="Fullfilled" xml:space="preserve">
+    <value>符合</value>
+    <comment>Fullfilled</comment>
+  </data>
+  <data name="RainyAmt" xml:space="preserve">
+    <value>救济金数额</value>
+    <comment>RainyAmt</comment>
+  </data>
+  <data name="ShareholderAmt" xml:space="preserve">
+    <value>股东派息数额</value>
+    <comment>ShareholderAmt</comment>
+  </data>
+  <data name="TargetAmt" xml:space="preserve">
+    <value>目标数额</value>
+    <comment>TargetAmt</comment>
+  </data>
+  <data name="Wish" xml:space="preserve">
+    <value>许愿</value>
+    <comment>Wish</comment>
+  </data>
+  <data name="WishlistAmt" xml:space="preserve">
+    <value>许愿池数额</value>
+    <comment>WishlistAmt</comment>
+  </data>
+  <data name="WishListRecord" xml:space="preserve">
+    <value>许愿池记录</value>
+    <comment>WishListRecord</comment>
+  </data>
+  <data name="ModelName" xml:space="preserve">
+    <value>阶级列表</value>
+    <comment>Ranking Tables</comment>
+  </data>
+  <data name="RoyaltyWallet" xml:space="preserve">
+    <value>王家荷包</value>
+    <comment>RoyaltyWallet</comment>
+  </data>
+  <data name="RankFirstDT" xml:space="preserve">
+    <value>阶级最初日期</value>
+    <comment>RankFirstDT</comment>
+  </data>
+  <data name="RainingDays" xml:space="preserve">
+    <value>救济金</value>
+    <comment>RainingDays</comment>
+  </data>
+  <data name="BetCountMT" xml:space="preserve">
+    <value>投注次数维持</value>
+    <comment>BetCountMT</comment>
+  </data>
+  <data name="DepositAmtMT" xml:space="preserve">
+    <value>存款数额（维持）</value>
+    <comment>DepositAmtMT</comment>
+  </data>
+  <data name="RankingCalcDate" xml:space="preserve">
+    <value>阶级计算日期</value>
+    <comment>RankingCalcDate</comment>
+  </data>
+  <data name="TurnoverAmtMT" xml:space="preserve">
+    <value>营业额（维持）</value>
+    <comment>TurnoverAmtMT</comment>
+  </data>
+  <data name="WinLossMT" xml:space="preserve">
+    <value>输赢（维持）</value>
+    <comment>WinLossMT</comment>
+  </data>
+  <data name="Remark" xml:space="preserve">
+    <value>备注</value>
+    <comment>Remark</comment>
+  </data>
+  <data name="Max_7Day_Payout" xml:space="preserve">
+    <value>最大赔付（七日）</value>
+    <comment>Max_7Day_Payout</comment>
+  </data>
+  <data name="pRebate" xml:space="preserve">
+    <value>回扣设定</value>
+    <comment>pRebate</comment>
+  </data>
+  <data name="pVendor" xml:space="preserve">
+    <value>供应商设置</value>
+    <comment>pVendor</comment>
+  </data>
+  <data name="RebatePerc" xml:space="preserve">
+    <value>回扣百分比</value>
+    <comment>RebatePerc</comment>
+  </data>
+  <data name="SiteName" xml:space="preserve">
+    <value>游戏官网</value>
+    <comment>SiteName</comment>
+  </data>
+  <data name="Turnover_Max" xml:space="preserve">
+    <value>营业额（至）</value>
+    <comment>Turnover_Max</comment>
+  </data>
+  <data name="Turnover_Min" xml:space="preserve">
+    <value>营业额（从）</value>
+    <comment>Turnover_Min</comment>
+  </data>
+  <data name="ProductCode" xml:space="preserve">
+    <value>产品代码</value>
+    <comment>ProductCode</comment>
+  </data>
+  <data name="pVendorProduct" xml:space="preserve">
+    <value>供应商产品</value>
+    <comment>pVendorProduct</comment>
+  </data>
+  <data name="CurrentCalculatedRaining" xml:space="preserve">
+    <value>当前已计算救济金</value>
+    <comment>Current Calculated Raining</comment>
+  </data>
+  <data name="CurrentRaining" xml:space="preserve">
+    <value>当前许愿池</value>
+    <comment>Current Raining</comment>
+  </data>
+  <data name="MemberCode" xml:space="preserve">
+    <value>会员代码</value>
+    <comment>Member Code</comment>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>月</value>
+    <comment>Month</comment>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>年</value>
+    <comment>Year</comment>
+  </data>
+  <data name="AvailableAmount" xml:space="preserve">
+    <value>可选数额</value>
+    <comment>Available Amount</comment>
+  </data>
+  <data name="AvailableRaining" xml:space="preserve">
+    <value>可选救济金</value>
+    <comment>Available Raining</comment>
+  </data>
+  <data name="AvailableWishList" xml:space="preserve">
+    <value>可选许愿池</value>
+    <comment>Available WishList</comment>
+  </data>
+  <data name="CurrentCalculatedWishList" xml:space="preserve">
+    <value>当前已计算许愿池</value>
+    <comment>Current Calculated Wish List</comment>
+  </data>
+  <data name="CurrentMonthCalculated" xml:space="preserve">
+    <value>此月计算数额</value>
+    <comment>Current Month Calculated</comment>
+  </data>
+  <data name="CurrentWalletAmount" xml:space="preserve">
+    <value>当前荷包数额</value>
+    <comment>Current Wallet Amount</comment>
+  </data>
+  <data name="CurrentWishList" xml:space="preserve">
+    <value>当前许愿池</value>
+    <comment>Current WishList</comment>
+  </data>
+  <data name="RainingAmt" xml:space="preserve">
+    <value>救济金数额</value>
+    <comment>Raining Amount</comment>
+  </data>
+  <data name="RainingRoyaltyWallet" xml:space="preserve">
+    <value>救济金王家荷包</value>
+    <comment>Raining Royalty Wallet</comment>
+  </data>
+  <data name="WishListRoyaltyWallet" xml:space="preserve">
+    <value>许愿池王家荷包</value>
+    <comment>Wish List Royalty Wallet</comment>
+  </data>
+  <data name="Withdrawn_Raining" xml:space="preserve">
+    <value>已提取救济金</value>
+    <comment>Withdrawn Raining</comment>
+  </data>
+  <data name="Withdrawn_WishList" xml:space="preserve">
+    <value>已提取许愿池</value>
+    <comment>Withdrawn Wish List</comment>
+  </data>
+  <data name="VIPRankCurrent" xml:space="preserve">
+    <value>VIP阶级（维持）</value>
+    <comment>VIP Rank Maintenance</comment>
+  </data>
+  <data name="VIPRankEligible" xml:space="preserve">
+    <value>VIP阶级（上升）</value>
+    <comment>VIP Rank Up</comment>
+  </data>
+  <data name="CurrentRank" xml:space="preserve">
+    <value>当前阶级</value>
+    <comment>Current Rank</comment>
+  </data>
+  <data name="WishListEventRecord" xml:space="preserve">
+    <value>许愿池活动记录</value>
+  </data>
+  <data name="MemberContact" xml:space="preserve">
+    <value>会员电话</value>
+  </data>
+  <data name="MemberEmail" xml:space="preserve">
+    <value>会员邮址</value>
+  </data>
+  <data name="MemberName" xml:space="preserve">
+    <value>会员名称</value>
+  </data>
+</root>

@@ -1,0 +1,156 @@
+﻿@using Microsoft.AspNet.Identity
+@using SuperKingdom.Classes;
+
+@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+@using LocalResourse = SuperKingdom.Views.Shared.Resources._LoginPartial_cshtml;
+@using LocalResourse2 = SuperKingdom.Views.Shared.Resources._MainNavigationBar_cshtml;
+
+<div id="_LoginPartialContainer">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#top_menu_navbar-collapse">
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+        <div class="navbar-collapse collapse" id="top_menu_navbar-collapse">
+            <div class="collapseInner">
+                @if (Request.IsAuthenticated)
+                {
+                    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <ul class="nav navbar-nav navbar">
+                            <li class="hidden-xs">
+                                <img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png"/>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openWin('?tab=RoyaltyPayout');" class="hdr_Balance">
+                                    <span id="hdr_Balance">主账户 @{Html.RenderAction("GetAvailableBalance", "Balance");}</span>
+                                </a>
+                            </li>
+
+                            <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                            <li>
+                                <a href="javascript:void(0);" onclick="openWin();" class="hdr_Balance">
+                                    <span id="hdr_Balance">出纳柜台</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <ul class="nav navbar-nav navbar-right">
+                            <li class="dropdown">
+                                <a href="" data-toggle="dropdown" role="button" aria-expanded="false">
+                                    您好，@Html.Raw(User.Identity.GetUserName())
+                                </a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li>
+                                        <a href="javascript:document.getElementById('logoutForm').submit()">@LocalResourse.hyp_Logout</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown" id="_ddlMainNavigationBar">
+                                <a href="" data-toggle="dropdown" role="button" aria-expanded="false">
+                                    @LocalResourse2.nav_title_Sportbook
+                                </a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a href="/Product/Sportbook">@LocalResourse2.nav_title_Sportbook</a></li>
+                                    <li><a href="/Product/Casino">@LocalResourse2.nav_title_Casino</a></li>
+                                    <li><a href="/Game">@LocalResourse2.nav_title_Game</a></li>
+                                    <li><a href="/Promotion">@LocalResourse2.nav_title_Promotion</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/Member/RankingProgress">
+                                    <div class="innerRankingIcon">
+                                        <span id="RankingName">@{Html.RenderAction("GetRankingView", "Ranking");}</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                            <li>
+                                <a href="#" onclick="window.open('@Utilities.GetLiveChatUrl()', '', 'width=700,height=700,resizable=yes')">
+                                    <img src="~/Image/HomePageImage/livechat_icon.png"/>
+                                    <span>@CommonResource.LiveChat</span>
+                                </a>
+                            </li>
+                            <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                            <li>
+                                <div onclick="reloadBalance()" class="innerReloadIcon">
+                                    <img src="~/Image/HomePageImage/Refresh.png"/>
+                                </div>
+                            </li>
+                            <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                            @Html.PartialLocalize("_LanguagePartial")
+                        </ul>
+
+                    }
+                }
+                else
+                {
+                    <ul class="nav navbar-nav navbar">
+                        <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                        <li>
+                            <a href="@Utilities.GetLiveChatUrl()" target="_blank">
+                                <img src="~/Image/HomePageImage/livechat_icon.png"/>
+                                <span class="liveChat">@CommonResource.LiveChat</span>
+                            </a>
+                        </li>
+                        <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <a title="忘记密码" href="/Account/ForgotPassword">
+                                <img style="width:18px;height:18px" alt="" src="~/Image/HomePageImage/forgotpwd.png"/>
+                            </a>
+                        </li>
+                        <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                        <li>
+                            <a href="/Account/Register">@LocalResourse.hyp_Register</a>
+                        </li>
+                        <li class="dropdown" id="_ddlMainNavigationBar">
+                            <a href="" data-toggle="dropdown" role="button" aria-expanded="false">
+                                @LocalResourse2.nav_title_Sportbook
+                            </a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="/">@LocalResourse2.nav_title_Sportbook</a></li>
+                                <li><a href="/Product/Casino">@LocalResourse2.nav_title_Casino</a></li>
+                                <li><a href="/Game">@LocalResourse2.nav_title_Game</a></li>
+                                <li><a href="/Promotion">@LocalResourse2.nav_title_Promotion</a></li>
+                            </ul>
+                        </li>
+                        <li class="hidden-xs"><img class="imgBreakBar" src="~/Image/HomePageImage/breakbar.png" /></li>
+                        @Html.PartialLocalize("_LanguagePartial")
+                    </ul>
+
+                    Html.RenderAction("Login", "Account");
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var _userCenter = null;
+    function openWin(tab) {
+        if (tab != null) {
+            _userCenter = window.open('/Payment/PaymentGateway' + tab, 'DIVEN', 'toolbar=no, menubar=no, scrollbars=no, resizable=yes,location=no, status=no, top=50%, height=600, width=1000');
+            _userCenter.focus();
+        }
+        else {
+            _userCenter = window.open('/Payment/PaymentGateway', 'DIVEN', 'toolbar=no, menubar=no, scrollbars=no, resizable=yes,location=no, status=no, top=50%, height=600, width=1000');
+            _userCenter.focus();
+        }
+
+    }
+
+    function reloadBalance() {
+        $.ajax({
+            url: '@Url.Action("GetAvailableBalance", "Balance")',
+            dataType: "html",
+            success: function (result) {
+                $("#hdr_Balance").html("主账户 " + result);
+                if ($("#mainWalletBalance").length > 0)
+                    $("#mainWalletBalance").html(result);
+            }
+        });
+    }
+</script>

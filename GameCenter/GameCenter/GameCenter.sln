@@ -1,0 +1,95 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameCenter", "GameCenter\GameCenter.csproj", "{F384035D-5829-48B5-BCD9-E78F6B1226DF}"
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "TestSite", "http://localhost:12319", "{D84F504D-B391-4A74-8E47-94A76C86FA50}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = "SAK"
+		SccAuxPath = "SAK"
+		SccLocalPath = "SAK"
+		SccProvider = "SAK"
+		UseIISExpress = "true"
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.5.1"
+		ProjectReferences = "{f384035d-5829-48b5-bcd9-e78f6b1226df}|GameCenter.dll;{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}|CommonLibrary.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_12319"
+		Debug.AspNetCompiler.PhysicalPath = "TestSite\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_12319\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_12319"
+		Release.AspNetCompiler.PhysicalPath = "TestSite\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_12319\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		SlnRelativePath = "TestSite\"
+		DefaultWebSiteLanguage = "Visual C#"
+		StartServerOnDebug = "false"
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonLibrary", "CommonLibrary\CommonLibrary.csproj", "{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameCenter.UnitTest", "GameCenter.UnitTest\GameCenter.UnitTest.csproj", "{52FF19C9-389D-4D0A-BFFF-A4EB3C75FE74}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestMVC", "TestMVC\TestMVC.csproj", "{13FD11AE-21D5-4A50-AA5A-039F9D5FC349}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://lkhui.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = CommonLibrary\\CommonLibrary.csproj
+		SccProjectName1 = CommonLibrary
+		SccLocalPath1 = CommonLibrary
+		SccProjectUniqueName2 = GameCenter\\GameCenter.csproj
+		SccProjectName2 = GameCenter
+		SccLocalPath2 = GameCenter
+		SccWebProject3 = true
+		SccProjectUniqueName3 = http://localhost:12319
+		SccProjectName3 = TestSite
+		SccLocalPath3 = TestSite
+		SccProjectEnlistmentChoice3 = 2
+		SccProjectUniqueName4 = GameCenter.UnitTest\\GameCenter.UnitTest.csproj
+		SccProjectName4 = GameCenter.UnitTest
+		SccLocalPath4 = GameCenter.UnitTest
+		SccProjectUniqueName5 = TestMVC\\TestMVC.csproj
+		SccProjectName5 = TestMVC
+		SccLocalPath5 = TestMVC
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F384035D-5829-48B5-BCD9-E78F6B1226DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F384035D-5829-48B5-BCD9-E78F6B1226DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F384035D-5829-48B5-BCD9-E78F6B1226DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F384035D-5829-48B5-BCD9-E78F6B1226DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D84F504D-B391-4A74-8E47-94A76C86FA50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D84F504D-B391-4A74-8E47-94A76C86FA50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D84F504D-B391-4A74-8E47-94A76C86FA50}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{D84F504D-B391-4A74-8E47-94A76C86FA50}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACE29C83-0ED0-4CA2-940E-9D4F3EE6A58E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52FF19C9-389D-4D0A-BFFF-A4EB3C75FE74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52FF19C9-389D-4D0A-BFFF-A4EB3C75FE74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52FF19C9-389D-4D0A-BFFF-A4EB3C75FE74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52FF19C9-389D-4D0A-BFFF-A4EB3C75FE74}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13FD11AE-21D5-4A50-AA5A-039F9D5FC349}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13FD11AE-21D5-4A50-AA5A-039F9D5FC349}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13FD11AE-21D5-4A50-AA5A-039F9D5FC349}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13FD11AE-21D5-4A50-AA5A-039F9D5FC349}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

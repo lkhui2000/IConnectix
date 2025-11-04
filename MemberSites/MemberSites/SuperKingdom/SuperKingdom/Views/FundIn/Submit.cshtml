@@ -1,0 +1,13 @@
+﻿@model IConnectix.GameCenter.Result
+@{
+    Layout = (this.Model.Success) ? null : Layout;
+    ViewBag.Title = "Submit";
+}
+<!-----------------------------------------------------------Backend Return Landing Page when Deposit---------------------------------------------------------------------------------------->
+
+@if (!this.Model.Success){
+    <h2>提交失败</h2>
+    <hr />
+}
+
+

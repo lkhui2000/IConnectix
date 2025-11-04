@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>GameCenterDB_AfterIntegrateBonus</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{d9901681-cac8-4719-9fb9-6d71ba5770e9}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>GameCenterDB_AfterIntegrateBonus</RootNamespace>
+    <AssemblyName>GameCenterDB_AfterIntegrateBonus</AssemblyName>
+    <ModelCollation>2052,CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+    <DefaultCollation>Chinese_PRC_CI_AS</DefaultCollation>
+    <DefaultFilegroup>PRIMARY</DefaultFilegroup>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dim\" />
+    <Folder Include="dim\Tables\" />
+    <Folder Include="log\" />
+    <Folder Include="log\Tables\" />
+    <Folder Include="bonus\" />
+    <Folder Include="bonus\Tables\" />
+    <Folder Include="dbo\Views\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="bonus\Stored Procedures\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\SiteVendorAccount.sql" />
+    <Build Include="dbo\Tables\MemberSitePaymentAccountOption.sql" />
+    <Build Include="dbo\Tables\Site.sql" />
+    <Build Include="dbo\Tables\BonusGroup.sql" />
+    <Build Include="dbo\Tables\Currency.sql" />
+    <Build Include="dbo\Tables\Language.sql" />
+    <Build Include="dbo\Tables\Nation.sql" />
+    <Build Include="dbo\Tables\Role.sql" />
+    <Build Include="dbo\Tables\Timezone.sql" />
+    <Build Include="dbo\Tables\Adjustment.sql" />
+    <Build Include="dbo\Tables\Bonus.sql" />
+    <Build Include="dbo\Tables\MemberTransfer.sql" />
+    <Build Include="dbo\Tables\SiteCurrency.sql" />
+    <Build Include="dbo\Tables\Rebate.sql" />
+    <Build Include="dbo\Tables\VendorAccountTransfer.sql" />
+    <Build Include="dbo\Tables\TransferDirection.sql" />
+    <Build Include="dbo\Tables\MemberBonus.sql" />
+    <Build Include="dbo\Tables\PaymentProvider.sql" />
+    <Build Include="dbo\Tables\MemberTransferStatus.sql" />
+    <Build Include="dbo\Tables\BonusGroupVendorAccount.sql" />
+    <Build Include="dbo\Tables\PaymentType.sql" />
+    <Build Include="dbo\Tables\BetHistoryStatus.sql" />
+    <Build Include="dbo\Tables\PaymentStatus.sql" />
+    <Build Include="dbo\Tables\Vendor.sql" />
+    <Build Include="dbo\Tables\SitePaymentAccount.sql" />
+    <Build Include="dbo\Tables\VendorAccountCurrent.sql" />
+    <Build Include="dbo\Tables\PaymentAccount.sql" />
+    <Build Include="dbo\Tables\Payment.sql" />
+    <Build Include="dbo\Tables\SiteVendorAccountLog.sql" />
+    <Build Include="dbo\Tables\SitePaymentAccountOption.sql" />
+    <Build Include="dbo\Tables\Fee.sql" />
+    <Build Include="dbo\Tables\RefTable.sql" />
+    <Build Include="dbo\Tables\VendorActionStatus.sql" />
+    <Build Include="dbo\Tables\MemberBalanceTransaction.sql" />
+    <Build Include="dim\Tables\Month.sql" />
+    <Build Include="log\Tables\ErrorLog.sql" />
+    <Build Include="dbo\Tables\SiteDomain.sql" />
+    <Build Include="dbo\Tables\MemberPaymentAccount.sql" />
+    <Build Include="dbo\Tables\RebateStatus.sql" />
+    <Build Include="dbo\Tables\PaymentAccountCurrency.sql" />
+    <Build Include="dbo\Tables\RebateType.sql" />
+    <Build Include="dbo\Tables\VendorAccountMember.sql" />
+    <Build Include="dim\Tables\Date.sql" />
+    <Build Include="dbo\Tables\Bank.sql" />
+    <Build Include="dim\Tables\Time.sql" />
+    <Build Include="dbo\Tables\PaymentAccountBankCurrency.sql" />
+    <Build Include="dbo\Tables\BetHistory.sql" />
+    <Build Include="dbo\Tables\AdjustmentStatus.sql" />
+    <Build Include="log\Tables\MiscLog.sql" />
+    <Build Include="bonus\Tables\BonusCategory.sql" />
+    <Build Include="bonus\Tables\BonusReleaseType.sql" />
+    <Build Include="bonus\Tables\BonusRule.sql" />
+    <Build Include="dbo\Tables\MemberBonusStatus.sql" />
+    <Build Include="bonus\Tables\BonusStatus.sql" />
+    <Build Include="bonus\Tables\BonusTarget.sql" />
+    <Build Include="dbo\Tables\CurrencyBank.sql" />
+    <Build Include="bonus\Tables\BonusTitle.sql" />
+    <Build Include="dbo\Tables\RecordType.sql" />
+    <Build Include="dbo\Tables\PaymentAccountFee.sql" />
+    <Build Include="bonus\Tables\JobVersion_MemberBonusDailyBetHistory.sql" />
+    <Build Include="bonus\Tables\MemberBonus.sql" />
+    <Build Include="bonus\Tables\MemberBonusDailyBetHistory.sql" />
+    <Build Include="dbo\Tables\AccountEntry.sql" />
+    <Build Include="dbo\Tables\MemberBankAccount.sql" />
+    <Build Include="dbo\Tables\Member.sql" />
+    <Build Include="dbo\Tables\VendorAccount.sql" />
+    <Build Include="dbo\Views\MemberPaymentAccountOption.sql" />
+    <Build Include="dbo\Views\BetHistoryDaySummaryView.sql" />
+    <Build Include="dbo\Views\BetHistoryMemberDailySummary.sql" />
+    <Build Include="dbo\Views\BetHistorySiteDailySummary.sql" />
+    <Build Include="dbo\Views\PaymentAccountFundInDailySummary.sql" />
+    <Build Include="dbo\Views\PaymentAccountFundOutDailySummary.sql" />
+    <Build Include="dbo\Views\BetHistorySiteDaySummaryView.sql" />
+    <Build Include="dbo\Views\BetHistoryVendorAccountDailySummary.sql" />
+    <Build Include="dbo\Views\SitePaymentAccountDailySummaryView.sql" />
+    <Build Include="dbo\Views\SiteMemberSummaryView.sql" />
+    <Build Include="dbo\Views\SiteMemberSummary.sql" />
+    <Build Include="dbo\Views\SitePaymentDaySummaryView.sql" />
+    <Build Include="dbo\Views\SiteDepositDailySummary.sql" />
+    <Build Include="dbo\Views\SiteWithdrawDailySummary.sql" />
+    <Build Include="dbo\Views\MemberBalance.sql" />
+    <Build Include="dbo\Views\MemberBalanceView.sql" />
+    <Build Include="Security\appuser.sql" />
+    <Build Include="Security\appuser_1.sql" />
+    <Build Include="Security\RoleMemberships.sql" />
+    <Build Include="dbo\Functions\Split.sql" />
+    <Build Include="bonus\Stored Procedures\BonusJob_MemberBonusDailyBetHistory_Step1.sql" />
+    <Build Include="bonus\Stored Procedures\BonusJob_MemberBonusDailyBetHistory_Step2.sql" />
+    <Build Include="bonus\Stored Procedures\BonusJob_MemberBonusDailyBetHistory_Step2_GetBetHis.sql" />
+    <Build Include="bonus\Stored Procedures\BonusJob_MemberBonusDailyBetHistory_StepFinal.sql" />
+    <Build Include="bonus\Stored Procedures\BonusJob_ReleasingMemberBonusbyBatch.sql" />
+    <Build Include="bonus\Stored Procedures\BonusStatusAction.sql" />
+    <Build Include="bonus\Stored Procedures\ReleasingMemberBonuses.sql" />
+    <Build Include="bonus\Stored Procedures\ReportBonusManagementSummary.sql" />
+    <Build Include="bonus\Stored Procedures\ReportMemberBonusDetail.sql" />
+    <Build Include="bonus\Stored Procedures\ReportMemberBonusInfo.sql" />
+    <Build Include="bonus\Stored Procedures\ReportMemberBonusSummary.sql" />
+    <Build Include="bonus\Stored Procedures\ShowBonusHistory.sql" />
+    <Build Include="bonus\Stored Procedures\ShowMemberAvailableBonuses.sql" />
+    <Build Include="bonus\Stored Procedures\ShowMemberBonusBalanceByVendorAccount.sql" />
+    <Build Include="bonus\Stored Procedures\ShowReleasedMemberBonuses.sql" />
+    <Build Include="Security\bonus.sql" />
+    <Build Include="Security\dim.sql" />
+    <Build Include="Security\log.sql" />
+    <Build Include="bonus\Stored Procedures\ShowMemberBonusBalance.sql" />
+  </ItemGroup>
+</Project>

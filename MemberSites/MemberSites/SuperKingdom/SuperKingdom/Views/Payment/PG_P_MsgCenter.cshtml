@@ -1,0 +1,80 @@
+﻿@using SuperKingdom.Classes;
+
+
+<div class="contentbox">
+    <div class="thirdmenu">
+        @{　Html.RenderAction("PaymentSubMenuTab", "Payment", new { paymentType = "Profile", menuID = (int)EnumValue.MenuID.PG_P_MsgCenter }); }
+    </div>
+    <div class="clear"></div>
+    <div class="content" id="msgListing">
+        @if (ViewBag.History != null)
+        {
+            if (ViewBag.History.Count > 0)
+            {
+                <table id="tblHistory">
+                    <thead>
+                        <tr class="tr_title">
+                            <th>
+                                <span class="table_title">标题</span>
+                            </th>
+                            <th>
+                                <span class="table_title">日期</span>
+                            </th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.History)
+                        {
+                            <tr class="tr_data" >
+                                <td>
+                                    <a href="#" onclick="showDetailMsg(@item.ID)">
+                                        @item.Title.ToString()
+                                    </a>
+                                </td>
+                                <td>@item.CreatedDate.ToString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <script>
+                    $('#tblHistory').bootstrapTable({
+                        pagination: true,
+                        pageSize: 10
+                    });
+                </script>
+            }
+            else
+            {
+                <div style="text-align:center;color:red;">没有记录</div>
+            }
+        }
+        else
+        {
+            <div style="text-align:center;color:red;">没有记录</div>
+        }
+        <div class="div_line"></div>
+    </div>
+   
+</div>
+<script type="text/javascript">
+
+    function showDetailMsg(ID) {
+        $.ajax({
+            type: "POST",
+            url: "/PaymentDA/PG_P_MsgCenter",
+            data: "{'messageID':'" + ID + "'}",
+
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            cache: false,
+            success: function (r) {
+                if (r.Success) {
+                    bootStrapSmallModal(r.Title, r.Content, null);
+                }
+            }
+
+        });
+    }
+</script>

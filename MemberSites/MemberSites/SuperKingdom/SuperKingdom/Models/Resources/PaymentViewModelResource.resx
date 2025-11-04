@@ -1,0 +1,390 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountName" xml:space="preserve">
+    <value>持卡人</value>
+  </data>
+  <data name="AccountNumber" xml:space="preserve">
+    <value>银行帐号</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>开户行地址</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金额</value>
+  </data>
+  <data name="BankID" xml:space="preserve">
+    <value>BankID</value>
+  </data>
+  <data name="BankName" xml:space="preserve">
+    <value>所属银行</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="DepositAddress" xml:space="preserve">
+    <value>存款地址</value>
+  </data>
+  <data name="DepositAmount" xml:space="preserve">
+    <value>存款金额</value>
+  </data>
+  <data name="DepositBank" xml:space="preserve">
+    <value>存款银行</value>
+  </data>
+  <data name="DepositDate" xml:space="preserve">
+    <value>存款时间</value>
+  </data>
+  <data name="DepositFail" xml:space="preserve">
+    <value>存款失败</value>
+  </data>
+  <data name="DepositHour" xml:space="preserve">
+    <value>时(00-23)</value>
+  </data>
+  <data name="DepositMethod" xml:space="preserve">
+    <value>存款方式</value>
+  </data>
+  <data name="DepositMin" xml:space="preserve">
+    <value>分(00-59)</value>
+  </data>
+  <data name="DepositName" xml:space="preserve">
+    <value>存款姓名</value>
+  </data>
+  <data name="DepositSec" xml:space="preserve">
+    <value>秒(00-59)</value>
+  </data>
+  <data name="DepositSuccess" xml:space="preserve">
+    <value>存款成功</value>
+  </data>
+  <data name="DOB" xml:space="preserve">
+    <value>生日</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="Fullname" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="MemberBankAccountID" xml:space="preserve">
+    <value>选择绑定银行</value>
+  </data>
+  <data name="PhoneNo" xml:space="preserve">
+    <value>手机号码</value>
+  </data>
+  <data name="QQ" xml:space="preserve">
+    <value>QQ</value>
+  </data>
+  <data name="RegisteredDate" xml:space="preserve">
+    <value>注册时间</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="TransferFail" xml:space="preserve">
+    <value>转账失败</value>
+  </data>
+  <data name="TransferMode" xml:space="preserve">
+    <value>操作类型</value>
+  </data>
+  <data name="TransferSuccess" xml:space="preserve">
+    <value>转账成功</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>登录名</value>
+  </data>
+  <data name="Validation_Range_Amount" xml:space="preserve">
+    <value>{0}需在{1}和{2}之间</value>
+  </data>
+  <data name="Validation_RegularExpression_AccountName" xml:space="preserve">
+    <value>格式错误，只允许字母。</value>
+  </data>
+  <data name="Validation_RegularExpression_AccountNumber" xml:space="preserve">
+    <value>格式错误，只允许数字。</value>
+  </data>
+  <data name="Validation_RegularExpression_Amount" xml:space="preserve">
+    <value>请输入正确的金额格式 [Eg 123.00 ]</value>
+  </data>
+  <data name="Validation_RequiredField_AccountName" xml:space="preserve">
+    <value>请输入帐号名称</value>
+  </data>
+  <data name="Validation_RequiredField_AccountNumber" xml:space="preserve">
+    <value>请输入银行帐号</value>
+  </data>
+  <data name="Validation_RequiredField_Amount" xml:space="preserve">
+    <value>请输入金额</value>
+  </data>
+  <data name="Validation_RequiredField_BankName" xml:space="preserve">
+    <value>请选择银行</value>
+  </data>
+  <data name="Validation_RequiredField_DepositAccName" xml:space="preserve">
+    <value>请输入汇款银行卡姓名</value>
+  </data>
+  <data name="Validation_RequiredField_DepositAddress" xml:space="preserve">
+    <value>请输入存款地址</value>
+  </data>
+  <data name="Validation_RequiredField_DepositDate" xml:space="preserve">
+    <value>请输入日期</value>
+  </data>
+  <data name="Validation_RequiredField_DepositHour" xml:space="preserve">
+    <value>请输入00-23时</value>
+  </data>
+  <data name="Validation_RequiredField_DepositMin" xml:space="preserve">
+    <value>请输入00-59分</value>
+  </data>
+  <data name="Validation_RequiredField_DepositSec" xml:space="preserve">
+    <value>请输入00-59秒</value>
+  </data>
+  <data name="Validation_RequiredField_MemberBankAccountID" xml:space="preserve">
+    <value>请选择银行户口</value>
+  </data>
+  <data name="VendorGameAccount" xml:space="preserve">
+    <value>游戏账户</value>
+  </data>
+  <data name="WechatID" xml:space="preserve">
+    <value>微信</value>
+  </data>
+  <data name="WithdrawAmount" xml:space="preserve">
+    <value>提款金额</value>
+  </data>
+  <data name="ComfirmPassword" xml:space="preserve">
+    <value>确认新密码</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>旧密码</value>
+  </data>
+  <data name="Validation_Compare_ConfirmPassword" xml:space="preserve">
+    <value>确定密码不一样</value>
+  </data>
+  <data name="Validation_RegularExpression_Password" xml:space="preserve">
+    <value>错误密码格式 ,只允许字母和号码</value>
+  </data>
+  <data name="Validation_RequiredField_ConfirmPassword" xml:space="preserve">
+    <value>请输入确定密码</value>
+  </data>
+  <data name="Validation_RequiredField_Password" xml:space="preserve">
+    <value>请输入密码</value>
+  </data>
+  <data name="Validation_StringLength_Password" xml:space="preserve">
+    <value>密码长度 6-100</value>
+  </data>
+  <data name="ChgPwdFail" xml:space="preserve">
+    <value>更换密码失败，请从新确认所有密码，谢谢。</value>
+  </data>
+  <data name="ChgPwdSuccess" xml:space="preserve">
+    <value>更换密码成功</value>
+  </data>
+  <data name="Validation_Withdraw_Message" xml:space="preserve">
+    <value>金额不足或还有提款进行中,请检查交易记录和金额.</value>
+  </data>
+  <data name="Adjustment" xml:space="preserve">
+    <value>调整</value>
+  </data>
+  <data name="AfterAmount" xml:space="preserve">
+    <value>变动后</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="BeforeAmount" xml:space="preserve">
+    <value>变动前</value>
+  </data>
+  <data name="Canceled" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Checked" xml:space="preserve">
+    <value>系统检查</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="FundInPayment" xml:space="preserve">
+    <value>存款</value>
+  </data>
+  <data name="FundOutPayment" xml:space="preserve">
+    <value>提款</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>会员主账户</value>
+  </data>
+  <data name="MemberBonus" xml:space="preserve">
+    <value>花红</value>
+  </data>
+  <data name="MemberTransfer" xml:space="preserve">
+    <value>转账</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>汇入</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>待定</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>处理中</value>
+  </data>
+  <data name="Rebate" xml:space="preserve">
+    <value>返水</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>回拒</value>
+  </data>
+  <data name="SubmitDate" xml:space="preserve">
+    <value>提交日期</value>
+  </data>
+  <data name="TransactionID" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="VendorAccountCurrent" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="VendorAccountMember" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="VendorAccountTransfer" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="VendorType" xml:space="preserve">
+    <value>游戏平台</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>专人验证</value>
+  </data>
+  <data name="WithdrawFail" xml:space="preserve">
+    <value>提款失败</value>
+  </data>
+  <data name="WithdrawSuccess" xml:space="preserve">
+    <value>提款成功</value>
+  </data>
+  <data name="friendlyLiveChatMsg" xml:space="preserve">
+    <value>请使用在线客服询问详情,谢谢。^_^</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>审核完毕</value>
+  </data>
+</root>

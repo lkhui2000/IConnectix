@@ -1,0 +1,89 @@
+﻿using NLog;
+using Newtonsoft;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+
+namespace IConnectix.GameCenter.Loggging
+{
+    public class NLogLogger : ILogger
+    {
+        public NLogLogger()
+        { 
+        }
+
+        public void LogError(Exception e, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            StackFrame frame = new StackFrame(skipFrames, false);
+            var method = frame.GetMethod();
+            var loggerName = method.DeclaringType.FullName;
+            var log = NLog.LogManager.GetLogger(loggerName);
+            
+            var le = LogEventInfo.Create(LogLevel.Error, loggerName, message, e);
+            le.Properties["RefID"] = refID;
+            le.Properties["RefTableName"] = refTableName;
+            le.Properties["Source"] = source ?? loggerName;
+            le.Properties["CreatedBy"] = null;
+            le.Properties["CreatedDate"] = DateTime.UtcNow;
+            log.Log(le);
+        }
+
+        public void LogInfo(string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            StackFrame frame = new StackFrame(skipFrames, false);
+            var method = frame.GetMethod();
+            var loggerName = method.DeclaringType.FullName;
+            var log = NLog.LogManager.GetLogger(loggerName);
+
+            var le = LogEventInfo.Create(LogLevel.Info, loggerName, message);
+            le.Properties["RefID"] = refID;
+            le.Properties["RefTableName"] = refTableName;
+            le.Properties["Source"] = source ?? loggerName;
+            le.Properties["CreatedBy"] = null;
+            le.Properties["CreatedDate"] = DateTime.UtcNow;
+
+            log.Log(le);
+        }
+
+        public void LogWarn(Object obj, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            StackFrame frame = new StackFrame(skipFrames, false);
+            var method = frame.GetMethod();
+            var loggerName = method.DeclaringType.FullName;
+            var log = NLog.LogManager.GetLogger(loggerName);
+
+            var le = LogEventInfo.Create(LogLevel.Warn, loggerName, message);
+            le.Properties["RefID"] = refID;
+            le.Properties["RefTableName"] = refTableName;
+            le.Properties["Source"] = source ?? loggerName;
+            le.Properties["Detail"] = JsonConvert.SerializeObject(obj);
+            le.Properties["CreatedBy"] = null;
+            le.Properties["CreatedDate"] = DateTime.UtcNow;
+
+            log.Log(le);
+        }
+
+        public void LogTrace(object target, string message = "", string source = null, string refTableName = null, object refID = null, int skipFrames = 1)
+        {
+            StackFrame frame = new StackFrame(skipFrames, false);
+            var method = frame.GetMethod();
+            var loggerName = method.DeclaringType.FullName;
+            var log = NLog.LogManager.GetLogger(loggerName);
+
+            var le = LogEventInfo.Create(LogLevel.Trace, loggerName, message);
+            le.Properties["RefID"] = refID;
+            le.Properties["RefTableName"] = refTableName;
+            le.Properties["Source"] = source ?? loggerName;
+            le.Properties["Detail"] = JsonConvert.SerializeObject(target);
+            le.Properties["CreatedBy"] = null;
+            le.Properties["CreatedDate"] = DateTime.UtcNow;
+
+            log.Log(le);
+        }
+
+    }
+}

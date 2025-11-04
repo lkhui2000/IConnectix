@@ -1,0 +1,35 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeFile="Dynamic.master.cs" Inherits="DynamicData_Dynamic" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="Server">
+    <%: Styles.Render("~/bundles/dynamicdata/styles") %>
+    <%: Styles.Render("~/bundles/dynamicdata/scripts/styles") %>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+<asp:Content ID="Content3" ContentPlaceHolderID="ScriptsContent" runat="Server">
+    <%: Scripts.Render("~/bundles/dynamicdata/scripts") %>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="Server">
+
+    <div class="row dd-page-header">
+        <div class="title col-xs-6 col-sm-4">
+            <asp:ContentPlaceHolder ID="HeaderTitleContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <div class="actions col-xs-6 col-sm-8 text-right">
+            <asp:ContentPlaceHolder ID="HeaderLinksContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </div>
+
+    <hr class="dd-page-hr" />
+
+    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+

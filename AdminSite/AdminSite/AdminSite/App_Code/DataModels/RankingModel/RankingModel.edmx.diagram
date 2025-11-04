@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="48454929bb194b8a9a16744b8319cf0c" Name="Diagram1">
+        <EntityTypeShape EntityType="RankingModel.Currency" Width="1.5" PointX="1.5" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.Member" Width="1.5" PointX="3" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.MemberRanking" Width="1.5" PointX="8.25" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRaining" Width="1.5" PointX="3" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRandomizer" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRank" Width="1.5" PointX="0.75" PointY="19.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRankMT" Width="1.5" PointX="3" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRankUp" Width="1.5" PointX="3" PointY="27.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pRoyaltyPayout" Width="1.5" PointX="6" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.pWishList" Width="1.5" PointX="6" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.RainingRecord" Width="1.5" PointX="8.25" PointY="23.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.RoyaltyPayout" Width="1.5" PointX="3.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.RoyaltyPayoutGroup" Width="1.5" PointX="6" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.RoyaltyPayoutRecord" Width="1.5" PointX="11.25" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.RoyaltyWallet" Width="1.5" PointX="5.25" PointY="30" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.WishCategory" Width="1.5" PointX="3.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RankingModel.WishListRecord" Width="1.5" PointX="8.25" PointY="13.625" IsExpanded="true" />
+        <AssociationConnector Association="RankingModel.FK_Member_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pRoyaltyPayout_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RainingRecord_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayout_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayoutRecord_Currency" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_Member_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_MemberRanking_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RainingRecord_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayoutRecord_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyWallet_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_WishListRecord_Member" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_MemberRanking_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pRaining_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pRankMT_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pRankUp_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pRoyaltyPayout_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RainingRecord_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayoutGroup_pRank" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_pWishList_WishCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_WishListRecord_pWishList" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayoutGroup_RoyaltyPayout" ManuallyRouted="false" />
+        <AssociationConnector Association="RankingModel.FK_RoyaltyPayoutRecord_RoyaltyPayoutGroup" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="RankingModel.pRebate" Width="1.5" PointX="8.875" PointY="8.75" />
+        <EntityTypeShape EntityType="RankingModel.pVendorProduct" Width="1.5" PointX="5.625" PointY="2.125" />
+        <AssociationConnector Association="RankingModel.FK_pRebate_pRank" />
+        <AssociationConnector Association="RankingModel.FK_pRebate_ProductCode" />
+        <EntityTypeShape EntityType="RankingModel.pVendor" Width="1.5" PointX="3.375" PointY="2.125" />
+        <AssociationConnector Association="RankingModel.FK_pVendorProduct_pVendor" />
+        <EntityTypeShape EntityType="RankingModel.View_Get_MemberList_Current_Raining" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="RankingModel.View_Get_MemberList_Current_WishList" Width="1.5" PointX="2.75" PointY="4.75" />
+        <EntityTypeShape EntityType="RankingModel.RainingRoyaltyWallet" Width="1.5" PointX="9.5" PointY="2.25" />
+        <EntityTypeShape EntityType="RankingModel.WishListRoyaltyWallet" Width="1.5" PointX="7.5" PointY="2.125" />
+        <EntityTypeShape EntityType="RankingModel.VIPRankEligible" Width="1.5" PointX="13.375" PointY="1.5" />
+        <EntityTypeShape EntityType="RankingModel.VIPRankCurrent" Width="1.5" PointX="11.625" PointY="1.375" />
+        <EntityTypeShape EntityType="RankingModel.AvailableRaining" Width="1.5" PointX="7.5" PointY="4.5" />
+        <EntityTypeShape EntityType="RankingModel.AvailableWishList" Width="1.5" PointX="9.5" PointY="4.5" />
+        <EntityTypeShape EntityType="RankingModel.WistListEventRecord" Width="1.75" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="RankingModel.WishListEventRecordView" Width="1.5" PointX="1.875" PointY="8.5" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

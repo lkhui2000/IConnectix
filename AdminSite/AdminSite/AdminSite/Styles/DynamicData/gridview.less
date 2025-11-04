@@ -1,0 +1,59 @@
+﻿@import "variables.less";
+@import "mixins.less";
+
+
+
+.dd-gridview { padding-bottom:10px;
+    .dd-gridview-table{ background-color:white;
+        .dd-gridview-header { background-color: #606060; color: #f2f2f2;
+            &:hover {    }
+            a { color:#ffffff }
+        }
+        .dd-gridview-row { 
+            > td.wrap { -ms-word-wrap: break-word; word-wrap: break-word; white-space: normal; width: auto; }
+        }
+        .dd-gridview-header th,
+        .dd-gridview-row { 
+            &.dd-gridview-row-highligh { font-weight:bold;
+                &.dd-danger { background-color: fadeout(@dd-color-danger, 61.8%); color: fadein(@dd-color-danger, 38.2%);  }
+                &.dd-warning { background-color: fadeout(@dd-color-warning, 61.8%); color: fadein(@dd-color-warning, 38.2%);  }
+                &.dd-info { background-color: fadeout(@dd-color-info, 61.8%); color: fadein(@dd-color-info, 38.2%);  }
+                &.dd-primary { background-color: fadeout(@dd-color-primary, 61.8%); color: fadein(@dd-color-primary, 38.2%);  }
+                &.dd-success { background-color: fadeout(@dd-color-success, 61.8%); color: fadein(@dd-color-success, 38.2%);  }
+            }
+            > td {  padding:10px 10px;
+                    &.dd-align-left{ text-align:left;}
+                    &.dd-align-center{ text-align: center;}
+                    &.dd-align-right{ text-align: right; }
+                    &.dd-actions { white-space:nowrap; }
+                    //> .btn { margin-bottom:5px; width:85px;}
+                    /*.form-control-static{
+                        padding:0;
+                    }*/
+            }
+        }
+        .dd-gridview-header > th{
+            white-space:nowrap;
+        }
+        .dd-gridview-footer { 
+            tr:hover {  }
+        }
+        .dd-gridview-pager {  
+            .dd-gridview-pager-size{ display:inline-block; vertical-align:top; padding:8px 0 0 0;
+            }
+            .dd-gridview-pager-nav { display:inline-block; padding:8px 0 0 0;
+                 .pagination{ margin:0;}
+            }
+        }
+        .dd-gridview-empty { color: @dd-color-info; padding:10px; }
+
+        table.dd-form-innerTable { 
+            td { padding:8px 5px ; margin:0; padding-top:0;    
+                 &.innerTable-label {   
+                      &:after{ content:""}
+                 }
+            }
+        }
+
+    }
+}

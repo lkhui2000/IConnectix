@@ -1,0 +1,216 @@
+﻿@model SuperKingdom.Models.WithdrawViewModel
+@using SuperKingdom.Classes;
+
+@using LocalResourse = SuperKingdom.Views.Payment.Resources.Withdraw_cshtml;
+@using LocalResourceHistory = SuperKingdom.Views.Payment.Resources.History_cshtml;
+
+@{
+    ViewBag.Title = LocalResourse.lbl_Title_Withdraw;
+}
+<div id="WithdrawContainer">
+    <div class="container-fluid">
+        <div class="row">
+            <table class="PageHeaderTitleTable">
+                <tr>
+                    <td>
+                        <h3><i class="fa fa-university"></i>&nbsp;@ViewBag.Title</h3>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="row">
+            @{　Html.RenderAction("_ShareTab", "Balance"); }
+            <div>
+                @using (Ajax.BeginForm((string)ViewBag.ActionName, (string)ViewBag.ControllerName, new AjaxOptions { OnSuccess = "onSubmitted", HttpMethod = "POST", }, new { id = "WithdrawForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div id="withdrawForm">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div id="ListBalance"></div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div id="divReturnMsg" class="alert alert-success alert-dismissible" role="alert" style="display:none">
+                                            <button type="button" class="close" onclick="onHideMessage()"><span aria-hidden="true">&times;</span></button>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <p class="formTitle">@ViewBag.Title</p>
+                                    </div>
+                                    <br/>
+                                    <div class="row">
+                                        <div class="form-horizontal">
+                                            @if (ViewBag.MemberBankAccounts.Count > 0)
+                                            {
+                                                if (ViewBag.NoValue)
+                                                {
+                                                    <div class="row" style="height:100px;">
+                                                        <div class="col-md-10">
+                                                            您暂时没有余额，还不能提款，谢谢。
+                                                        </div>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MemberBankAccountID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                                        <div class="col-md-10">
+                                                            @Html.DropDownListFor(model => model.MemberBankAccountID, (IEnumerable<SelectListItem>)ViewBag.MemberBankAccounts, LocalResourse.lbl_PleaseSelectBankAccount, new { @class = "form-control" })
+                                                            @Html.ValidationMessageFor(model => model.MemberBankAccountID, null, new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Amount, htmlAttributes: new { @class = "control-label col-md-2" })
+                                                        <div class="col-md-10">
+                                                            @Html.TextBoxFor(model => model.Amount, htmlAttributes: new { @class = "form-control", id = "AmountValue", placeholder = LocalResourse.placeholder_Amount })
+                                                            @Html.ValidationMessageFor(model => model.Amount, null, new { @class = "text-danger", id = "ValidationAmountValue" })
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group text-right">
+                                                        <div class="col-md-offset-2 col-md-10">
+                                                            <input id="withdrawSubmit" type="submit" value="@LocalResourse.btn_Submit" class="btn btn-default" id="withSubmit"/>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <div class="row" style="height:100px;">
+                                                    <div class="col-md-10">
+                                                        您还未添置银行帐户，请加入<a href="/Member/BankAccounts">银行提款账户</a>，然后再提款，谢谢。
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div id="WithdrawVerificationModal" class="modal fade" role="dialog" aria-labelledby="windowTitleLabel" aria-hidden="true">
+        @{　Html.RenderAction("WithdrawVerify", "Payment"); }
+    </div>
+</div>
+<script type="text/javascript">
+    $(".btn-withdraw").removeClass('btn-plain').addClass('btn-paint');
+    $(".btn-withdraw").append("<span class='arrowLogo'></span>");
+
+    $(document).ready(function () {
+        $("#ListBalance").load('@Url.Action("List", "Balance")');
+
+        if ('@TempData["UpdateResult"]' != "") {
+            bootStrapSmallModal("@LocalResourse.popUpMessage_Title_Info", "@TempData["UpdateResult"]", null);
+        }
+
+        $('#AmountValue').keypress(function (event) {
+            var keycode = (event.keyCode ? event.keyCode : event.which);
+            if (keycode == '13') {
+                event.preventDefault();
+                return false;
+            }
+
+        });
+    });
+
+    $("#withdrawSubmit").click(function () {
+
+        if ($("#WithdrawForm").valid()) {
+
+            BalanceCheckingWithdraw();
+            return false;
+        }
+
+        return false;
+    });
+
+    function AjaxCheckDetail() {
+
+        $.ajax({
+            type: "GET",
+            url: "/Payment/WithdrawCheckingVerify",
+            data: [],
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            cache: false,
+            success: function (r) {
+                if (r.IsVerify) {
+
+                    $("#WithdrawForm").submit();
+                }
+                else {
+                    $('#WithdrawVerificationModal').modal('show');
+                    return false;
+                }
+            }
+
+        });
+
+    }
+
+    function closeModal() {
+        $('#WithdrawVerificationModal').modal('hide');
+    }
+
+    function onSubmitted(e) {
+        //$(".divOverlay").hide();
+        $("#divReturnMsg").show();
+        if (e.result == "Processing") {
+            $("#divReturnMsg").html("您的提款编号" + e.TransactionID + "正在处理中，请耐心等後，谢谢。");
+        }
+        else {
+            $("#divReturnMsg").html("您的提款编号" + e.TransactionID + "提款失败，谢谢。");
+        }
+        $("#Amount").val("");
+        $("#MemberBankAccountID").val("");
+        //location.reload();
+    }
+
+    //function BalanceChecking() {
+    //    $.ajax({
+    //        type: "GET",
+    //        url: "/Payment/BalanceChecking",
+    //        data: [],
+    //        contentType: "application/json; charset=utf-8",
+    //        dataType: "json",
+    //        cache: false,
+    //        success: function (r) {
+    //            setTimeout("location.reload()", 2000);
+    //        }
+
+    //    });
+    //}
+
+    function BalanceCheckingWithdraw() {
+        $.ajax({
+            type: "GET",
+            url: "/Payment/BalanceCheckingWithdraw?Amount=" + document.getElementById("AmountValue").value,
+            data: [],
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            cache: false,
+            success: function (r) {
+             
+                if (r.IsBalanceAvailable) {
+                   
+                    AjaxCheckDetail();
+                }
+                else {
+                    bootStrapSmallModal("@LocalResourse.popUpMessage_Title_Info", r.Status, null);
+                    return false;
+                }
+            }
+        });
+    }
+    function onHideMessage() {
+        $("#divReturnMsg").hide();
+    }
+</script>

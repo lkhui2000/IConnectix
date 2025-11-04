@@ -1,0 +1,81 @@
+﻿@using CommonResource = SuperKingdom.Resources.StaticDataResourceMapping.CommonStaticData;
+
+@{
+    ViewBag.Title = CommonResource.BrandCode + " " + CommonResource.BrandName;
+    Layout = null;
+}
+
+<div id="GameShareTab" class="container-fluid">
+    <div class="row">
+        <div class="pageSubTitle">
+            <div>
+                <img src="../../Image/GeneralImage/brandLogo.png" alt=""/>
+            </div>
+            <div>老虎机</div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="s-products">
+            <a href="/Game/AG">
+                <div class="sIcon AG">
+                </div>
+            </a>
+            <div>
+                <a href="/Game/AG" class="btn btn-default">
+                    点击选择
+                </a>
+                <p>AG</p>
+                <p>老虎机</p>
+            </div>
+        </div>
+        <div class="s-products">
+            <a href="/Game/BS">
+                <div class="sIcon BS">
+                </div>
+            </a>
+            <div>
+                <a href="/Game/BS" class="btn btn-default">
+                    点击选择
+                </a>
+                <p>BS</p>
+                <p>老虎机</p>
+            </div>
+        </div>
+        <div class="s-products">
+            <a href="/Game/PNG">
+                <div class="sIcon PNG">
+                </div>
+            </a>
+            <div>
+                <a href="/Game/PNG" class="btn btn-default">
+                    点击选择
+                </a>
+                <p>PNG</p>
+                <p>老虎机</p>
+            </div>
+        </div>
+        <div class="s-products">
+            <a href="#" onclick="popupComingSoon()">
+                <div class="sIcon GP3D">
+                </div>
+            </a>
+            <div>
+                <a onclick="popupComingSoon()" class="btn btn-default">
+                    点击选择
+                </a>
+                <p>GP3D</p>
+                <p>老虎机</p>
+            </div>
+        </div>
+    </div>
+    <br/>
+    <br/>
+</div>
+<script>
+    $(document).ready(function () {
+        $('div.slotNavigationOuter > div.slotNavigationInner > ul> li > a').click(function () {
+            $(".slotLinkActive").removeClass();
+            $(this).addClass("slotLinkActive");
+        });
+    });
+</script>
